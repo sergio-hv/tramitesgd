@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Siempre visibles: con “ifRoom”, un teléfono angosto pasaría la tercera a un menú ⋮. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_documentos"
+        android:icon="@drawable/ic_carpeta"
+        android:title="@string/documentos"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/menu_recargar"
+        android:icon="@drawable/ic_recargar"
+        android:title="@string/recargar"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/menu_configuracion"
+        android:icon="@drawable/ic_configuracion"
+        android:title="@string/configuracion"
+        app:showAsAction="always" />
+</menu>

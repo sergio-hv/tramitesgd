@@ -1,0 +1,42 @@
+/* ============================================================== 1. variables */
+
+/* Colores de iOS (los semánticos del sistema: fondo agrupado, etiquetas, separadores,
+   rellenos, azul, rojo, verde y naranja), con el color de acento de la aplicación. La
+   aplicación los reemplaza al iniciar por los que el sistema resuelve en ese momento
+   (modo claro u oscuro, contraste aumentado); estos son los de omisión. Los nombres son
+   los mismos que usa la estructura común (--c-…), con valores de iOS. */
+html.td-movil {
+  --c-primary: #286ec0; --c-on-primary: #ffffff; --c-primary-cont: #e0eaf6; --c-on-primary-cont: #1f5aa0;
+  --c-sec-cont: #e9e9eb; --c-on-sec-cont: #286ec0;
+  --c-error: #ff3b30; --c-on-error: #ffffff; --c-error-cont: #ffe4e2; --c-on-error-cont: #c4001a;
+  --c-exito: #248a3d; --c-on-exito: #ffffff; --c-exito-cont: #ddf5e3; --c-on-exito-cont: #1b6c30;
+  --c-aviso: #c76e00; --c-aviso-cont: #fff0d9; --c-on-aviso-cont: #7a4500;
+  --c-surface: #f2f2f7; --c-on-surface: #000000; --c-on-surface-var: #8a8a8e;
+  --c-sc-lowest: #ffffff; --c-sc-low: #ffffff; --c-sc: #ffffff; --c-sc-high: #ffffff; --c-sc-highest: #e5e5ea;
+  --c-outline: #c6c6c8; --c-outline-var: #dcdcde; --c-fill: #eeeef0; --c-scrim: rgba(0, 0, 0, .2);
+  --c-inverse-surface: #ffffff; --c-inverse-on-surface: #000000;
+  /* Esquinas: campos 10, celdas agrupadas 14, ventanas 20; botones en cápsula. */
+  --r-xs: 6px; --r-s: 8px; --r-m: 10px; --r-l: 14px; --r-xl: 20px; --r-full: 999px;
+  --f: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  /* Movimiento de iOS: rápido al inicio y suave al final. */
+  --mov: cubic-bezier(.32, .72, 0, 1);
+  --sombra-1: none;
+  --sombra-3: 0 10px 40px rgba(0, 0, 0, .16), 0 2px 8px rgba(0, 0, 0, .06);
+  /* Fondo translúcido de iOS (menús, avisos, ayudas). */
+  --vidrio: saturate(180%) blur(24px);
+  color-scheme: light;
+}
+
+html.td-movil.td-oscuro {
+  --c-primary: #6aa6f0; --c-on-primary: #06203d; --c-primary-cont: #1d2a3b; --c-on-primary-cont: #8ab8f3;
+  --c-sec-cont: #2c2c2e; --c-on-sec-cont: #6aa6f0;
+  --c-error: #ff453a; --c-on-error: #ffffff; --c-error-cont: #3a1d1b; --c-on-error-cont: #ff6961;
+  --c-exito: #30d158; --c-on-exito: #000000; --c-exito-cont: #18301f; --c-on-exito-cont: #5fdc7e;
+  --c-aviso: #ff9f0a; --c-aviso-cont: #3a2a12; --c-on-aviso-cont: #ffb340;
+  --c-surface: #000000; --c-on-surface: #ffffff; --c-on-surface-var: #8d8d93;
+  --c-sc-lowest: #000000; --c-sc-low: #1c1c1e; --c-sc: #2c2c2e; --c-sc-high: #2c2c2e; --c-sc-highest: #3a3a3c;
+  --c-outline: #38383a; --c-outline-var: #38383a; --c-fill: #2a2a2d; --c-scrim: rgba(0, 0, 0, .45);
+  --c-inverse-surface: #2c2c2e; --c-inverse-on-surface: #ffffff;
+  --sombra-3: 0 10px 40px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}

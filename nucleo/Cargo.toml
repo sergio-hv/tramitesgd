@@ -1,0 +1,49 @@
+[package]
+name = "tramitedoc-nucleo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Núcleo compatible con el protocolo de TramiteSGD (cliente del SGD)"
+
+[lib]
+name = "nucleo"
+
+[features]
+# Escritorio (macOS, Windows, Linux): certificados raíz del sistema y apertura de
+# archivos con la aplicación predeterminada.
+default = ["escritorio"]
+escritorio = [
+  "dep:open",
+  "reqwest/rustls-tls-native-roots",
+  "tokio-tungstenite/rustls-tls-native-roots",
+]
+# Android: certificados raíz incluidos en el programa (Android no expone los
+# suyos a Rust); los archivos los abre la aplicación en Kotlin.
+movil = [
+  "reqwest/rustls-tls-webpki-roots",
+  "tokio-tungstenite/rustls-tls-webpki-roots",
+]
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "fs", "io-util", "sync", "net"] }
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "handshake"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+toml_edit = "0.22"
+url = "2"
+percent-encoding = "2"
+rand = "0.8"
+chrono = "0.4"
+dirs = "5"
+gethostname = "0.5"
+whoami = "1"
+thiserror = "1"
+open = { version = "5", optional = true }
+
+[dev-dependencies]
+axum = { version = "0.7", features = ["ws"] }
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }

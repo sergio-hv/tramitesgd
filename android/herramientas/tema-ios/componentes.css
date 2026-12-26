@@ -1,0 +1,368 @@
+/* ============================================================== componentes de iOS */
+
+/* Lo que en iOS tiene otra forma, no solo otras medidas: campos rellenos sin borde,
+   botones en cápsula con el texto del color de acento, menús y avisos translúcidos,
+   ayudas como globos, avisos efímeros arriba. Va después de lo derivado y con td-ios
+   en el selector, así que siempre gana. Algunas reglas cambian también la posición
+   (los avisos van arriba en iOS): es la única excepción al reparto entre estructura
+   y tema, y solo con td-ios. */
+
+/* ------------------------------------------------------------ texto */
+html.td-movil.td-ios { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+
+/* Título de la pantalla: título 2 de iOS (22 pt, negrita). */
+html.td-movil.td-ios #applicationPanel .ui-panel-titlebar {
+  font-size: 22px !important; font-weight: 700 !important; line-height: 28px !important;
+  padding: 16px 16px 8px !important;
+}
+
+/* Encabezado de cada grupo (legend): como los de las listas agrupadas de iOS, en gris. */
+html.td-movil.td-ios :is(#applicationPanel, .cuadrow) legend {
+  color: var(--c-on-surface-var) !important; font-size: 13px !important; font-weight: 600 !important;
+  line-height: 18px !important;
+}
+
+/* ------------------------------------------------------------ campos */
+
+/* Color de los campos según el fondo en el que están, como en iOS: sobre el gris de la
+   página (fondo agrupado), blancos; dentro de una celda blanca (recuadros, tarjetas,
+   avisos), con el relleno gris. Se hereda del contenedor más cercano. */
+html.td-movil.td-ios, html.td-movil.td-ios .cuadrow { --c-campo: var(--c-sc-low); }
+html.td-movil.td-ios :is(fieldset, .panel:has(> .panel-collapse), .td-tarjetas, .modal-content, .ui-dialog, #bottomPanel,
+  [id^=resizable], .tree, [id^=tree]) { --c-campo: var(--c-fill); }
+/* Lo mismo con los botones grises de las ventanas: sobre el fondo gris, blancos. */
+html.td-movil.td-ios:not(.td-oscuro) .cuadrow { --c-sec-cont: var(--c-sc-low); }
+html.td-movil.td-ios:not(.td-oscuro) .cuadrow :is(fieldset, .panel:has(> .panel-collapse), .td-tarjetas, [id^=resizable], .tree, [id^=tree]) { --c-sec-cont: var(--c-fill); }
+
+/* Rectángulo redondeado relleno, sin borde (como los campos de búsqueda de iOS); al
+   escribir no cambia de forma: el cursor basta. Texto de 17 pt. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) :is(input[type=text], input[type=password], input[type=number],
+  input[type=email], input[type=date], input:not([type]), textarea, select) {
+  background-color: var(--c-campo) !important; border: 0 !important; border-radius: var(--r-m) !important;
+  min-height: 44px; padding: 0 12px !important; font-size: 17px !important; line-height: 22px !important;
+  box-shadow: none !important; transition: none !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) textarea { padding: 11px 12px !important; min-height: 88px; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) :is(input, textarea, select):focus {
+  box-shadow: none !important; border: 0 !important;
+}
+
+/* Solo lectura: texto, sin relleno. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea)[readonly]:not(.hasDatepicker),
+html.td-movil.td-ios :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea):disabled {
+  background-color: transparent !important; padding: 0 !important; min-height: 22px; font-size: 17px !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) select:disabled {
+  background-color: transparent !important; padding: 0 !important; min-height: 22px;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .td-valor { font: 17px/22px var(--f); }
+
+/* Desplegables: al tocarlos se abre el selector de iOS. Flecha doble de iOS. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not([size]):not(:disabled),
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) select[size="1"]:not(:disabled) {
+  padding-right: 36px !important; background-position: right 12px center !important; background-size: 16px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios.td-oscuro :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not(:disabled) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238d8d93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .cajaFechas {
+  background-color: var(--c-campo) !important; border: 0 !important; border-radius: var(--r-m) !important;
+  min-height: 44px !important; font: 17px/22px var(--f) !important; background-size: 16px !important;
+  background-position: right 12px center !important; padding-right: 36px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios.td-oscuro :is(#bcMain, .cuadrow) .cajaFechas {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238d8d93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input.hasDatepicker {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a8a8e' stroke-width='1.5'%3E%3Crect x='2.75' y='4' width='14.5' height='13.25' rx='2.5'/%3E%3Cpath d='M2.75 8h14.5M6.5 2.25v3M13.5 2.25v3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Inicio de sesión: página blanca (negra en modo oscuro) con campos grises, para que el
+   logotipo de la entidad, que suele tener fondo blanco, no se vea como un recuadro. */
+html.td-movil.td-ios body:has(#dlglogin_principal) {
+  background: var(--c-sc-lowest) !important; --c-campo: var(--c-fill);
+}
+html.td-movil.td-ios #dlglogin_principal input:is([type=text], [type=password]) {
+  background-color: var(--c-campo) !important; border: 0 !important; border-radius: var(--r-m) !important;
+  min-height: 44px; font: 17px/22px var(--f) !important; box-shadow: none !important;
+}
+html.td-movil.td-ios #dlglogin_principal input:is([type=text], [type=password]):focus { box-shadow: none !important; }
+html.td-movil.td-ios #dlglogin_principal #imagenCaptcha { border: 0 !important; border-radius: var(--r-m) !important; }
+html.td-movil.td-ios #dlglogin_principal button[type=submit] { min-height: 50px; font-size: 17px !important; }
+html.td-movil.td-ios #dlglogin_principal #titulo_servicios { font: 700 28px/34px var(--f) !important; }
+
+/* La página pasa por detrás de la barra inferior, que flota; al final deja su espacio. */
+html.td-movil.td-ios body:not(:has(#dlglogin_principal)) {
+  padding: 0 env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left) !important;
+}
+
+/* Casillas y opciones: contorno gris sin relleno; marcadas, del color de acento. (Las que
+   dibuja WebKit en modo oscuro se ven como huecos negros.) */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]) {
+  width: 22px !important; height: 22px !important; -webkit-appearance: none; appearance: none;
+  border: 1.5px solid var(--c-on-surface-var) !important; border-radius: 6px; box-sizing: border-box;
+  background: transparent center / 14px no-repeat;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input[type=radio] { border-radius: 50%; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]):checked {
+  background-color: var(--c-primary); border-color: var(--c-primary) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input[type=checkbox]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+html.td-movil.td-ios.td-oscuro :is(#bcMain, .cuadrow) input[type=checkbox]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%2306203d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input[type=radio]:checked { box-shadow: inset 0 0 0 4px var(--c-sc-low); }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]):disabled { opacity: .4; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) label.td-casilla { min-height: 44px; font: 17px/22px var(--f) !important; }
+
+/* Ayudas “(?)” y marcas “(*)”: el globo, como los de iOS (translúcido, esquinas de 14). */
+html.td-movil.td-ios #td-burbuja {
+  max-width: min(300px, calc(100vw - 32px)); padding: 12px 14px; border-radius: 14px;
+  background: color-mix(in srgb, var(--c-sc) 85%, transparent); -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); color: var(--c-on-surface); font: 15px/20px var(--f); letter-spacing: normal;
+  box-shadow: var(--sombra-3);
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a.td-ayuda.td-ayuda:not(#td-0) { color: var(--c-primary) !important; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a.td-ayuda:active { background: none !important; opacity: .4; }
+
+/* ------------------------------------------------------------ botones */
+
+/* Cápsula de 44 pt. Por omisión, gris con el texto del color de acento (botón con
+   borde de iOS); el principal, relleno del color de acento. Al tocar, se aclara. Los
+   del encabezado y los de la barra de acciones tienen los suyos. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:not(.td-barra .btn):not(#headPanel_top .btn) {
+  min-height: 44px; padding: 0 18px !important; font-size: 15px !important; font-weight: 600 !important;
+  letter-spacing: normal; transition: opacity .2s var(--mov) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:active { opacity: .5; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:hover { box-shadow: none !important; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:is(:disabled, .disabled) { opacity: .35; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .btn .glyphicon { font-size: 17px !important; }
+
+/* Botón solo con ícono: círculo de 44 pt, sea botón o enlace (los :not(#…) suben la
+   prioridad sobre el relleno lateral de los demás botones). */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .btn.td-solo-icono:not(:has(.caret)):not(#td-0):not(#td-1) {
+  width: 44px; min-width: 44px; padding: 0 !important; box-sizing: border-box; flex: 0 0 auto; border-radius: var(--r-full) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a.td-boton-icono { width: 44px; height: 44px; border-radius: var(--r-full); }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .input-group > a.input-group-addon {
+  min-height: 44px; font: 600 15px/20px var(--f) !important; color: var(--c-primary) !important;
+}
+
+/* ------------------------------------------------------------ menús */
+
+/* Los demás menús los abre la aplicación con los de iOS. El selector de periodo, que incluye
+   calendarios, sigue en la página, con las medidas de esos menús: letra de 17, opciones de 42
+   sin líneas divisorias, 10 de aire arriba y abajo, esquinas de 32 y borde fino. */
+html.td-movil.td-ios .seleccionaFecha {
+  background: color-mix(in srgb, var(--c-sc) 82%, transparent) !important; -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); border-radius: 32px !important; padding: 10px 0 !important;
+  box-shadow: inset 0 0 0 .5px var(--c-borde-menu), inset 0 1px 1px rgba(255, 255, 255, .5), var(--sombra-3) !important;
+}
+html.td-movil.td-ios .seleccionaFecha li {
+  box-sizing: border-box; min-height: 42px !important; margin: 0 8px !important; padding: 10px 16px !important;
+  border-radius: 21px !important; font-size: 17px !important; line-height: 22px !important;
+}
+/* Selector de periodo: la opción elegida lleva una marca a la izquierda, no un fondo. */
+html.td-movil.td-ios .seleccionaFecha li { position: relative; padding-left: 36px !important; }
+html.td-movil.td-ios .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ]) {
+  background: none !important; color: var(--c-on-surface) !important;
+}
+html.td-movil.td-ios .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ])::before {
+  content: ''; position: absolute; left: 14px; top: 14px; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: var(--sf-checkmark) center / contain no-repeat; mask: var(--sf-checkmark) center / contain no-repeat;
+  filter: drop-shadow(.3px 0 0 currentColor) drop-shadow(-.3px 0 0 currentColor);
+}
+html.td-movil.td-ios .seleccionaFecha .selectContent > div > div { padding: 0 8px !important; }
+html.td-movil.td-ios { --c-borde-menu: rgba(0, 0, 0, .32); }
+html.td-movil.td-ios.td-oscuro { --c-borde-menu: rgba(255, 255, 255, .28); }
+
+/* En teléfonos, se abre sobre su campo como los menús de iOS (sgd-movil.js calcula el lugar):
+   crece desde el campo, se pasa un poco y se asienta; al cerrarse, se encoge y se
+   desvanece. Con los calendarios no cabe entero: las fechas y los botones quedan fijos. */
+@media (max-width: 599px), (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha {
+    top: var(--td-y, 8px) !important; left: var(--td-x, 8px) !important; max-height: var(--td-alto, 80vh);
+    transform-origin: 50% var(--td-origen, 0); animation: td-menu-entra .42s cubic-bezier(.2, .8, .3, 1);
+  }
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha { padding-bottom: 0 !important; }
+  html.td-movil.td-ios .td-periodo .selectContent > div { padding: 12px 16px 16px !important; }
+  html.td-movil.td-ios .td-periodo .td-largo .selectContent > div {
+    background: var(--c-sc) !important; box-shadow: 0 -.5px 0 var(--c-outline);
+  }
+  html.td-movil.td-ios .td-periodo-sale .seleccionaFecha.seleccionaFecha {
+    transform-origin: 50% 50%; animation: td-menu-sale .24s ease-in forwards;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil.td-ios.td-con-acciones body:not(:has(#dlglogin_principal)) { padding-bottom: max(84px, calc(8px + env(safe-area-inset-bottom))) !important; }
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha { width: 496px !important; }
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha:has(.rangoFechas:not([style*="display: none"]):not([style*="display:none"])) { width: min(640px, calc(100vw - 16px)) !important; }
+}
+@keyframes td-menu-entra {
+  0% { opacity: 0; transform: scale(.4, .12); filter: blur(12px); border-radius: 80px; }
+  35% { opacity: 1; filter: blur(5px); }
+  60% { transform: scale(1.025, 1.02); filter: none; }
+  100% { transform: none; }
+}
+@keyframes td-menu-sale { to { opacity: 0; transform: scale(.25); filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha { animation: none; }
+}
+
+/* La cabecera, las secciones y la página son un mismo fondo: sin línea que las separe. El
+   pie, también sobre el fondo de la página, como las notas al pie de las listas de iOS. */
+html.td-movil.td-ios div#menu::after { display: none !important; }
+html.td-movil.td-ios #bottomPanel { background: var(--c-surface) !important; }
+
+/* Selector de periodo en modo oscuro: su fondo es el mismo gris de los botones, así que lo
+   que va encima usa uno más claro. */
+html.td-movil.td-ios.td-oscuro .seleccionaFecha {
+  --c-sec-cont: color-mix(in srgb, var(--c-on-surface) 14%, var(--c-sc-high)); --c-fill: var(--c-sec-cont); --c-campo: var(--c-sec-cont);
+}
+
+/* Menú principal: las secciones como botones en cápsula, blancos sobre el gris de la
+   página (en modo oscuro, grises sobre negro), con la letra a la medida del ancho. */
+html.td-movil.td-ios { --c-seccion: var(--c-sc-low); }
+html.td-movil.td-ios.td-oscuro { --c-seccion: var(--c-sec-cont); }
+html.td-movil.td-ios div#menu ul.menu > li > a {
+  border: 0 !important; border-radius: var(--r-full) !important; background: var(--c-seccion) !important;
+  height: 36px !important; line-height: 36px !important; padding: 0 clamp(8px, 2.4vw, 14px) !important;
+}
+html.td-movil.td-ios div#menu ul.menu > li > a > span { color: var(--c-on-surface) !important; font-size: clamp(12px, 3.1vw, 15px) !important; font-weight: 500 !important; }
+
+/* ------------------------------------------------------------ listas */
+
+/* Encabezados de tabla: sin fondo, en gris, como los de las listas de iOS. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) :is(table.dataTable thead th, table.ui-state-default th, table.ui-state-default td, .ui-state-default:is(th, tr)) {
+  background: transparent !important; font-size: 13px !important; font-weight: 400 !important;
+}
+
+/* Tarjetas de las listas: celdas blancas sobre el fondo agrupado, sin contorno. */
+html.td-movil.td-ios table.td-tarjetas > tbody > tr, html.td-movil.td-ios .td-tarjetas table.dataTable > tbody > tr {
+  background: var(--c-sc-low) !important; box-shadow: none !important;
+}
+html.td-movil.td-ios table.td-compacta.td-lista-acciones > tbody > tr + tr { border-top-width: .5px !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr { min-height: 44px; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal { font: 17px/22px var(--f) !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td:not(.td-lista-principal) { font: 15px/20px var(--f) !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) { color: var(--c-primary) !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a):active { background: none !important; opacity: .4; }
+
+/* Documento elegido: el fondo del color de acento marca la selección; el texto se queda
+   como en los demás (datos en negro, etiquetas en gris) y los botones, en blanco. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) tr.row_selected:not(#td-0),
+html.td-movil.td-ios :is(#bcMain, .cuadrow) tr.row_selected:not(#td-0) td { color: var(--c-on-surface) !important; }
+html.td-movil.td-ios .td-tarjetas tr.row_selected td[data-td-etiqueta]::before {
+  color: color-mix(in srgb, var(--c-on-surface) 62%, var(--c-primary-cont));
+}
+html.td-movil.td-ios:not(.td-oscuro) :is(#bcMain, .cuadrow) tr.row_selected .btn.td-solo-icono:not(.btn-success, .btn-primary, .btn-info, .btn-warning, .btn-danger):not(#td-0):not(#td-1) {
+  background-color: var(--c-sc-low) !important;
+}
+
+/* Filas plegables (“Vistos Buenos”): título de 17 pt y flecha pequeña en gris. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a[data-toggle="collapse"] {
+  min-height: 44px; font: 600 17px/22px var(--f) !important; color: var(--c-on-surface) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon { font-size: 17px; }
+
+/* ------------------------------------------------------------ ventanas */
+
+/* Ventanas del SGD: hojas de iOS (esquinas de 20, fondo agrupado). */
+html.td-movil.td-ios .cuadrow > .panel, html.td-movil.td-ios .cuadrow .panel-heading,
+html.td-movil.td-ios .cuadrow .panel-footer { background: var(--c-surface) !important; }
+html.td-movil.td-ios .cuadrow .panel-heading .panel-title { font-size: 17px !important; font-weight: 600 !important; line-height: 22px !important; }
+/* Cerrar: círculo con la ×, como en las hojas de iOS; el título, a la altura del contenido. */
+html.td-movil.td-ios .cuadrow .panel-heading { padding: 16px 64px 12px 16px !important; }
+html.td-movil.td-ios .cuadrow .btn_close_modal {
+  width: 44px; height: 44px; right: 12px; top: 5px; background: var(--c-seccion) !important; color: var(--c-on-surface) !important;
+}
+html.td-movil.td-ios .cuadrow .btn_close_modal .glyphicon { font-size: 16px !important; }
+html.td-movil.td-ios .cuadrow .btn_close_modal:active { opacity: .4; }
+
+/* Avisos y confirmaciones de la página: como las alertas de iOS (270 pt, centradas,
+   translúcidas, título en negrita, texto pequeño y acciones abajo). */
+html.td-movil.td-ios .modal-content, html.td-movil.td-ios .ui-dialog, html.td-movil.td-ios #loadding.box {
+  background: color-mix(in srgb, var(--c-sc) 88%, transparent) !important; -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); border-radius: var(--r-xl) !important; text-align: center;
+}
+html.td-movil.td-ios .modal.in .modal-dialog { width: min(300px, 100%) !important; }
+html.td-movil.td-ios .modal-content { padding: 20px 16px 8px !important; }
+html.td-movil.td-ios .modal-title { font-size: 17px !important; font-weight: 600 !important; line-height: 22px; }
+html.td-movil.td-ios .modal-body, html.td-movil.td-ios .modal-body * { font-size: 13px; line-height: 18px; color: var(--c-on-surface) !important; }
+html.td-movil.td-ios .modal-header { padding: 0 0 4px !important; }
+/* Botones del diálogo: cápsulas del mismo ancho, una al lado de la otra; la principal, a la
+   derecha y con el color de acento. Si un texto no cabe, pasan a una línea cada una. */
+html.td-movil.td-ios .modal-footer { padding: 20px 0 8px !important; gap: 8px; justify-content: center; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn:not(#td-0):not(#td-1) {
+  flex: 1 1 calc(50% - 4px); min-width: max-content; min-height: 44px; margin: 0 !important; padding: 0 12px !important;
+  border-radius: var(--r-full) !important; background: var(--c-boton-dialogo) !important; color: var(--c-on-surface) !important;
+  font-size: 17px !important; font-weight: 500 !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn-primary:not(#td-0):not(#td-1) {
+  order: 1; background: var(--c-primary) !important; color: var(--c-on-primary) !important; font-weight: 600 !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn-danger:not(#td-0):not(#td-1) { order: 1; color: var(--c-error) !important; }
+html.td-movil.td-ios .modal-footer { --c-boton-dialogo: color-mix(in srgb, var(--c-on-surface) 10%, transparent); }
+html.td-movil.td-ios .ui-dialog .ui-dialog-titlebar { font-size: 17px !important; font-weight: 600 !important; }
+html.td-movil.td-ios #loadding .line1 { font: 600 17px/22px var(--f) !important; }
+html.td-movil.td-ios #loadding .line2 { font: 13px/18px var(--f) !important; }
+
+/* Calendario del SGD: como el de iOS (día elegido en círculo de acento). */
+html.td-movil.td-ios .ui-datepicker { background: var(--c-sc) !important; border-radius: var(--r-l) !important; font-size: 17px !important; }
+html.td-movil.td-ios .ui-datepicker th { font-size: 13px; font-weight: 600; text-transform: none; }
+html.td-movil.td-ios .ui-datepicker td a.ui-state-highlight:not(.ui-state-active) { box-shadow: none; color: var(--c-primary) !important; font-weight: 600; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-calendar { font-size: 17px !important; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-title { font-weight: 600 !important; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-header > a { color: var(--c-primary) !important; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-header > a > .ui-icon::before { width: 20px; height: 20px; margin: 2px; }
+html.td-movil.td-ios .ui-datepicker td { padding: 2px 0 !important; }
+html.td-movil.td-ios .ui-datepicker td :is(a, span) { height: 40px; }
+html.td-movil.td-ios .seleccionaFecha .ui-datepicker { background: none !important; }
+
+/* ------------------------------------------------------------ avisos */
+
+/* Avisos de la aplicación y efímeros del SGD: arriba, centrados, en cápsula
+   translúcida, como los avisos del sistema de iOS. Los efímeros conservan el color de
+   su tipo (verde, ámbar, rojo, azul). */
+html.td-movil.td-ios #td-aviso {
+  top: 12px; bottom: auto !important; transform: translate(-50%, -16px);
+  background: color-mix(in srgb, var(--c-sc) 85%, transparent); -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); color: var(--c-on-surface); font: 600 15px/20px var(--f);
+  padding: 12px 20px; border-radius: var(--r-full);
+}
+html.td-movil.td-ios #td-aviso.td-visible { transform: translate(-50%, 0); }
+html.td-movil.td-ios.td-oscuro #td-aviso { background: color-mix(in srgb, var(--c-sc) 85%, transparent); color: var(--c-on-surface); }
+html.td-movil.td-ios .notification.alert.alert {
+  top: 12px !important; bottom: auto !important; border-radius: 22px !important;
+  font: 15px/20px var(--f) !important; padding: 12px 16px 12px 48px !important; box-shadow: var(--sombra-3) !important;
+}
+html.td-movil.td-ios .notification.alert strong { font-weight: 600 !important; }
+
+/* Avisos fijos del SGD (“¡Cuidado! …”): con el color de su tipo, esquinas de 14. */
+html.td-movil.td-ios .alert.alert:not(.notification):is(.alert-warning, .alert-danger, .alert-success, .alert-info) {
+  font: 15px/20px var(--f) !important; padding: 12px 16px 12px 48px !important;
+}
+html.td-movil.td-ios .alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info)::before {
+  left: 16px; top: 13px; width: 20px; height: 20px;
+}
+html.td-movil.td-ios .alert > button.close.close { width: 44px; height: 44px; }
+html.td-movil.td-ios .alert > button.close::before { width: 16px; height: 16px; }
+html.td-movil.td-ios .alert > button.close:active { background: none !important; opacity: .4; }
+html.td-movil.td-ios .alert:not(.notification) strong { font-weight: 600 !important; }
+
+/* Árboles (anexos, seguimiento): la flecha, del tamaño de las de las listas de iOS. La de una
+   rama cerrada es la misma, girada: los dos símbolos de SF tienen proporciones distintas y,
+   con un mismo ancho, uno saldría más grande. */
+html.td-movil.td-ios span.dynatree-node > span.dynatree-expander::before { -webkit-mask-size: 14px auto; mask-size: 14px auto; }
+html.td-movil.td-ios span[class*=dynatree-exp-c] > span.dynatree-expander { --td-icono: var(--sf-chevron-down); }
+html.td-movil.td-ios span[class*=dynatree-exp-c] > span.dynatree-expander::before { transform: rotate(-90deg); }
+
+/* Cerrar sesión: del tamaño del ícono de conexión y con el color de lo que se toca (en gris
+   parecería desactivado). */
+html.td-movil.td-ios #headPanel_top .btn { color: var(--c-primary) !important; }
+html.td-movil.td-ios #headPanel_top .btn .glyphicon { font-size: 24px !important; color: inherit !important; }

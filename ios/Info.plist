@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- La carpeta Documentos de la aplicación (TDOCUMENTOS y Descargas) se ve en la
+	     aplicación Archivos, en En mi iPhone › TramiteSGD, y otras aplicaciones (como
+	     Word) pueden abrir y guardar ahí los documentos. -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<!-- Solo cifrado estándar del sistema (HTTPS y WSS). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>

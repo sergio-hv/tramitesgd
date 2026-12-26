@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/barra_app"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/barra"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:menu="@menu/principal"
+            app:navigationContentDescription="@string/inicio"
+            app:navigationIcon="@drawable/ic_inicio"
+            app:navigationIconTint="?attr/colorOnSurfaceVariant"
+            app:subtitle="@string/sin_conexion"
+            app:title="@string/app_name" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progreso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:visibility="invisible" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <WebView
+            android:id="@+id/web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Lugar del botón de la página que abre un menú (abrirMenuPagina). -->
+        <View
+            android:id="@+id/ancla_menu"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:importantForAccessibility="no"
+            android:visibility="invisible" />
+    </FrameLayout>
+
+    <!-- Acciones de la barra del SGD, con componentes de Material (BarraAcciones). -->
+    <LinearLayout
+        android:id="@+id/barra_acciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:visibility="gone" />
+</LinearLayout>

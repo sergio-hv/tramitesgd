@@ -1,0 +1,819 @@
+/*
+ * Vista adaptada del SGD: estructura (común a Android e iOS).
+ *
+ * Cómo se ordena el contenido: qué se muestra u oculta, en qué orden, en filas o
+ * columnas, qué flota o queda fijo, cómo se ajusta el texto. No decide colores,
+ * tipografía, tamaños, espacios ni formas: eso lo pone el tema de cada sistema
+ * (sgd-material.css en Android, sgd-ios.css en iOS), que se carga después.
+ *
+ * Todo va bajo html.td-movil, que sgd-movil.js añade al activarse; si la vista
+ * adaptada se desactiva, el SGD se muestra exactamente como en una computadora.
+ * Las reglas van por tipo de componente, no por pantalla.
+ *
+ * Para no alterar la cascada, cada propiedad está en un solo archivo: las de
+ * disposición (display, position, flex, grid, overflow, orden…) aquí; las demás en
+ * el tema. Una regla nueva se reparte igual (ver herramientas/propiedades_css.py).
+ * Los textos del SGD no se cambian: ni su contenido ni sus mayúsculas.
+ */
+
+/* ============================================================== 2. componentes */
+
+/* ------------------------------------------------------------ base */
+
+/* Mientras sgd-movil.js adapta una página recién cargada, el contenido no se ve (solo
+   el fondo): así no aparece un instante el SGD sin adaptar. Opacidad y no visibilidad,
+   porque un elemento interior con visibility: visible se vería igual. */
+html.td-movil.td-preparando > body { opacity: 0 !important; }
+
+/* Barra inferior nativa: la aplicación dibuja las acciones con sus propios componentes
+   (ver sgd-movil.js, “barra nativa”), así que las barras del SGD no se muestran. Los
+   botones siguen en la página: la aplicación les hace clic. */
+html.td-movil.td-barra-nativa .td-barra:not(#td-0):not(#td-1):not(#td-2) { display: none !important; }
+
+/* ------------------------------------------------------------ recuadros (fieldset) */
+html.td-movil :is(#applicationPanel, .cuadrow) legend {
+  float: left;
+}
+
+/* Todo lo que sigue al título va debajo (no solo el primer elemento, que puede ser un
+   campo oculto). Un título vacío no ocupa lugar. */
+html.td-movil :is(#applicationPanel, .cuadrow) legend ~ * { clear: both; }
+html.td-movil :is(#applicationPanel, .cuadrow) legend.td-sin-texto { display: none !important; }
+
+/* ------------------------------------------------------------ campos */
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input, textarea)::placeholder { opacity: .8; }
+
+/* Solo lectura: se lee como texto, sin caja (salvo los que abren un calendario). */
+html.td-movil :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea)[readonly]:not(.hasDatepicker),
+html.td-movil :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea):disabled {
+  text-align: left !important; resize: none; text-overflow: ellipsis;
+}
+html.td-movil :is(#bcMain, .cuadrow) textarea[readonly]:not(.hasDatepicker),
+html.td-movil :is(#bcMain, .cuadrow) textarea:disabled { field-sizing: content; }
+/* Sin el hueco que deja debajo un campo de varias líneas (el de las letras que bajan). */
+html.td-movil :is(#bcMain, .cuadrow) textarea { vertical-align: top; }
+html.td-movil :is(#bcMain, .cuadrow) select:disabled {
+  opacity: 1;
+}
+
+/* Solo lectura con texto largo: se muestra la copia que se ajusta en varias líneas
+   (ver prepararEspejos en el JS). */
+html.td-movil :is(#bcMain, .cuadrow) :is(input, select).td-con-espejo { display: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) .td-valor {
+  display: block; flex: 1 1 0; overflow-wrap: anywhere; white-space: pre-wrap; text-align: left;
+}
+html.td-movil :is(#bcMain, .cuadrow) .td-valor[hidden] { display: none !important; }
+
+/* Ayudas “(?)” (sgd-movil.js las marca con td-ayuda): botón de ícono “help” de Material
+   en el color secundario, junto a su etiqueta. El texto “(?)” no se muestra; al tocarlo
+   se abre la ayuda en un cuadro (tooltip enriquecido de Material). */
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda.td-ayuda:not(#td-0) {
+  display: inline-flex !important; align-items: center; justify-content: center; vertical-align: middle;
+  position: relative; float: none !important; flex: 0 0 auto;
+}
+
+/* Zona táctil de 48 px aunque el ícono mida 20. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda::after { position: absolute; inset: -8px; }
+
+/* Los globos de Bootstrap y de jQuery UI no se usan: la ayuda sale en el cuadro de abajo. */
+html.td-movil :is(.tooltip, .ui-tooltip) { display: none !important; }
+html.td-movil #td-burbuja {
+  position: fixed; z-index: 3000; box-sizing: border-box; opacity: 0; pointer-events: none;
+}
+html.td-movil #td-burbuja.td-visible { opacity: 1; pointer-events: auto; }
+
+/* Marca de obligatorio “(*)” (td-marca, la pone sgd-movil.js): el asterisco de Material
+   (ícono “asterisk”) en el color de error; el texto “(*)” sigue en la página, sin verse.
+   Va al final de la etiqueta (dentro de un label, o si sgd-movil.js la pasó ahí:
+   td-obligatorio); si no, debajo del campo. Al tocarla muestra su texto (“Campo
+   Obligatorio”) en el mismo cuadro que las ayudas “(?)”. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca.td-marca {
+  display: flex; align-items: center; justify-content: center; position: relative; float: none !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca.td-marca:is(.td-obligatorio, label > a) {
+  display: inline-flex; vertical-align: -3px;
+}
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca::after {
+  position: absolute; left: 50%; top: 50%;
+}
+
+/* Desplegables: campo con flecha; al tocarlo, sgd-movil.js abre la hoja inferior. */
+html.td-movil :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not([size]):not(:disabled),
+html.td-movil :is(#bcMain, .cuadrow, .modal) select[size="1"]:not(:disabled) {
+  text-overflow: ellipsis;
+}
+
+/* Selector de rango de fechas del SGD (“Del: … Al: …”): con la forma de los demás
+   campos (borde, 48 px, ícono a la izquierda y la misma flecha de los desplegables). */
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas {
+  display: flex !important; align-items: center; box-sizing: border-box;
+}
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas > .cajaEtiqueta {
+  flex: 1 1 auto; text-align: left !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas > .cajaTriangulo { display: none !important; }
+
+/* Casillas y opciones. */
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input[type=checkbox], input[type=radio]) {
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------ botones */
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn {
+  display: inline-flex !important; align-items: center; justify-content: center;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:disabled,
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn.disabled { opacity: .38; }
+
+/* Grupos de botones pegados (Bootstrap): separados, cada uno con su forma. */
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) { display: inline-flex; flex-wrap: wrap; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .btn { float: none !important; }
+
+/* Lista vacía: sin cabecera, sin bordes y a todo el ancho (no en la primera columna);
+   el aviso del SGD (“No se encuentran registros.”) centrado, como en las demás listas.
+   El contador de registros, cuando el SGD lo deja vacío, no ocupa lugar. */
+html.td-movil :is(.dataTables_wrapper, .ui-datatable).td-con-vacia :is(.dataTables_scrollHead, .ui-datatable-scrollable-header, thead, tfoot) { display: none !important; }
+html.td-movil .ui-datatable.td-sin-filas { display: none !important; }
+html.td-movil table.td-vacia.td-vacia, html.td-movil table.td-vacia > tbody, html.td-movil table.td-vacia > tbody > tr {
+  display: block !important;
+}
+html.td-movil .dataTables_info:empty { display: none !important; }
+
+/* Si además lleva la flecha ▾ (ícono + menú), el ancho lo da el contenido: el fondo
+   cubre el ícono y la flecha, no solo una parte. */
+/* Flecha ▾ de los botones con lista: Bootstrap la dibuja con bordes y en blanco (pensada
+   para sus botones azules), así que sobre los botones claros de la vista adaptada casi no
+   se ve. Se cambia por la flecha de Material (arrow_drop_down; en la barra inferior, cuya
+   lista se abre hacia arriba, arrow_drop_up) en el color del texto del botón. */
+html.td-movil :is(#bcMain, .cuadrow) .caret.caret {
+  display: inline-block; vertical-align: middle;
+}
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono:has(.caret) {
+  justify-content: center;
+}
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono:has(.caret) > :is(img, .glyphicon, .fa, [class*=ui-icon]) { flex: 0 0 auto; }
+
+/* Regla general: lo que el SGD oculta con style="display: none" sigue oculto aunque
+   las reglas de aquí le den otro display (celdas pasadas a bloque, botones, filas…).
+   La especificidad alta le gana a cualquier regla de diseño de este archivo. */
+html.td-movil.td-movil :is(#bcMain, .cuadrow, #dlglogin_principal, #bottomPanel) [style*="display: none"]:not(#td-0):not(#td-1):not(#td-2):not(#td-3),
+html.td-movil.td-movil :is(#bcMain, .cuadrow, #dlglogin_principal, #bottomPanel) [style*="display:none"]:not(#td-0):not(#td-1):not(#td-2):not(#td-3) {
+  display: none !important;
+}
+
+/* Casillas y opciones con su texto (ver prepararCasillas): 18 px, alineadas con el
+   borde de los campos, texto de 14 px y 40 px de alto para tocarlas. */
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla {
+  display: inline-flex !important; align-items: center; float: none !important; vertical-align: middle;
+  white-space: normal;
+}
+html.td-movil :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]) {
+  flex: none; vertical-align: middle;
+}
+
+/* Enlace usado como botón de solo ícono (ver JS): igual que los botones de ícono. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono {
+  display: inline-flex !important; align-items: center; justify-content: center; vertical-align: middle;
+}
+
+/* Botones pegados a un campo (input-group-addon usado como enlace con acción, como
+   “Seleccionar” y “Limpiar” del ubigeo): botones tonales debajo del campo. */
+html.td-movil :is(#bcMain, .cuadrow) .input-group:has(> a.input-group-addon) {
+  display: flex !important; flex-wrap: wrap;
+}
+html.td-movil :is(#bcMain, .cuadrow) .input-group:has(> a.input-group-addon) > :is(input, select) { flex: 1 1 100% !important; }
+html.td-movil :is(#bcMain, .cuadrow) .input-group > a.input-group-addon {
+  display: inline-flex !important; align-items: center; flex: 0 0 auto; white-space: nowrap;
+}
+
+/* Listas de opciones de Bootstrap (botones con ▾, etiquetas). */
+html.td-movil .dropdown-menu.td-menu-derecha { left: auto !important; right: 0 !important; }
+html.td-movil .dropdown-menu > li > a {
+  display: flex !important; align-items: center; white-space: normal;
+}
+
+/* ------------------------------------------------------------ menú principal */
+/* Las secciones que no caben en una línea pasan a la siguiente: cada entidad puede tener
+   más o menos, y ninguna debe quedar cortada. */
+html.td-movil div#menu {
+  overflow: visible; display: flex !important; align-items: center; position: relative;
+}
+html.td-movil div#menu > * { float: none !important; }
+html.td-movil #appletIco {
+  top: var(--td-centro-menu, 60px) !important; transform: translateY(-50%); display: flex; align-items: center;
+}
+html.td-movil #appletIco .glyphicon { top: 0 !important; display: block; line-height: 1 !important; }
+html.td-movil div#menu ul.menu {
+  float: none !important; display: flex; flex-wrap: wrap; align-items: center; position: static !important;
+  height: auto !important; flex: 1 1 auto;
+}
+html.td-movil div#menu ul.menu > li { position: static !important; flex: none; }
+html.td-movil div#menu ul.menu > li.td-vacio { display: none !important; }
+html.td-movil div#menu ul.menu > li > a {
+  display: flex !important; align-items: center;
+}
+
+/* Línea bajo las secciones, de borde a borde: #menu empieza después del ícono de conexión. */
+html.td-movil div#menu::after {
+  content: '' !important; display: block !important; position: absolute; left: -100vw; right: 0; bottom: 0;
+  height: 1px; pointer-events: none;
+}
+
+/* Submenús: bajo la fila de botones, alineados con el suyo (sgd-movil.js calcula el lugar
+   para que nunca se salgan de la pantalla). */
+html.td-movil div#menu ul.menu > li > div {
+  top: 100% !important; left: var(--td-menu-x, 8px) !important; right: auto !important; overflow: visible !important;
+  z-index: 950 !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul {
+  float: none !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul > li {
+  float: none !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul > li > a {
+  float: none !important; display: flex !important; align-items: center;
+}
+html.td-movil div#menu ul.menu > li > div > ul > li > a > span {
+  white-space: normal;
+}
+/* Los menús los abre la aplicación: los de la página no se muestran. */
+html.td-movil.td-menu-nativo div#menu ul.menu > li > div,
+html.td-movil.td-menu-nativo .dropdown-menu, html.td-movil.td-menu-nativo .dropdown-backdrop { display: none !important; }
+html.td-movil div#menu.td-menu-cerrado ul.menu > li > div { visibility: hidden !important; opacity: 0 !important; }
+
+/* ------------------------------------------------------------ listas */
+
+/* Lista vacía: el mensaje del SGD, centrado. */
+html.td-movil :is(#bcMain, .cuadrow) td.dataTables_empty {
+  display: block !important; text-align: center !important;
+}
+html.td-movil #bcMain .paginacion > * {
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ------------------------------------------------------------ ventanas */
+html.td-movil .bloquea { opacity: 1 !important; }
+html.td-movil .cuadrow > .panel {
+  overflow: hidden;
+}
+html.td-movil .cuadrow .panel-heading {
+  position: relative;
+}
+html.td-movil .cuadrow .panel-heading .panel-title {
+  text-align: left;
+}
+html.td-movil .cuadrow .btn_close_modal {
+  position: absolute !important; right: 8px; top: 6px; display: flex !important; align-items: center;
+  justify-content: center; float: none !important;
+}
+html.td-movil .cuadrow .panel-footer {
+  display: flex; justify-content: flex-end;
+}
+html.td-movil .modal-backdrop.in { opacity: .32 !important; }
+html.td-movil .modal-header .close { opacity: 1; }
+
+/* Diálogo de Material: centrado, márgenes de 24 px y acciones como botones de texto
+   alineados a la derecha. La × sobra cuando hay botones (Cancelar cierra). */
+html.td-movil .modal.in { display: flex !important; box-sizing: border-box; overflow-y: auto; }
+html.td-movil .modal-footer {
+  display: flex; justify-content: flex-end; flex-wrap: wrap;
+}
+html.td-movil .modal-content:has(.modal-footer .btn) :is(.bootbox-close-button, .modal-header .close) { display: none !important; }
+html.td-movil .ui-widget-overlay { opacity: 1 !important; }
+
+/* ------------------------------------------------------------ calendarios */
+html.td-movil .ui-datepicker td :is(a, span) {
+  text-align: center !important; display: flex !important; align-items: center; justify-content: center;
+}
+html.td-movil .ui-datepicker td.ui-datepicker-unselectable span { opacity: .38; }
+/* Encabezado en una línea: anterior, mes y año, siguiente. Los siete días, del mismo ancho,
+   siempre dentro del calendario. */
+html.td-movil .ui-datepicker .ui-datepicker-header { display: flex !important; align-items: center; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a {
+  position: static !important; display: flex !important; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+html.td-movil .ui-datepicker .ui-datepicker-header > a > .ui-icon { position: static !important; }
+html.td-movil .ui-datepicker .ui-datepicker-title {
+  display: flex !important; align-items: center; justify-content: center; order: 1; flex: 1 1 auto; min-width: 0;
+}
+html.td-movil .ui-datepicker .ui-datepicker-next { order: 2; }
+html.td-movil .ui-datepicker .ui-datepicker-calendar { table-layout: fixed !important; width: 100% !important; }
+html.td-movil .seleccionaFecha::before, html.td-movil .seleccionaFecha::after { display: none !important; }
+html.td-movil .seleccionaFecha li {
+  display: flex; align-items: center;
+}
+
+/* ------------------------------------------------------------ pie de página */
+
+/* Una sola franja de ancho completo. El SGD pone el contenido en un bloque flotante
+   del 75 %, que dejaba el pie con 24 px de alto y el texto desbordado debajo. */
+html.td-movil #bottomPanel {
+  display: flow-root !important; float: none !important; box-sizing: border-box;
+}
+html.td-movil #bottomPanel > div { float: none !important; }
+html.td-movil #bottomPanel table { border-collapse: collapse; }
+html.td-movil #bottomPanel td { vertical-align: top; }
+
+/* ------------------------------------------------------------ aviso (snackbar) */
+#td-aviso {
+  position: fixed; left: 50%; bottom: 96px; z-index: 2147483001; box-sizing: border-box; opacity: 0;
+  pointer-events: none;
+}
+#td-aviso.td-visible { opacity: 1; pointer-events: auto; }
+html.td-movil:not(.td-con-barra) #td-aviso { bottom: 24px; }
+
+/* Avisos efímeros del SGD (“¡Éxito! …”, “¡Cuidado! …”, arriba a la derecha): como aviso
+   de Material, abajo y centrado, igual que el aviso de las ayudas, pero con el color de
+   su tipo (más abajo), que en el SGD distingue lo que salió bien, los avisos y los errores. */
+html.td-movil .notification.alert {
+  position: fixed !important; top: auto !important; left: 16px !important; right: 16px !important;
+  bottom: calc(96px + env(safe-area-inset-bottom)) !important; z-index: 2147482999 !important;
+  box-sizing: border-box;
+}
+html.td-movil:not(.td-con-barra) .notification.alert { bottom: 24px !important; }
+
+/* Avisos de Bootstrap del SGD (.alert): ícono del tipo a la izquierda (advertencia,
+   error, éxito o información; lo pone herramientas/iconos.py en --td-icono). */
+html.td-movil .alert.alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info) {
+  position: relative; opacity: 1 !important;
+}
+html.td-movil .alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info)::before {
+  position: absolute; left: 16px; top: 12px;
+}
+html.td-movil .notification.alert::before { top: 12px; }
+
+/* Avisos fijos del SGD que se cierran con su “x” (como “¡Cuidado! Documento con anexos
+   pendientes de firma”): flotaban sobre el formulario, arriba a la derecha. En la vista
+   adaptada van al inicio de la pantalla, en su propio lugar (sin tapar nada), como un
+   aviso en línea de Material del color de su tipo, y la “x” es un botón de 48 px. El SGD le
+   da z-index 1100, que en un hijo de flex se aplica aunque no esté posicionado y lo ponía
+   encima de los menús desplegables; se anula, igual que su desplazamiento (top, right). */
+html.td-movil :is(#bcMain, .cuadrow) :has(> .notification_shadow) { display: flex !important; flex-direction: column; }
+html.td-movil :is(#bcMain, .cuadrow) .notification_shadow.notification_shadow {
+  order: -1; position: relative !important; inset: auto !important; z-index: auto !important;
+  float: none !important; display: block;
+}
+html.td-movil .alert > button.close.close {
+  position: absolute; top: 2px; right: 2px; display: flex; align-items: center; justify-content: center;
+  float: none !important; opacity: 1 !important;
+}
+
+/* ------------------------------------------------------------ hoja inferior (desplegables) */
+#td-hoja {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: flex-end;
+  justify-content: center; opacity: 0;
+}
+#td-hoja.td-visible { opacity: 1; }
+#td-hoja .td-hoja {
+  display: flex; flex-direction: column;
+}
+#td-hoja .td-hoja-asa { opacity: .4; flex: none; }
+#td-hoja .td-hoja-titulo { flex: none; }
+#td-hoja .td-hoja-buscar {
+  flex: none;
+}
+#td-hoja .td-hoja-lista { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#td-hoja .td-hoja-op {
+  display: flex; align-items: center; justify-content: space-between; text-align: left;
+}
+#td-hoja .td-hoja-op[aria-selected="true"]::after {
+  flex: none;
+}
+#td-hoja .td-hoja-op:disabled { opacity: .38; }
+#td-hoja .td-hoja-vacia { text-align: center; }
+
+/* ------------------------------------------------------------ inicio de sesión */
+html.td-movil #dlglogin_principal {
+  position: static !important; box-sizing: border-box; display: flex; flex-direction: column;
+  justify-content: center;
+}
+html.td-movil #dlglogin_principal :is(table, tbody, tr, td) {
+  display: block !important; text-align: left !important;
+}
+html.td-movil #dlglogin_principal tr[style*="display: none"],
+html.td-movil #dlglogin_principal tr[style*="display:none"] { display: none !important; }
+html.td-movil #dlglogin_principal img[width="352"] {
+  display: block;
+}
+html.td-movil #dlglogin_principal #titulo_servicios {
+  text-align: center !important;
+}
+html.td-movil #dlglogin_principal input:is([type=text], [type=password]) {
+  box-sizing: border-box;
+}
+html.td-movil #dlglogin_principal #filaCaptcha .input-group { display: flex !important; align-items: center; }
+html.td-movil #dlglogin_principal #filaCaptcha .input-group-btn { display: block !important; flex: 0 0 auto; }
+html.td-movil #dlglogin_principal #imagenCaptcha {
+  flex: 1 1 0; object-fit: contain; box-sizing: border-box;
+}
+html.td-movil #dlglogin_principal .btn {
+  display: inline-flex !important; align-items: center; justify-content: center;
+}
+
+/* Enlaces de ayuda: botones de texto, centrados, debajo. */
+html.td-movil #dlglogin_principal .navbar-login {
+  display: flex !important; flex-wrap: wrap; justify-content: center;
+}
+html.td-movil #dlglogin_principal .navbar-login li { display: block !important; float: none !important; }
+html.td-movil #dlglogin_principal .navbar-login a {
+  display: inline-flex !important; align-items: center;
+}
+
+/* “Procesando”: como diálogo de Material. */
+html.td-movil #loadding.box {
+  position: fixed !important; left: 50% !important; top: 50% !important; box-sizing: border-box;
+  text-align: center;
+}
+html.td-movil #loadding > * { float: none !important; text-align: center !important; }
+html.td-movil #loadding .image { display: flex; justify-content: center; }
+
+/* ============================================================== 3. menos de 1024 px */
+
+@media (max-width: 1023px) {
+  /* El recorte a lo ancho no debe convertir a body en otra zona de desplazamiento (con
+     “hidden” en los dos, habría una dentro de otra): se desplaza solo la página. */
+  html.td-movil { overflow-x: hidden !important; }
+  html.td-movil body { overflow-x: clip !important; }
+  html.td-movil #bcMain {
+    position: relative !important; display: flex !important; flex-direction: column; box-sizing: border-box;
+  }
+
+  /* El pie queda siempre al final de la pantalla, aunque la página sea corta. */
+  html.td-movil #leftPane { flex: 1 0 auto; }
+  html.td-movil #applicationPanel .ui-panel,
+  html.td-movil #applicationPanel .ui-panel-body,
+  html.td-movil #applicationPanel form,
+  html.td-movil .td-ancho {
+    box-sizing: border-box !important;
+  }
+  html.td-movil fieldset { box-sizing: border-box; }
+  html.td-movil :is(#bcMain, .cuadrow) :is(input, select, textarea) {
+    box-sizing: border-box !important;
+  }
+  html.td-movil #headPanel_top { display: flex !important; align-items: center; }
+  html.td-movil #headPanel_top::before { content: ''; flex: 0 0 auto; }
+  html.td-movil #headPanel_top > div {
+    position: static !important; left: auto !important; flex: 1 1 auto; min-width: 0;
+  }
+  html.td-movil #titulo_interno { display: none !important; }
+  html.td-movil #headPanel_top td:last-child { text-align: right; }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] {
+    display: flex !important; align-items: center; justify-content: space-between;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon {
+    order: 2; flex: 0 0 auto;
+  }
+
+  /* Títulos de panel con partes en posición absoluta dentro de una caja de alto fijo
+     (“Vistos Buenos” a la izquierda, “Grupo: [lista] [botón]” a la derecha): cada parte
+     en su propia línea, a todo el ancho. */
+  html.td-movil :is(#bcMain, .cuadrow) .panel-title > div { display: flex; flex-wrap: wrap; align-items: center; }
+  html.td-movil :is(#bcMain, .cuadrow) .panel-title > div > div { position: static !important; flex: 1 1 100%; }
+
+  /* Barras de botones (tabletas): arriba, en las filas que hagan falta. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra {
+    position: sticky; top: 0; z-index: 20; display: flex !important; flex-wrap: wrap !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn { flex: 0 0 auto !important; float: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .td-mas { display: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra :not(.btn):has(.btn) { display: contents !important; }
+
+  /* Ventanas: centradas, con margen. */
+  html.td-movil .cuadrow {
+    overflow: auto; left: 50% !important; top: 3vh !important; position: fixed !important;
+  }
+  html.td-movil .ui-dialog { left: 2vw !important; }
+  html.td-movil .ui-resizable-handle { display: none !important; }
+
+  /* Árboles. */
+  html.td-movil ul.dynatree-container {
+    position: static !important; white-space: normal !important;
+  }
+  html.td-movil span.dynatree-node { display: flex !important; align-items: center; white-space: normal !important; }
+
+  /* Flecha, conector e ícono conservan su tamaño: el texto largo no los aplasta. */
+  html.td-movil span.dynatree-node > :not(a):not(.dynatree-title) { flex: 0 0 auto !important; }
+  html.td-movil span.dynatree-node a, html.td-movil span.dynatree-node .dynatree-title {
+    white-space: normal !important; flex: 1 1 auto;
+  }
+  html.td-movil [id^=resizable] {
+    position: relative !important; overflow: visible !important;
+  }
+
+  /* Tablas pequeñas (hasta 3 columnas): tabla con cabecera y cuerpo alineados. */
+  html.td-movil table.td-compacta { display: table !important; table-layout: fixed !important; }
+  html.td-movil table.td-compacta > tbody { display: table-row-group !important; }
+  html.td-movil table.td-compacta > tbody > tr { display: table-row !important; }
+  html.td-movil table.td-compacta > tbody > tr > td,
+  html.td-movil table.td-compacta > thead > tr > th {
+    white-space: normal !important; overflow-wrap: break-word; hyphens: auto; vertical-align: top;
+  }
+  html.td-movil table.td-compacta > tbody > tr.oculto,
+  html.td-movil table.td-compacta > tbody > tr[style*="display:none"],
+  html.td-movil table.td-compacta > tbody > tr[style*="display: none"],
+  html.td-movil table.td-compacta > tbody > tr > td[style*="display:none"],
+  html.td-movil table.td-compacta > tbody > tr > td[style*="display: none"],
+  html.td-movil table.td-compacta > tbody > tr > td.td-oculta,
+  html.td-movil table.td-compacta > thead > tr > th.td-oculta { display: none !important; }
+  html.td-movil table.td-compacta > * > tr > .td-col-accion { text-align: center !important; }
+  html.td-movil table.td-compacta :is(.toolTipTabla, .toolTipTablaDlg) { white-space: normal !important; overflow: visible !important; }
+  html.td-movil .dataTables_scrollHead:has(table.td-compacta) { overflow: visible !important; }
+
+  /* Tabla pequeña con un botón por fila (Referencia, …): lista de Material (ver
+     prepararCompacta en el JS). Sin cabecera ni bordes; filas de 56 px como mínimo,
+     separadas por una línea; el botón, de ícono y de 48 px, al final y alineado con la
+     primera línea (en una fila de una sola línea queda centrado). */
+  html.td-movil table.td-compacta.td-lista-acciones,
+  html.td-movil table.td-compacta.td-lista-acciones > tbody { display: block !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > thead,
+  html.td-movil table.ui-state-default.td-compacta.td-cabecera-oculta { display: none !important; }
+  html.td-movil table.td-cabecera-oculta,
+  html.td-movil :is(.ui-datatable-scrollable-header, .dataTables_scrollHead):has(table.td-cabecera-oculta) { display: none !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-repetida.td-repetida { display: none !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr {
+    display: block !important; position: relative; box-sizing: border-box;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td {
+    display: block !important; text-align: left !important; hyphens: manual !important;
+    overflow-wrap: anywhere;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal {
+    display: inline !important;
+  }
+  /* Sin botones: cada dato en su línea; se elige tocando la fila. */
+  html.td-movil table.td-lista-acciones.td-lista-datos > tbody > tr { cursor: pointer; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal { display: block !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-vacio { display: none !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-sin-cortes { white-space: nowrap !important; overflow-wrap: normal; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal + td.td-lista-principal::before { white-space: normal; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-col-accion {
+    position: absolute !important; right: 0; top: 4px;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) {
+    display: inline-flex !important; align-items: center; justify-content: center;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) > * {
+    position: static !important; float: none !important;
+  }
+}
+
+/* ============================================================== 4. teléfono */
+
+@media (max-width: 599px), (max-width: 1023px) and (max-height: 499px) {
+  /* Tablas con títulos de columna (ver prepararRejillas): etiqueta de fila arriba y
+     los campos lado a lado, cada uno con su título encima. */
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr.td-rejilla-cab { display: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr { display: flex !important; flex-wrap: wrap; align-items: flex-end; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td { display: block !important; flex: 1 1 0; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td.td-rejilla-etiqueta { flex: 1 1 100%; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td.td-corto { flex: 0 0 80px; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td.td-rejilla-botones { flex: 1 1 100%; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td:empty { display: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td[data-td-etiqueta]::before {
+    display: block;
+  }
+
+  /* Una tabla que todavía no es lista (vacía, antes de la primera búsqueda) no debe
+     ensanchar la página: se desplaza dentro de su recuadro. */
+  html.td-movil :is(#bcMain, .cuadrow) .ui-datatable-fixed:not(:has(.td-tarjetas)) { overflow-x: auto; }
+
+  /* Selector de periodo: opciones; los calendarios o el año y mes, si se eligen; y al final
+     las fechas (en dos columnas) y los botones (iguales, uno al lado del otro). */
+  html.td-movil .seleccionaFecha:not([style*="display: none"]):not([style*="display:none"]) { display: flex !important; flex-direction: column; }
+  html.td-movil .seleccionaFecha { width: min(336px, calc(100vw - 56px)) !important; box-sizing: border-box !important; }
+  html.td-movil .seleccionaFecha .selectContent { display: contents !important; }
+  html.td-movil .seleccionaFecha :is(.rangoFechas, .anioMes) { order: 1; }
+  html.td-movil .seleccionaFecha .selectContent > div { order: 2; }
+  /* Cada calendario, con el nombre que el SGD le da a su fecha. */
+  html.td-movil .seleccionaFecha .fechaIni::before { content: 'DESDE'; }
+  html.td-movil .seleccionaFecha .fechaFin::before { content: 'HASTA'; }
+  html.td-movil .seleccionaFecha :is(.fechaIni, .fechaFin)::before { display: block; }
+  html.td-movil .seleccionaFecha :is(.selectContent, .rangoFechas, .anioMes, .fechaIni, .fechaFin) { float: none !important; }
+  html.td-movil .seleccionaFecha .selectContent > div {
+    width: auto !important; display: grid !important; grid-template-columns: 1fr 1fr;
+  }
+  html.td-movil .seleccionaFecha .selectContent > div > div { float: none !important; min-width: 0; }
+  html.td-movil .seleccionaFecha .selectContent > div :is(label, input) { display: block !important; box-sizing: border-box !important; }
+
+  html.td-movil .seleccionaFecha .anioMes:not([style*="display: none"]):not([style*="display:none"]) > div { display: grid !important; grid-template-columns: 1fr 1fr; }
+  html.td-movil .seleccionaFecha .comboFechas { float: none !important; min-width: 0; }
+
+  /* El panel, por encima de la página (sgd-movil.js calcula el lugar). El SGD lo hace crecer
+     al abrirlo cambiando su tamaño: aquí esa animación la hace el tema. */
+  html.td-movil.td-con-periodo { overflow-y: hidden !important; }
+  html.td-movil .td-periodo {
+    z-index: 1000 !important; width: auto !important; height: auto !important; opacity: 1 !important;
+    overflow: visible !important; margin: 0 !important; padding: 0 !important;
+  }
+  html.td-movil .td-periodo-sale { position: absolute; pointer-events: none; }
+  html.td-movil .td-velo { position: fixed; inset: 0; touch-action: none; padding-bottom: env(safe-area-inset-bottom); }
+  html.td-movil .td-periodo .seleccionaFecha.seleccionaFecha {
+    position: fixed !important; margin: 0 !important; overflow-x: hidden !important; overflow-y: auto !important;
+    overscroll-behavior: contain; scrollbar-width: none;
+  }
+  html.td-movil .td-periodo .seleccionaFecha::-webkit-scrollbar { display: none; }
+  html.td-movil .td-periodo .seleccionaFecha > * { flex: 0 0 auto; }
+  html.td-movil .td-periodo .selectContent > * { flex: 0 0 auto; }
+  html.td-movil .td-periodo .selectContent > div { position: sticky; bottom: 0; z-index: 1; }
+
+  /* Pie: en una columna. */
+  html.td-movil #bottomPanel :is(table, tbody, tr, td) { display: block !important; }
+  html.td-movil #bottomPanel { overflow-wrap: anywhere; }
+
+  /* Formularios armados con tablas: una sola columna, etiqueta arriba. */
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar),
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar),
+  html.td-movil .td-form-tabla {
+    display: block !important;
+  }
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody,
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr,
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr > td,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr > td {
+    display: block !important; text-align: left !important;
+  }
+
+  /* Campo con su botón al lado (buscar, agregar). */
+  html.td-movil #bcMain #applicationPanel .td-con-boton { display: flex !important; align-items: center; flex-wrap: wrap; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > .td-etiqueta { flex: 1 1 100%; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > input:not([type=hidden]),
+  html.td-movil #bcMain #applicationPanel .td-con-boton > select { flex: 1 1 0 !important; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > :is(.btn, .input-group-btn) { flex: 0 0 auto; }
+
+  /* Varios campos seguidos: cada etiqueta en su línea; debajo, el campo con su botón. */
+  html.td-movil #bcMain #applicationPanel .td-varios { display: flex !important; flex-wrap: wrap; align-items: center; }
+  html.td-movil #bcMain #applicationPanel .td-varios > :is(input:not([type=hidden]), select, textarea) {
+    flex: 1 1 100% !important;
+  }
+  html.td-movil #bcMain #applicationPanel .td-varios > :is(input, select, textarea):has(+ .btn) { flex-basis: calc(100% - 56px) !important; }
+  html.td-movil #bcMain #applicationPanel .td-varios > .btn { flex: 0 0 auto; }
+  html.td-movil #bcMain #applicationPanel .td-varios > .td-etiqueta { flex: 1 1 100%; }
+  html.td-movil #bcMain #applicationPanel :is(.td-varios, .td-con-boton)[style*="display: none"],
+  html.td-movil #bcMain #applicationPanel :is(.td-varios, .td-con-boton)[style*="display:none"] { display: none !important; }
+
+  /* Campos cortos con etiqueta en la misma celda (los :not(#…) solo suben la
+     prioridad sobre las reglas de tablas de formulario): etiqueta arriba (igual que las
+     demás) y los campos en una línea, cada uno según el ancho que pide el SGD. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) {
+    display: flex !important; flex-wrap: wrap; align-items: center; text-align: left !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > .td-etiqueta { flex: 1 1 100%; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text] {
+    flex: var(--td-ch, 8) 1 calc(var(--td-ch, 8) * 1ch + 32px) !important;
+  }
+
+  /* Muy corto (hasta 3 caracteres, como “Atender en: 0 días”): no se estira. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text].td-corto { flex: 0 0 64px !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text][readonly]:not(.hasDatepicker) {
+    flex: 0 0 auto !important; field-sizing: content;
+  }
+  html.td-movil .input-group { display: flex !important; }
+  html.td-movil .input-group > input { flex: 1 1 auto; }
+  html.td-movil .input-group > :is(.input-group-btn, .input-group-addon) { flex: 0 0 auto !important; }
+  html.td-movil .input-group:has(> .td-valor) { align-items: center; }
+
+  /* Celda que solo tiene “:” (el SGD separa la etiqueta y los dos puntos en celdas):
+     con la etiqueta encima del campo, sobra. */
+  html.td-movil :is(#bcMain, .cuadrow) td.td-dos-puntos { display: none !important; }
+
+  /* Botones de agregar y quitar filas: en fila. */
+  html.td-movil .toolbar-left-vertical { display: flex; }
+  html.td-movil .toolbar-left-vertical > br { display: none; }
+
+  /* Pie de las listas: “Mostrar n registros por página”, páginas y total. */
+  html.td-movil #bcMain div:has(> .paginacion) { flex-wrap: wrap !important; }
+  html.td-movil #bcMain div:has(> .paginacion) > div:first-child { flex: 1 1 100%; }
+  html.td-movil #bcMain #pageSizeSelect { display: inline-block !important; }
+  html.td-movil #bcMain .paginacion { display: flex; flex-wrap: wrap; }
+
+  /* Ventanas a pantalla completa (Material: ventana de pantalla completa). */
+  html.td-movil .cuadrow {
+    top: 0 !important; left: 0 !important;
+  }
+  html.td-movil .cuadrow .panel-heading { position: sticky; top: 0; z-index: 5; }
+  html.td-movil .ui-dialog { left: 16px !important; }
+
+  /* -------------------------------------------------- barra de acciones abajo */
+  html.td-movil.td-con-barra body { box-sizing: border-box !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra {
+    position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    top: auto !important; z-index: 900 !important; flex-wrap: nowrap !important;
+  }
+  html.td-movil .cuadrow .td-barra { z-index: 1001 !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn {
+    flex: 1 1 0 !important; display: flex !important; flex-direction: column; align-items: center;
+    justify-content: flex-start; white-space: normal !important; overflow-wrap: break-word;
+    text-align: center; overflow: hidden;
+  }
+
+  /* Indicador del ícono (la “píldora” de la barra de navegación de Material). */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn > :is(span, i, img):first-child {
+    top: 0 !important; display: flex !important; align-items: center; justify-content: center;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn:disabled, html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.disabled { opacity: .38; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .td-mas { display: flex !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.td-extra { display: none !important; }
+
+  /* Botón dividido (Atender/Derivar ▾): la flecha, angosta y pegada a su botón. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.dropdown-toggle {
+    flex: 0 0 24px !important; justify-content: center;
+  }
+
+  /* Si el botón ya abre la lista (td-abre-lista), la flecha sobra. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.dropdown-toggle.td-flecha-unida { display: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .open > .dropdown-menu {
+    position: fixed !important; top: auto !important; left: 8px !important; right: auto !important;
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Menú “Más”: fondo atenuado y opciones que suben desde la barra. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta::before {
+    position: fixed; inset: 0; z-index: -1;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta .btn.td-extra {
+    display: flex !important; position: fixed !important; right: 12px; left: auto;
+    bottom: calc(88px + env(safe-area-inset-bottom) + var(--td-i, 0) * 56px); flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  /* -------------------------------------------------- página de inicio */
+  html.td-movil #divBandejaEntrada > table,
+  html.td-movil #divBandejaEntrada > table > tbody,
+  html.td-movil #divBandejaEntrada > table > tbody > tr,
+  html.td-movil #divBandejaEntrada > table > tbody > tr > td { display: block !important; }
+  html.td-movil #divTablaBandejaEntrada { display: flex; flex-direction: column; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) {
+    /* El título y su texto, juntos y centrados, sea cual sea el alto de la tarjeta. */
+    display: grid !important; grid-template-columns: 52px 1fr 20px; grid-template-rows: 1fr auto auto 1fr; align-items: center;
+  }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active)::after {
+    grid-column: 3; grid-row: 1 / -1; text-align: center;
+  }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) .badge {
+    grid-column: 1; grid-row: 1 / -1; float: none !important; text-align: center;
+  }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) h4 { grid-column: 2; grid-row: 2; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) p { grid-column: 2; grid-row: 3; }
+  /* Título con ícono: el ícono, centrado con el texto. */
+  html.td-movil .list-group-item-heading:has(> .glyphicon:first-child) { display: flex !important; align-items: center; }
+  html.td-movil .list-group-item-heading > .glyphicon:first-child { flex: 0 0 auto; }
+  html.td-movil #divTablaBandejaEntrada > a.td-cero { opacity: .6; }
+
+  /* -------------------------------------------------- listas como tarjetas */
+  html.td-movil .td-tarjetas :is(.dataTables_scrollHead, thead) { display: none !important; }
+  html.td-movil .td-tarjetas :is(.dataTables_scroll, .dataTables_scrollBody) {
+    overflow: visible !important;
+  }
+  html.td-movil table.td-tarjetas, html.td-movil .td-tarjetas table.dataTable {
+    display: block !important; table-layout: auto !important;
+  }
+  html.td-movil table.td-tarjetas > tbody, html.td-movil .td-tarjetas table.dataTable > tbody { display: block !important; }
+  html.td-movil table.td-tarjetas > tbody > tr, html.td-movil .td-tarjetas table.dataTable > tbody > tr {
+    display: block !important;
+  }
+  html.td-movil table.td-tarjetas > tbody > tr > td, html.td-movil .td-tarjetas table.dataTable > tbody > tr > td {
+    display: flex !important; box-sizing: border-box !important; white-space: normal !important;
+    overflow: visible !important; text-overflow: clip !important; text-align: left !important;
+  }
+  html.td-movil .td-tarjetas td[data-td-etiqueta]::before {
+    flex: 0 0 min(34%, 144px);
+  }
+  html.td-movil .td-tarjetas tr.row_selected td[data-td-etiqueta]::before { opacity: .8; }
+  html.td-movil table.td-tarjetas > tbody > tr:is(.oculto, [style*="display:none"], [style*="display: none"]),
+  html.td-movil .td-tarjetas table.dataTable > tbody > tr:is(.oculto, [style*="display:none"], [style*="display: none"]),
+  html.td-movil table.td-tarjetas > tbody > tr > td:is(.td-oculta, [style*="display:none"], [style*="display: none"]),
+  html.td-movil .td-tarjetas table.dataTable > tbody > tr > td:is(.td-oculta, [style*="display:none"], [style*="display: none"]) {
+    display: none !important;
+  }
+  html.td-movil .ui-datatable-scrollable-body:has(> table:is(.td-tarjetas, .td-compacta)) {
+    overflow: visible !important;
+  }
+  html.td-movil .td-tarjetas td.td-acciones { justify-content: flex-start; }
+
+  /* Celda que solo indica el estado de la fila (ícono de correcto o de error): en la
+     esquina superior derecha de la tarjeta, sin ocupar una línea. */
+  html.td-movil table.td-tarjetas > tbody > tr:has(> td.td-estado) { position: relative; }
+  html.td-movil table.td-tarjetas > tbody > tr > td.td-estado.td-estado {
+    position: absolute; top: 12px; right: 16px;
+  }
+  html.td-movil .td-tarjetas td :is(input[type=text], select) { flex: 1 1 auto; }
+  html.td-movil .td-tarjetas :is(.toolTipTabla, .toolTipTablaDlg) { white-space: normal !important; overflow: visible !important; }
+  html.td-movil table.td-cabecera-oculta { display: none !important; }
+}
+
+/* ============================================================== 5. teléfono girado */
+/* Poco alto y más ancho: usa lo mismo que el teléfono (los @media de arriba), y el
+   selector de periodo pone las fechas y los botones en una línea, y los dos calendarios
+   uno al lado del otro. */
+@media (min-width: 600px) and (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil .td-periodo .seleccionaFecha .selectContent > div {
+    grid-template-columns: 1fr 1fr auto auto; align-items: center;
+  }
+  html.td-movil .td-periodo .seleccionaFecha .selectContent > div > .btn { width: auto !important; min-width: 104px; }
+  html.td-movil .td-periodo .seleccionaFecha .rangoFechas:not([style*="display: none"]):not([style*="display:none"]) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; }
+  html.td-movil .td-periodo .seleccionaFecha .fechaFin.fechaFin.fechaFin { margin-top: 0 !important; }
+  html.td-movil .td-periodo .seleccionaFecha :is(.fechaIni, .fechaFin) { min-width: 0; }
+}

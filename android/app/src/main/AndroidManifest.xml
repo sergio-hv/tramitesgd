@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Notificación fija “Conectado al SGD” que evita que Android cierre la aplicación. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:name=".AplicacionTramiteDoc"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Tema"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ActividadPrincipal"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ActividadDocumentos"
+            android:exported="false"
+            android:label="@string/documentos"
+            android:parentActivityName=".ActividadPrincipal" />
+
+        <activity
+            android:name=".ActividadConfiguracion"
+            android:exported="false"
+            android:label="@string/configuracion"
+            android:parentActivityName=".ActividadPrincipal" />
+
+        <service
+            android:name=".ServicioConexion"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Mantener la conexión con el Sistema de Gestión Documental mientras se editan documentos en otras aplicaciones" />
+        </service>
+
+        <!-- Entrega los documentos de TramiteSGD a otras aplicaciones (visor de PDF, Word). -->
+        <provider
+            android:name=".ProveedorArchivos"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Ubicación “TramiteSGD” en la aplicación Archivos y en el selector de Word, Gmail, etc. -->
+        <provider
+            android:name=".ProveedorDocumentos"
+            android:authorities="${applicationId}.documentos"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+    </application>
+</manifest>

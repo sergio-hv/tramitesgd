@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ajustes",
+  "description": "Ventana de Ajustes: solo puede cerrarse a sí misma; las órdenes propias de la aplicación están permitidas por omisión.",
+  "windows": ["ajustes"],
+  "permissions": ["core:default", "core:window:allow-close"]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Igual que values/themes.xml: Material 3 ya adapta los colores al modo oscuro. -->
+    <style name="Tema" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!-- Fondo negro puro (opción “Negro” del modo oscuro): la superficie pasa a negro y
+         los contenedores se escalonan desde allí, para que tarjetas y ventanas se sigan
+         distinguiendo. El color de acento no cambia. -->
+    <style name="SuperposicionNegro" parent="">
+        <item name="android:colorBackground">#000000</item>
+        <item name="colorSurface">#000000</item>
+        <item name="colorSurfaceDim">#000000</item>
+        <item name="colorSurfaceBright">#2a2b2f</item>
+        <item name="colorSurfaceContainerLowest">#000000</item>
+        <item name="colorSurfaceContainerLow">#0e0f12</item>
+        <item name="colorSurfaceContainer">#141519</item>
+        <item name="colorSurfaceContainerHigh">#1d1e22</item>
+        <item name="colorSurfaceContainerHighest">#28292d</item>
+    </style>
+</resources>

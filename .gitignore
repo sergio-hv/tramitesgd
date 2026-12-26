@@ -1,0 +1,17 @@
+target/
+*.dmg
+.DS_Store
+
+# Documentos internos de mantenimiento: fuera del repositorio.
+privado/
+
+# Claves y certificados de firma: nunca al repositorio.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.mobileprovision
+
+# Archivos temporales de Python.
+__pycache__/

@@ -1,0 +1,1039 @@
+/*
+ * Vista adaptada del SGD: tema de iOS. GENERADO por herramientas/tema_ios.py: no se
+ * edita aquí, sino en sus fuentes (herramientas/tema-ios/ y el tema Material).
+ *
+ * Cómo se ve en iOS: colores del sistema, SF Pro, medidas de iOS (letra de 17 pt,
+ * controles de 44 pt), campos rellenos, botones en cápsula, menús y avisos
+ * translúcidos e íconos de SF Symbols. Se carga después de sgd-estructura.css, igual
+ * que el tema Material en Android.
+ */
+
+
+/* ============================================================== 1. variables */
+
+/* Colores de iOS (los semánticos del sistema: fondo agrupado, etiquetas, separadores,
+   rellenos, azul, rojo, verde y naranja), con el color de acento de la aplicación. La
+   aplicación los reemplaza al iniciar por los que el sistema resuelve en ese momento
+   (modo claro u oscuro, contraste aumentado); estos son los de omisión. Los nombres son
+   los mismos que usa la estructura común (--c-…), con valores de iOS. */
+html.td-movil {
+  --c-primary: #286ec0; --c-on-primary: #ffffff; --c-primary-cont: #e0eaf6; --c-on-primary-cont: #1f5aa0;
+  --c-sec-cont: #e9e9eb; --c-on-sec-cont: #286ec0;
+  --c-error: #ff3b30; --c-on-error: #ffffff; --c-error-cont: #ffe4e2; --c-on-error-cont: #c4001a;
+  --c-exito: #248a3d; --c-on-exito: #ffffff; --c-exito-cont: #ddf5e3; --c-on-exito-cont: #1b6c30;
+  --c-aviso: #c76e00; --c-aviso-cont: #fff0d9; --c-on-aviso-cont: #7a4500;
+  --c-surface: #f2f2f7; --c-on-surface: #000000; --c-on-surface-var: #8a8a8e;
+  --c-sc-lowest: #ffffff; --c-sc-low: #ffffff; --c-sc: #ffffff; --c-sc-high: #ffffff; --c-sc-highest: #e5e5ea;
+  --c-outline: #c6c6c8; --c-outline-var: #dcdcde; --c-fill: #eeeef0; --c-scrim: rgba(0, 0, 0, .2);
+  --c-inverse-surface: #ffffff; --c-inverse-on-surface: #000000;
+  /* Esquinas: campos 10, celdas agrupadas 14, ventanas 20; botones en cápsula. */
+  --r-xs: 6px; --r-s: 8px; --r-m: 10px; --r-l: 14px; --r-xl: 20px; --r-full: 999px;
+  --f: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  /* Movimiento de iOS: rápido al inicio y suave al final. */
+  --mov: cubic-bezier(.32, .72, 0, 1);
+  --sombra-1: none;
+  --sombra-3: 0 10px 40px rgba(0, 0, 0, .16), 0 2px 8px rgba(0, 0, 0, .06);
+  /* Fondo translúcido de iOS (menús, avisos, ayudas). */
+  --vidrio: saturate(180%) blur(24px);
+  color-scheme: light;
+}
+
+html.td-movil.td-oscuro {
+  --c-primary: #6aa6f0; --c-on-primary: #06203d; --c-primary-cont: #1d2a3b; --c-on-primary-cont: #8ab8f3;
+  --c-sec-cont: #2c2c2e; --c-on-sec-cont: #6aa6f0;
+  --c-error: #ff453a; --c-on-error: #ffffff; --c-error-cont: #3a1d1b; --c-on-error-cont: #ff6961;
+  --c-exito: #30d158; --c-on-exito: #000000; --c-exito-cont: #18301f; --c-on-exito-cont: #5fdc7e;
+  --c-aviso: #ff9f0a; --c-aviso-cont: #3a2a12; --c-on-aviso-cont: #ffb340;
+  --c-surface: #000000; --c-on-surface: #ffffff; --c-on-surface-var: #8d8d93;
+  --c-sc-lowest: #000000; --c-sc-low: #1c1c1e; --c-sc: #2c2c2e; --c-sc-high: #2c2c2e; --c-sc-highest: #3a3a3c;
+  --c-outline: #38383a; --c-outline-var: #38383a; --c-fill: #2a2a2d; --c-scrim: rgba(0, 0, 0, .45);
+  --c-inverse-surface: #2c2c2e; --c-inverse-on-surface: #ffffff;
+  --sombra-3: 0 10px 40px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+
+/* ============================================================== derivado del tema Material */
+/* (generado: los mismos componentes con las medidas de iOS) */
+
+/* ============================================================== 2. componentes */
+
+/* ------------------------------------------------------------ base */
+html.td-movil, html.td-movil body, html.td-movil #bcMain, html.td-movil #leftPane,
+html.td-movil #applicationPanel { background: var(--c-surface) !important; color: var(--c-on-surface) !important; }
+html.td-movil :is(body, body *):not(.glyphicon):not(.fa):not([class^="fa-"]):not([class*=" fa-"]):not(.caret) { font-family: var(--f) !important; }
+html.td-movil #bcMain :is(.panel, .panel-body, .panel-default, .ui-widget-content, .ui-panel,
+  .ui-panel-body, .ui-widget-header, .well, table, tbody, thead, tr, td, th, .dataTables_wrapper,
+  .dataTables_scrollBody, .dataTables_scrollHead, .ui-datatable, .ui-datatable-scrollable-body,
+  .ui-datatable-scrollable-header),
+html.td-movil .cuadrow :is(.panel, .panel-body, .panel-default, .ui-widget-content, table, tbody,
+  thead, tr, td, th, .dataTables_wrapper, .dataTables_scrollBody, .ui-datatable,
+  .ui-datatable-scrollable-body, .ui-datatable-scrollable-header) { background-color: transparent !important; background-image: none !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .ui-dialog)
+  :is(td, th, label, span, p, div, li, legend, h1, h2, h3, h4, h5, h6, strong, b, font, fieldset):not([style*="color"]) { color: var(--c-on-surface); }
+html.td-movil.td-oscuro :where(#bcMain, .cuadrow, .modal, .ui-dialog)
+  :where(td, th, label, span, p, div, li, legend, h1, h2, h3, h4, h5, h6, strong, b, font, fieldset, small):where(:not([style*="color"])) { color: var(--c-on-surface) !important; }
+html.td-movil.td-oscuro :where(#bcMain, .cuadrow, .modal)
+  :where(div, table, tbody, tr, td, th, ul, li, form, p, fieldset):where(:not(.badge):not(.label):not(.progress-bar)) { background-color: transparent !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal) a:not(.btn) { color: var(--c-primary); }
+html.td-movil :is(#bcMain, .cuadrow) :is([style*="color: red"], [style*="color:red"], [style*="color:#F00"], [style*="color: #F00"], .text-danger, .rojo) { color: var(--c-error) !important; }
+
+/* ------------------------------------------------------------ títulos de pantalla */
+html.td-movil #applicationPanel .ui-panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html.td-movil :where(#bcMain, .cuadrow) :where(td, th) { padding: 0; }
+html.td-movil #applicationPanel .ui-panel-titlebar { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--c-on-surface) !important; padding: 16px 16px 4px !important; font-size: 20px !important; font-weight: 400 !important; line-height: 1.3 !important; text-shadow: none !important; }
+html.td-movil #applicationPanel .ui-panel-titlebar * { color: inherit !important; font-size: inherit !important; font-weight: inherit !important; }
+
+/* ------------------------------------------------------------ recuadros (fieldset) */
+html.td-movil :is(#applicationPanel, .cuadrow) fieldset { background: var(--c-sc-low) !important; border: 0 !important; border-radius: var(--r-l) !important; padding: 12px 16px 16px !important; margin: 0 0 12px !important; box-shadow: none !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) .panel-group:has(> .panel) { margin: 0 0 12px !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) .panel-group > .panel { margin: 0 !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) :is(tbody, tr, td):has(:is(fieldset, .panel-group)):not(#td-0):not(#td-1) { padding-top: 0 !important; padding-bottom: 0 !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) fieldset fieldset { background: transparent !important; border: 1px solid var(--c-outline-var) !important; border-radius: var(--r-m) !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) fieldset:not(:has(> legend)):has(> :is(.btn-group, .td-barra)):not(:has(> :not(.btn-group, .td-barra, input[type=hidden], script, br))) { background: transparent !important; padding: 0 !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) legend { width: 100% !important; border: 0 !important; margin: 0 0 8px !important; padding: 0 !important; background: none !important; color: var(--c-primary) !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: normal; line-height: 20px !important; }
+
+/* ------------------------------------------------------------ etiquetas */
+html.td-movil #applicationPanel form table:not(.td-tarjetas):not(.td-compacta) td,
+html.td-movil .cuadrow table:not(.td-tarjetas, .td-compacta, .dataTable, .ui-state-default, .ui-datatable-data, .ui-datatable-edit-data, .ui-datepicker-calendar) td,
+html.td-movil :is(#applicationPanel, .cuadrow) label { font-size: 13px; color: var(--c-on-surface-var) !important; letter-spacing: normal; }
+
+/* ------------------------------------------------------------ campos */
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input[type=text], input[type=password], input[type=number],
+  input[type=email], input[type=date], input:not([type]), textarea, select) { background: transparent !important; color: var(--c-on-surface) !important; border: 1px solid var(--c-outline) !important; border-radius: var(--r-xs) !important; box-shadow: none !important; min-height: 44px; padding: 0 12px !important; font-size: 17px !important; line-height: 1.4 !important; outline: none !important; transition: border-color .15s var(--mov), box-shadow .15s var(--mov); }
+html.td-movil :is(#bcMain, .cuadrow, .modal) textarea { padding: 12px !important; min-height: 72px; }
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input, textarea, select):focus { border-color: var(--c-primary) !important; box-shadow: inset 0 0 0 1px var(--c-primary) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input, textarea)::placeholder { color: var(--c-on-surface-var); }
+html.td-movil :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea)[readonly]:not(.hasDatepicker),
+html.td-movil :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea):disabled { border-color: transparent !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; min-height: 24px; height: auto !important; font-size: 15px !important; color: var(--c-on-surface) !important; }
+html.td-movil :is(#bcMain, .cuadrow) textarea[readonly]:not(.hasDatepicker),
+html.td-movil :is(#bcMain, .cuadrow) textarea:disabled { max-height: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) select:disabled { -webkit-appearance: none !important; appearance: none !important; border-color: transparent !important; background-image: none !important; padding: 0 !important; min-height: 24px; color: var(--c-on-surface) !important; }
+html.td-movil :is(#bcMain, .cuadrow) .td-valor { min-width: 0; min-height: 24px; font: 15px/1.4 var(--f); color: var(--c-on-surface); }
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda.td-ayuda:not(#td-0) { font-size: 0 !important; line-height: 0 !important; width: 32px; height: 32px; margin: -8px 0 -8px 0 !important; padding: 0 !important; border-radius: var(--r-full); color: var(--c-on-surface-var) !important; text-decoration: none !important; background: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda::before { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda::after { content: ""; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda:active { background: color-mix(in srgb, var(--c-on-surface-var) 12%, transparent) !important; }
+html.td-movil #td-burbuja { max-width: min(312px, calc(100vw - 32px)); padding: 12px 16px; border-radius: var(--r-m); background: var(--c-sc); color: var(--c-on-surface-var); font: 15px/20px var(--f); letter-spacing: normal; box-shadow: none; transform: scale(.96); transition: opacity .15s var(--mov), transform .15s var(--mov); }
+html.td-movil #td-burbuja.td-visible { transform: none; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca.td-marca { width: 16px !important; height: 16px !important; min-width: 0 !important; margin: 4px 0 0 16px; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: var(--c-error) !important; text-decoration: none !important; cursor: pointer; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca.td-marca:is(.td-obligatorio, label > a) { margin: 0 !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca:focus:not(:focus-visible) { outline: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca::after { content: ""; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+html.td-movil :is(#bcMain, .cuadrow) input.hasDatepicker { padding-right: 40px !important; background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 20px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2374777f'%3E%3Cpath d='M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z'/%3E%3C/svg%3E") !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not([size]):not(:disabled),
+html.td-movil :is(#bcMain, .cuadrow, .modal) select[size="1"]:not(:disabled) { appearance: none !important; -webkit-appearance: none !important; padding-right: 40px !important; background-repeat: no-repeat !important; background-position: right 10px center !important; background-size: 24px !important; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2343474e'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important; }
+html.td-movil.td-oscuro :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not(:disabled) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c4c6cf'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important; }
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas { gap: 12px; width: 100% !important; max-width: 100%; min-height: 44px !important; height: auto !important; padding: 0 40px 0 12px !important; margin: 0 0 8px !important; background: transparent no-repeat right 10px center / 24px !important; border: 1px solid var(--c-outline) !important; border-radius: var(--r-xs) !important; cursor: pointer; font: 17px/1.4 var(--f) !important; color: var(--c-on-surface) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2343474e'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important; }
+html.td-movil.td-oscuro :is(#bcMain, .cuadrow) .cajaFechas { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c4c6cf'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important; }
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas > .cajaEtiqueta { width: auto !important; font: inherit !important; color: inherit !important; }
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas > .cajaIcono { color: var(--c-on-surface-var) !important; font-size: 18px; line-height: 1; }
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input[type=checkbox], input[type=radio]) { accent-color: var(--c-primary); width: 20px; height: 20px; margin: 0 8px 0 0 !important; min-height: 0; }
+
+/* ------------------------------------------------------------ botones */
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn { border: 0 !important; border-radius: var(--r-full) !important; box-shadow: none !important; text-shadow: none !important; background-image: none !important; min-height: 44px; padding: 0 20px !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: normal; gap: 8px; transition: background-color .15s var(--mov), box-shadow .15s var(--mov); }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn { background-color: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn :is(span, i) { color: inherit !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn-primary { background-color: var(--c-primary) !important; color: var(--c-on-primary) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn-success { background-color: var(--c-exito-cont) !important; color: var(--c-on-exito-cont) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) :is(.btn-danger, .btn-warning) { background-color: var(--c-error-cont) !important; color: var(--c-on-error-cont) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn-info { background-color: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:hover { box-shadow: none !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:disabled,
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn.disabled { box-shadow: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) { gap: 8px; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .btn { margin: 0 !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra):has(> .dropdown-toggle) { gap: 2px; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .btn:has(+ .dropdown-toggle) { border-radius: var(--r-full) var(--r-xs) var(--r-xs) var(--r-full) !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .dropdown-toggle { border-radius: var(--r-xs) var(--r-full) var(--r-full) var(--r-xs) !important; padding: 0 12px !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono { padding: 0 !important; width: 44px; min-width: 44px; border-radius: var(--r-m) !important; }
+html.td-movil .dropdown-menu > li > a > .glyphicon:first-child { font-size: 24px !important; color: var(--c-on-surface-var) !important; margin-right: 4px; }
+html.td-movil .td-alto-libre { height: auto !important; max-height: none !important; min-height: 0 !important; }
+html.td-movil table.td-vacia.td-vacia, html.td-movil table.td-vacia > tbody, html.td-movil table.td-vacia > tbody > tr { width: auto !important; border: 0 !important; background: none !important; }
+html.td-movil table.td-vacia > tbody > tr > td.dataTables_empty.dataTables_empty { width: auto !important; border: 0 !important; padding: 16px 8px !important; }
+html.td-movil :is(#bcMain, .cuadrow) :is(.btn, .btn-group, button).td-aire-abajo { margin-bottom: 12px !important; }
+html.td-movil :is(#bcMain, .cuadrow) :is(.btn, .btn-group, button).td-aire-arriba { margin-top: 12px !important; }
+html.td-movil :is(#bcMain, .cuadrow) :is(.btn, button).td-separado { margin-left: 8px !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn .glyphicon { font-size: 18px !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono .glyphicon { font-size: 20px !important; }
+html.td-movil :is(#bcMain, .cuadrow) .caret.caret { width: 24px !important; height: 24px !important; margin: 0 !important; border: 0 !important; background: currentColor !important; -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat; }
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono:has(.caret) { width: auto; padding: 0 8px 0 12px !important; gap: 4px; }
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono:has(.caret) > :is(img, .glyphicon, .fa, [class*=ui-icon]) { margin: 0 !important; }
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla { gap: 12px; min-height: 44px; width: auto !important; margin: 0 24px 0 0 !important; padding: 0 !important; font: 400 15px/20px var(--f) !important; color: var(--c-on-surface) !important; cursor: pointer; }
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla > :not(input) { font: inherit !important; margin: 0 !important; }
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla > a { margin-left: -8px !important; color: var(--c-primary) !important; }
+html.td-movil :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]) { width: 18px !important; height: 18px !important; margin: 0 !important; accent-color: var(--c-primary); }
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono { width: 44px; height: 44px; border-radius: var(--r-m); margin: 4px 0; background: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important; text-decoration: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono * { color: inherit !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono:active { box-shadow: none; }
+html.td-movil :is(#bcMain, .cuadrow) .input-group:has(> a.input-group-addon) { gap: 8px; width: 100% !important; }
+html.td-movil :is(#bcMain, .cuadrow) .input-group:has(> a.input-group-addon) > :is(input, select) { width: auto !important; }
+html.td-movil :is(#bcMain, .cuadrow) .input-group > a.input-group-addon { gap: 8px; width: auto !important; min-height: 44px; padding: 0 16px !important; border: 0 !important; border-radius: var(--r-full) !important; background: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important; font: 600 15px/20px var(--f) !important; text-decoration: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) .input-group > a.input-group-addon * { color: inherit !important; }
+html.td-movil .dropdown-menu { background: var(--c-sc) !important; border: 0 !important; border-radius: var(--r-xs) !important; box-shadow: var(--sombra-3) !important; padding: 8px 0 !important; min-width: 200px; }
+html.td-movil .dropdown-menu > li > a { color: var(--c-on-surface) !important; padding: 12px 16px !important; font-size: 17px !important; box-sizing: border-box; min-height: 44px; line-height: 22px; gap: 12px; }
+html.td-movil .dropdown-menu > li > a:hover, html.td-movil .dropdown-menu > li > a:focus { background: color-mix(in srgb, var(--c-on-surface) 8%, transparent) !important; }
+
+/* ------------------------------------------------------------ encabezado */
+html.td-movil #headPanel { background: var(--c-surface) !important; }
+html.td-movil #headPanel_top { background-color: var(--c-surface) !important; background-size: 0 0 !important; }
+html.td-movil #headPanel_top::before { width: var(--td-logo-ancho, 112px); height: var(--td-logo-alto, 40px); margin-right: 12px; background-image: inherit; background-repeat: no-repeat; background-color: #ffffff; background-size: var(--td-logo-escala, auto 40px); background-position: var(--td-logo-x, 0) 0; border-radius: var(--r-s); }
+html.td-movil #txt_nav, html.td-movil #txt_nav * { color: var(--c-on-surface) !important; }
+html.td-movil #txt_nav .txt_nav2 a { color: var(--c-primary) !important; font-weight: 600; font-size: 17px !important; }
+html.td-movil #headPanel_top .btn { background: transparent !important; color: var(--c-on-surface-var) !important; width: 44px; height: 44px; padding: 0 !important; border-radius: var(--r-full) !important; }
+
+/* ------------------------------------------------------------ menú principal */
+html.td-movil div#menu { height: auto !important; background: var(--c-surface) !important; border-bottom: 0 !important; }
+html.td-movil div#menu::after { background: var(--c-outline-var); }
+html.td-movil div#menu > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+html.td-movil #appletIco { margin-top: 0 !important; height: 44px !important; line-height: 40px !important; }
+html.td-movil #appletIco .glyphicon { font-size: 24px !important; }
+html.td-movil #appletIco .glyphicon-ban-circle { color: var(--c-error) !important; }
+html.td-movil #appletIco .glyphicon-ok-circle { color: var(--c-exito) !important; }
+html.td-movil div#menu ul.menu { padding: 8px 8px 8px 4px !important; gap: 8px; min-width: 0; }
+html.td-movil div#menu ul.menu > li { background: none !important; }
+html.td-movil div#menu ul.menu > li > a { height: 32px !important; line-height: 32px !important; padding: 0 clamp(8px, 2.2vw, 12px) !important; border-radius: var(--r-s); background: transparent !important; border: 1px solid var(--c-outline-var); }
+html.td-movil div#menu ul.menu > li:hover > a { background: var(--c-sec-cont) !important; border-color: transparent; }
+html.td-movil div#menu ul.menu > li > a > span { padding: 0 !important; background: none !important; font-size: 13px !important; font-weight: 600 !important; color: var(--c-on-surface-var) !important; text-transform: none !important; letter-spacing: normal; }
+html.td-movil div#menu ul.menu > li:hover > a > span { color: var(--c-on-sec-cont) !important; }
+html.td-movil div#menu ul.menu > li > div { width: max-content !important; min-width: 200px !important; max-width: calc(100vw - 32px) !important; height: auto !important; padding: 0 !important; margin: 4px 0 0 !important; background: none !important; }
+html.td-movil div#menu ul.menu > li > div > ul { width: 100% !important; margin: 0 !important; padding: 8px 0 !important; background: var(--c-sc) !important; border-radius: var(--r-xs) !important; border: 0; box-shadow: var(--sombra-3); }
+html.td-movil div#menu ul.menu > li > div > ul > li { width: 100% !important; padding: 0 !important; background: none !important; }
+html.td-movil div#menu ul.menu > li > div > ul > li > a { width: auto !important; min-height: 44px; height: auto !important; padding: 0 16px !important; margin: 0 !important; background: none !important; line-height: 1.3 !important; }
+html.td-movil div#menu ul.menu > li > div > ul > li > a:active,
+html.td-movil div#menu ul.menu > li > div > ul > li > a:hover { background: color-mix(in srgb, var(--c-on-surface) 8%, transparent) !important; }
+html.td-movil div#menu ul.menu > li > div > ul > li > a > span { padding: 0 !important; background: none !important; font-size: 17px !important; font-weight: 400 !important; color: var(--c-on-surface) !important; text-transform: none !important; }
+
+/* ------------------------------------------------------------ listas */
+html.td-movil :is(#bcMain, .cuadrow) :is(table.dataTable thead th, table.ui-state-default th, table.ui-state-default td, .ui-state-default:is(th, tr)) { background: var(--c-sc-high) !important; color: var(--c-on-surface-var) !important; border-color: var(--c-outline-var) !important; font-size: 13px !important; font-weight: 600 !important; }
+html.td-movil :is(#bcMain, .cuadrow) table.dataTable tbody td,
+html.td-movil :is(#bcMain, .cuadrow) table.td-compacta td { border-color: var(--c-outline-var) !important; }
+html.td-movil :is(#bcMain, .cuadrow) tr:is(.row_selected, .seleccionado),
+html.td-movil :is(#bcMain, .cuadrow) tr:is(.row_selected, .seleccionado) td { background: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important; }
+html.td-movil :is(#bcMain, .cuadrow) tr:is(.row_selected, .seleccionado) td * { color: inherit; }
+html.td-movil :is(#bcMain, .cuadrow) td.dataTables_empty { padding: 24px 8px !important; color: var(--c-on-surface-var) !important; background: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) tr:has(> td.dataTables_empty) { background: none !important; border: 0 !important; box-shadow: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) tr:not(#td-0):not(#td-1) > td.dataTables_empty { background: none !important; color: var(--c-on-surface-var) !important; }
+html.td-movil :is(#bcMain, .cuadrow) tr { outline: none !important; }
+html.td-movil .dataTables_info { color: var(--c-on-surface-var) !important; padding: 8px 4px !important; }
+html.td-movil .dataTables_wrapper:has(table.td-compacta) .dataTables_info { padding: 8px 0 !important; }
+html.td-movil #bcMain .paginacion > * { border-radius: var(--r-full) !important; min-width: 44px; min-height: 44px; }
+
+/* ------------------------------------------------------------ ventanas */
+html.td-movil .bloquea { background: var(--c-scrim) !important; }
+html.td-movil .cuadrow > .panel { background: var(--c-surface) !important; border: 0 !important; border-radius: var(--r-xl) !important; box-shadow: var(--sombra-3) !important; }
+html.td-movil .cuadrow .panel-heading { background: var(--c-surface) !important; border: 0 !important; padding: 16px 56px 8px 20px !important; }
+html.td-movil .cuadrow .panel-heading .panel-title { color: var(--c-on-surface) !important; font-size: 20px !important; font-weight: 400 !important; }
+html.td-movil .cuadrow .panel-heading .panel-title { line-height: 28px !important; }
+html.td-movil .cuadrow .btn_close_modal { width: 44px; height: 44px; margin: 0 !important; border-radius: var(--r-full); color: var(--c-on-surface-var) !important; padding: 0 !important; }
+html.td-movil .cuadrow .btn_close_modal { text-decoration: none !important; }
+html.td-movil .cuadrow .btn_close_modal .glyphicon { font-size: 24px !important; }
+html.td-movil .cuadrow .btn_close_modal:active { background: color-mix(in srgb, var(--c-on-surface-var) 12%, transparent) !important; }
+html.td-movil .cuadrow .panel-body { padding: 4px 12px 12px !important; }
+html.td-movil .cuadrow .panel-footer { background: var(--c-surface) !important; border: 0 !important; gap: 8px; padding: 12px 20px 16px !important; }
+html.td-movil .modal-backdrop { background: #000 !important; }
+html.td-movil .modal-content { background: var(--c-sc-high) !important; color: var(--c-on-surface) !important; border: 0 !important; border-radius: var(--r-xl) !important; box-shadow: var(--sombra-3) !important; }
+html.td-movil .modal-header, html.td-movil .modal-footer { border: 0 !important; }
+html.td-movil .modal-body, html.td-movil .modal-body * { color: var(--c-on-surface-var) !important; font-size: 15px; }
+html.td-movil .modal-title { font-size: 22px !important; color: var(--c-on-surface) !important; }
+html.td-movil .modal-header .close { color: var(--c-on-surface-var) !important; text-shadow: none; }
+html.td-movil .modal.in { padding: 24px !important; }
+html.td-movil .modal.in .modal-dialog { margin: auto !important; width: min(560px, 100%) !important; transform: none !important; }
+html.td-movil .modal-content { padding: 24px !important; }
+html.td-movil .modal-header { padding: 0 0 16px !important; }
+html.td-movil .modal-body { padding: 0 !important; line-height: 20px; }
+html.td-movil .modal-footer { gap: 8px; padding: 24px 0 0 !important; margin: 0 !important; }
+html.td-movil :is(.modal, .bootbox) .modal-footer .btn:focus { outline: none !important; }
+html.td-movil .modal-footer::before, html.td-movil .modal-footer::after { content: none !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn { background: transparent !important; color: var(--c-primary) !important; box-shadow: none !important; margin: 0 !important; padding: 0 12px !important; min-width: 44px; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn:active { background: color-mix(in srgb, var(--c-primary) 12%, transparent) !important; }
+html.td-movil .ui-dialog { background: var(--c-sc-high) !important; border: 0 !important; border-radius: var(--r-xl) !important; box-shadow: var(--sombra-3) !important; padding: 8px !important; color: var(--c-on-surface) !important; }
+html.td-movil .ui-dialog .ui-dialog-titlebar { background: none !important; border: 0 !important; color: var(--c-on-surface) !important; font-size: 22px !important; font-weight: 400 !important; }
+html.td-movil .ui-dialog .ui-dialog-content { background: none !important; color: var(--c-on-surface-var) !important; }
+html.td-movil .ui-widget-overlay { background: var(--c-scrim) !important; }
+
+/* ------------------------------------------------------------ calendarios */
+html.td-movil .ui-datepicker { background: var(--c-sc-high) !important; border: 0 !important; border-radius: var(--r-l) !important; box-shadow: var(--sombra-3) !important; padding: 8px !important; color: var(--c-on-surface) !important; font-size: 15px !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header { background: none !important; border: 0 !important; color: var(--c-on-surface) !important; }
+html.td-movil .ui-datepicker .ui-datepicker-title, html.td-movil .ui-datepicker .ui-datepicker-title * { color: var(--c-on-surface) !important; }
+html.td-movil .ui-datepicker .ui-datepicker-title select { min-height: 36px; background-color: transparent !important; border-radius: var(--r-s) !important; }
+html.td-movil .ui-datepicker th { color: var(--c-on-surface-var) !important; background: none !important; font-weight: 600; }
+html.td-movil .ui-datepicker td { background: none !important; border: 0 !important; padding: 1px !important; }
+html.td-movil .ui-datepicker td :is(a, span) { background: none !important; border: 0 !important; color: var(--c-on-surface) !important; border-radius: var(--r-full) !important; min-width: 36px; min-height: 36px; }
+html.td-movil .ui-datepicker td a.ui-state-highlight { box-shadow: inset 0 0 0 1px var(--c-primary); color: var(--c-primary) !important; }
+html.td-movil .ui-datepicker td a.ui-state-active { background: var(--c-primary) !important; color: var(--c-on-primary) !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header { padding: 0 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a { width: 44px !important; height: 44px !important; background: none !important; border: 0 !important; color: var(--c-on-surface-var) !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a > .ui-icon { margin: 0 !important; width: 24px !important; height: 24px !important; font-size: 0 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a > .ui-icon::before { width: 24px; height: 24px; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a.ui-state-disabled { opacity: .38; }
+html.td-movil .ui-datepicker .ui-datepicker-title { margin: 0 !important; gap: 8px; font-size: 17px; font-weight: 600 !important; line-height: 1.3 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-title select { width: auto !important; margin: 0 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-calendar { margin: 0 !important; font-size: 15px !important; }
+html.td-movil .ui-datepicker th { padding: 8px 0 !important; text-align: center !important; font-size: 13px !important; }
+html.td-movil .ui-datepicker th * { color: inherit !important; font-weight: inherit !important; }
+html.td-movil .ui-datepicker td :is(a, span) { box-sizing: border-box; width: 100% !important; max-width: 40px; height: 44px; min-width: 0 !important; margin: 0 auto !important; padding: 0 !important; font-weight: 400; }
+html.td-movil .seleccionaFecha { background: var(--c-sc) !important; border: 0 !important; border-radius: var(--r-xs) !important; box-shadow: var(--sombra-3) !important; padding: 8px 0 !important; }
+html.td-movil .seleccionaFecha li { background: none !important; border: 0 !important; border-radius: 0 !important; box-sizing: border-box; color: var(--c-on-surface) !important; min-height: 44px; padding: 0 16px !important; margin: 0 !important; font-size: 17px !important; }
+html.td-movil .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ]) { background: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important; }
+html.td-movil .seleccionaFecha label { color: var(--c-on-surface-var) !important; font-size: 13px; font-weight: 400 !important; margin: 0 !important; }
+html.td-movil .seleccionaFecha :is(.selectContent, .rangoFechas, .anioMes, .fechaIni, .fechaFin) { margin: 0 !important; }
+html.td-movil .seleccionaFecha ul { margin: 0 !important; }
+html.td-movil .seleccionaFecha .selectContent > div { gap: 12px 8px; padding: 12px 16px 8px !important; }
+html.td-movil .seleccionaFecha .selectContent > div > div { margin: 0 !important; padding: 0 !important; }
+html.td-movil .seleccionaFecha .selectContent > div input { width: 100% !important; margin: 0 !important; }
+html.td-movil .seleccionaFecha .selectContent > div > .btn { margin: 0 !important; width: 100% !important; padding: 0 8px !important; }
+html.td-movil .seleccionaFecha :is(.rangoFechas, .anioMes) { padding: 12px 16px 0 !important; }
+html.td-movil .seleccionaFecha .ui-datepicker { width: auto !important; max-width: none !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+html.td-movil .seleccionaFecha .fechaFin { margin-top: 16px !important; }
+html.td-movil .seleccionaFecha { margin-bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
+html.td-movil .seleccionaFecha :is(.fechaIni, .fechaFin)::before { padding: 0 0 4px; font-size: 13px; color: var(--c-on-surface-var); }
+html.td-movil .seleccionaFecha .anioMes > div { margin: 0 !important; gap: 8px; }
+html.td-movil .seleccionaFecha .comboFechas { margin: 0 !important; width: auto !important; }
+html.td-movil .seleccionaFecha .comboFechas > p { margin: 0 0 4px !important; font-size: 13px; color: var(--c-on-surface-var) !important; }
+html.td-movil .seleccionaFecha .comboFechas > select { width: 100% !important; margin: 0 !important; }
+
+/* ------------------------------------------------------------ árboles (anexos, seguimiento) */
+html.td-movil ul.dynatree-container { background: transparent !important; border: 0 !important; color: var(--c-on-surface) !important; }
+html.td-movil span.dynatree-node a, html.td-movil span.dynatree-node .dynatree-title { color: var(--c-on-surface) !important; background: none !important; outline: none !important; }
+html.td-movil span.dynatree-node:is(.dynatree-active, .dynatree-focused, .dynatree-selected) a { background: var(--c-primary-cont) !important; color: var(--c-on-surface) !important; border-radius: var(--r-s); outline: none !important; font-style: normal; }
+html.td-movil :is(#bcMain, .cuadrow) div:is([id^=resizable], .tree, [id^=tree], :has(> ul.dynatree-container)) { border: 0 !important; background: var(--c-sc-low) !important; border-radius: var(--r-l) !important; box-shadow: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) div:is([id^=resizable], .tree, [id^=tree], :has(> ul.dynatree-container)):not(div:is([id^=resizable], .tree, [id^=tree], :has(> ul.dynatree-container)) *) { margin: 0 0 12px !important; padding: 8px !important; }
+
+/* ------------------------------------------------------------ pie de página */
+html.td-movil #bottomPanel { height: auto !important; background: var(--c-sc-low) !important; border: 0 !important; margin: 0 !important; padding: 16px !important; font: 13px/16px var(--f) !important; letter-spacing: normal; }
+html.td-movil #bottomPanel * { background: transparent !important; color: var(--c-on-surface-var) !important; font-size: inherit !important; line-height: inherit !important; }
+html.td-movil #bottomPanel > div { width: 100% !important; }
+html.td-movil #bottomPanel table { width: 100% !important; }
+html.td-movil #bottomPanel td { padding: 0 16px 0 0 !important; }
+html.td-movil #bottomPanel strong { color: var(--c-on-surface) !important; font-weight: 600 !important; }
+html.td-movil #bottomPanel a { color: var(--c-primary) !important; }
+
+/* ------------------------------------------------------------ aviso (snackbar) */
+#td-aviso { transform: translate(-50%, 16px); width: max-content; max-width: min(560px, calc(100vw - 32px)); background: var(--c-inverse-surface, #2e3036); color: var(--c-inverse-on-surface, #eff0f7); font: 15px/20px var(--f); padding: 14px 16px; border-radius: var(--r-xs); box-shadow: var(--sombra-3); transition: opacity .2s var(--mov), transform .2s var(--mov); }
+#td-aviso.td-visible { transform: translate(-50%, 0); }
+html.td-movil.td-oscuro #td-aviso { background: #e2e2e9; color: #2e3036; }
+html.td-movil .notification.alert { margin: 0 auto !important; max-width: 560px; padding: 14px 16px !important; background: var(--c-inverse-surface, #2e3036) !important; color: var(--c-inverse-on-surface, #eff0f7) !important; border: 0 !important; border-radius: var(--r-xs) !important; box-shadow: var(--sombra-3) !important; font: 15px/20px var(--f) !important; text-shadow: none !important; }
+html.td-movil .notification.alert * { color: inherit !important; font: inherit !important; }
+html.td-movil .notification.alert strong { font-weight: 600 !important; }
+html.td-movil.td-oscuro .notification.alert { background: #e2e2e9 !important; color: #2e3036 !important; }
+html.td-movil .alert.alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info) { padding-left: 52px !important; text-shadow: none !important; }
+html.td-movil .alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat; }
+html.td-movil :is(#bcMain, .cuadrow) :has(> .notification_shadow) > * { min-width: 0; }
+html.td-movil :is(#bcMain, .cuadrow) .notification_shadow.notification_shadow { width: auto !important; margin: 12px 12px 0 !important; box-shadow: none !important; font-size: inherit !important; }
+html.td-movil .alert.alert:not(.notification):is(.alert-warning, .alert-danger, .alert-success, .alert-info) { margin: 0 !important; border: 0 !important; border-radius: var(--r-l) !important; box-shadow: none !important; padding: 14px 16px 14px 52px !important; font: 15px/20px var(--f) !important; }
+html.td-movil .alert:not(.notification):has(> .close) { padding-right: 52px !important; }
+html.td-movil .alert:not(.notification) strong { font-weight: 600 !important; }
+html.td-movil .alert.alert.alert-warning { background: var(--c-aviso-cont) !important; color: var(--c-on-aviso-cont) !important; }
+html.td-movil .alert.alert.alert-danger { background: var(--c-error-cont) !important; color: var(--c-on-error-cont) !important; }
+html.td-movil .alert.alert.alert-success { background: var(--c-exito-cont) !important; color: var(--c-on-exito-cont) !important; }
+html.td-movil .alert.alert.alert-info { background: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important; }
+html.td-movil .alert > button.close.close { width: 44px; height: 44px; margin: 0 !important; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: inherit !important; background: none !important; border: 0 !important; border-radius: var(--r-full); text-shadow: none !important; }
+html.td-movil .alert > button.close::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat; }
+html.td-movil .alert > button.close:active { background: color-mix(in srgb, currentColor 12%, transparent) !important; }
+
+/* ------------------------------------------------------------ página de inicio */
+html.td-movil #divTablaBandejaEntrada > a.active { background: none !important; border: 0 !important; color: var(--c-on-surface) !important; }
+html.td-movil #divTablaBandejaEntrada > a.active :is(h4, p, strong) { color: var(--c-on-surface) !important; }
+html.td-movil #divTablaBandejaEntrada > a.active p { color: var(--c-on-surface-var) !important; }
+html.td-movil #divTablaBandejaEntrada > a.active h4 .glyphicon { color: var(--c-primary) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) { background: var(--c-sc-low) !important; border: 0 !important; border-radius: var(--r-l) !important; color: var(--c-on-surface) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) h4 { color: var(--c-on-surface) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) p { color: var(--c-on-surface-var) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) .badge { background: none !important; color: var(--c-primary) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active)::after { color: var(--c-on-surface-var) !important; }
+
+/* ------------------------------------------------------------ inicio de sesión */
+html.td-movil body:has(#dlglogin_principal) { background: var(--c-surface) !important; margin: 0 !important; min-height: 100dvh; font-family: var(--f) !important; color: var(--c-on-surface) !important; }
+html.td-movil #page:has(#dlglogin_principal) { width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+html.td-movil #dlglogin_principal { width: auto !important; max-width: 440px; height: auto !important; margin: 0 auto !important; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)) !important; background: none !important; border: 0 !important; box-shadow: none !important; min-height: 100dvh; }
+html.td-movil #dlglogin_principal :is(table, tbody, tr, td) { width: auto !important; height: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html.td-movil #dlglogin_principal img[width="352"] { width: 100% !important; max-width: 240px; height: auto !important; margin: 0 auto 24px; border-radius: var(--r-xl); }
+html.td-movil #dlglogin_principal #rightPane { padding: 0 !important; }
+html.td-movil #dlglogin_principal :is(div, form, #dlglogin, #loginMaster) { background: none !important; border: 0 !important; box-shadow: none !important; }
+html.td-movil #dlglogin_principal #titulo_servicios { font: 400 24px/32px var(--f) !important; color: var(--c-on-surface) !important; margin: 0 0 24px !important; }
+html.td-movil #dlglogin_principal #subti_noti { font: 400 13px/16px var(--f) !important; letter-spacing: normal; color: var(--c-on-surface-var) !important; margin: 0 0 4px !important; }
+html.td-movil #dlglogin_principal #tabla-login > tbody > tr:not(:first-child):not(:last-child) { margin-bottom: 16px !important; }
+html.td-movil #dlglogin_principal input:is([type=text], [type=password]) { width: 100% !important; min-height: 44px; padding: 0 16px !important; margin: 0 !important; font: 400 17px/22px var(--f) !important; color: var(--c-on-surface) !important; background: transparent !important; border: 1px solid var(--c-outline) !important; border-radius: var(--r-xs) !important; box-shadow: none !important; outline: none !important; }
+html.td-movil #dlglogin_principal input:is([type=text], [type=password]):focus { border-color: var(--c-primary) !important; box-shadow: inset 0 0 0 1px var(--c-primary) !important; }
+html.td-movil #dlglogin_principal #textoCaptcha { margin-top: 8px !important; }
+html.td-movil #dlglogin_principal #filaCaptcha .input-group { width: 100% !important; gap: 8px; }
+html.td-movil #dlglogin_principal #filaCaptcha .input-group-btn { width: auto !important; }
+html.td-movil #dlglogin_principal #imagenCaptcha { min-width: 0; height: 44px !important; width: auto !important; padding: 4px !important; border: 1px solid var(--c-outline-var) !important; border-radius: var(--r-xs) !important; background: #fff; }
+html.td-movil #dlglogin_principal .btn { gap: 8px; border: 0 !important; border-radius: var(--r-full) !important; box-shadow: none !important; text-shadow: none !important; background-image: none !important; font: 600 15px/20px var(--f) !important; letter-spacing: normal; }
+html.td-movil #dlglogin_principal #filaCaptcha .btn { width: 44px !important; height: 44px !important; padding: 0 !important; border-radius: var(--r-m) !important; background: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important; }
+html.td-movil #dlglogin_principal button[type=submit] { width: 100% !important; min-height: 44px; margin: 8px 0 0 !important; padding: 0 24px !important; background: var(--c-primary) !important; color: var(--c-on-primary) !important; }
+html.td-movil #dlglogin_principal .btn * { color: inherit !important; }
+html.td-movil #dlglogin_principal :is(.btn, .navbar-login a) .glyphicon { font-size: 18px !important; }
+html.td-movil #dlglogin_principal #filaCaptcha .btn .glyphicon { font-size: 24px !important; }
+html.td-movil #dlglogin_principal #msgs-content:not(:empty) { margin-top: 16px; padding: 12px 16px; border-radius: var(--r-s); background: var(--c-error-cont); color: var(--c-on-error-cont); font: 15px/20px var(--f); }
+html.td-movil #dlglogin_principal #msgs-content * { color: inherit !important; font: inherit !important; background: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; }
+html.td-movil #dlglogin_principal .navbar-login { gap: 4px 8px; margin: 24px 0 0 !important; padding: 0 !important; list-style: none; width: auto !important; }
+html.td-movil #dlglogin_principal .navbar-login li { margin: 0 !important; }
+html.td-movil #dlglogin_principal .navbar-login a { gap: 8px; min-height: 44px; padding: 0 12px !important; border-radius: var(--r-full); font: 600 15px/20px var(--f) !important; color: var(--c-primary) !important; text-decoration: none !important; background: none !important; }
+html.td-movil #dlglogin_principal .navbar-login a:active { background: color-mix(in srgb, var(--c-primary) 12%, transparent) !important; }
+html.td-movil #loadding.box { transform: translate(-50%, -50%); width: min(320px, calc(100vw - 48px)) !important; height: auto !important; margin: 0 !important; padding: 24px !important; border: 0 !important; border-radius: var(--r-xl) !important; background: var(--c-sc-high) !important; box-shadow: var(--sombra-3) !important; }
+html.td-movil #loadding > * { width: auto !important; border: 0 !important; }
+html.td-movil #loadding .line1 { font: 400 22px/28px var(--f) !important; color: var(--c-on-surface) !important; margin-top: 12px; }
+html.td-movil #loadding .line2 { font: 400 15px/20px var(--f) !important; color: var(--c-on-surface-var) !important; margin-top: 8px; }
+
+/* ============================================================== 3. menos de 1024 px */
+
+@media (max-width: 1023px) {
+  html.td-movil #bcMain { min-width: 0 !important; width: 100% !important; min-height: 100dvh; }
+  html.td-movil.td-con-barra #bcMain { min-height: calc(100dvh - 84px - env(safe-area-inset-bottom)); }
+  html.td-movil #leftPane, html.td-movil #applicationPanel,
+  html.td-movil #headPanel, html.td-movil #bottomPanel { width: 100% !important; }
+  html.td-movil #applicationPanel .ui-panel,
+  html.td-movil #applicationPanel .ui-panel-body,
+  html.td-movil #applicationPanel form,
+  html.td-movil .td-ancho { width: auto !important; min-width: 0 !important; max-width: 100% !important; }
+  html.td-movil #applicationPanel .ui-panel-body { padding: 4px 12px 12px !important; }
+  html.td-movil .td-ancho { margin-left: 0 !important; }
+  html.td-movil fieldset { min-width: 0 !important; max-width: 100%; }
+  html.td-movil #applicationPanel img { max-width: 100%; height: auto; }
+  html.td-movil #bottomPanel { height: auto !important; }
+  html.td-movil :is(#bcMain, .cuadrow) :is(input, select, textarea) { max-width: 100% !important; }
+  html.td-movil #headPanel_top { height: auto !important; min-height: 56px; padding: 4px 4px 4px 16px !important; }
+  html.td-movil #headPanel_top > div { width: auto !important; margin: 0 !important; }
+  html.td-movil #headPanel_top table { width: 100% !important; }
+  html.td-movil #txt_nav { width: auto !important; font-size: 13px !important; line-height: 1.35; padding-right: 6px; }
+  html.td-movil #headPanel_top td:last-child { width: 1%; }
+  html.td-movil #headPanel_top .btn { font-size: 0 !important; }
+  html.td-movil #headPanel_top .btn .glyphicon { font-size: 24px !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .panel:has(> .panel-collapse) { background: var(--c-sc-low) !important; border: 0 !important; border-radius: var(--r-l) !important; box-shadow: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .panel:has(> .panel-collapse) > .panel-heading { background: none !important; border: 0 !important; padding: 4px 16px 12px !important; color: var(--c-on-surface) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .panel:has(> .panel-collapse) > .panel-collapse > .panel-body { border: 0 !important; padding: 0 16px 16px !important; background: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] { gap: 12px; min-height: 44px; color: var(--c-primary) !important; font: 600 17px/22px var(--f) !important; text-decoration: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"]:focus:not(:focus-visible) { outline: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon { font-size: 24px; color: var(--c-on-surface-var) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon::before { transition: transform .2s var(--mov); }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"]:not(.collapsed) > :is(.glyphicon-chevron-down, .glyphicon-chevron-up)::before { transform: rotate(180deg); }
+  html.td-movil :is(#bcMain, .cuadrow) .panel-title > div { height: auto !important; row-gap: 4px; }
+  html.td-movil :is(#bcMain, .cuadrow) .panel-title > div > div { min-width: 0; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra { background: var(--c-surface) !important; padding: 8px 0; gap: 8px; max-width: 100% !important; width: auto !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn { margin: 0 !important; }
+  html.td-movil .cuadrow { width: min(720px, 96vw) !important; max-height: 94vh; transform: translateX(-50%); }
+  html.td-movil .ui-dialog { max-width: 96vw !important; }
+  html.td-movil .resizable.ui-resizable { width: auto !important; }
+  html.td-movil .cuadrow:has(.td-barra) { padding-bottom: 88px; }
+  html.td-movil ul.dynatree-container { width: auto !important; height: auto !important; max-height: none !important; font-size: 15px !important; }
+  html.td-movil ul.dynatree-container ul { padding-left: 8px !important; margin-left: 8px !important; border-left: 1px solid var(--c-outline-var); background-image: none !important; }
+  html.td-movil ul.dynatree-container ul ul ul ul ul ul { padding-left: 4px !important; margin-left: 4px !important; }
+  html.td-movil span.dynatree-node { min-height: 44px; }
+  html.td-movil span.dynatree-node a, html.td-movil span.dynatree-node .dynatree-title { font-size: 15px !important; line-height: 1.3; min-width: 0; padding: 4px 6px; }
+  html.td-movil .tree, html.td-movil [id^=tree] { height: auto !important; width: auto !important; }
+  html.td-movil [id^=resizable] { height: auto !important; width: auto !important; }
+  html.td-movil table.td-compacta { width: 100% !important; }
+  html.td-movil table.td-compacta > tbody > tr > td,
+  html.td-movil table.td-compacta > thead > tr > th { width: auto !important; padding: 8px !important; font-size: 13px; }
+  html.td-movil table.td-compacta > * > tr > .td-col-accion { width: 44px !important; padding: 4px !important; }
+  html.td-movil .dataTables_scrollHeadInner:has(> table.td-compacta),
+  html.td-movil .dataTables_scrollHeadInner > table.td-compacta { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  html.td-movil table.td-compacta > thead > tr > th:has(> .dataTables_sizing) { padding: 0 !important; border: 0 !important; height: 0 !important; line-height: 0 !important; }
+  html.td-movil table.td-compacta.td-lista-acciones,
+  html.td-movil table.td-compacta.td-lista-acciones > tbody { border: 0 !important; background: none !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr { min-height: 56px; padding: 16px 56px 16px 0 !important; border: 0 !important; background: none !important; outline: none !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr + tr { border-top: 1px solid var(--c-outline-var) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td { width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; font: 400 13px/18px var(--f) !important; letter-spacing: normal; color: var(--c-on-surface-var) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal { font: 400 15px/22px var(--f) !important; letter-spacing: normal; color: var(--c-on-surface) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal + td.td-lista-principal::before { content: " "; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal + td:not(.td-lista-principal) { margin-top: 2px !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr { min-height: 44px; margin: 0 -12px !important; padding: 12px !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal { font: 400 17px/22px var(--f) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td:not(.td-lista-principal) { font: 400 15px/20px var(--f) !important; margin-top: 0 !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal + td.td-lista-principal::before { content: none; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr:active { background: color-mix(in srgb, var(--c-on-surface) 10%, transparent) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr.row_selected { background: var(--c-primary-cont) !important; border-radius: var(--r-m); border-top-color: transparent !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr.row_selected + tr { border-top-color: transparent !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td[data-td-titulo]::before { content: attr(data-td-titulo) ": "; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-col-accion { width: 44px !important; padding: 0 !important; }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) { width: 44px !important; height: 44px !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: var(--r-full) !important; background: none !important; box-shadow: none !important; color: var(--c-on-surface-var) !important; font-size: 24px !important; }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a):active { background: color-mix(in srgb, var(--c-on-surface-var) 12%, transparent) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) > * { margin: 0 !important; font-size: 24px !important; }
+  html.td-movil #td-img-imagen-inicio { margin: 0 !important; width: auto !important; height: auto !important; max-width: 100% !important; border-radius: var(--r-l); }
+  html.td-movil #divBandejaEntrada > table { width: 100% !important; }
+  html.td-movil .ui-datepicker { max-width: 96vw; }
+}
+
+/* ============================================================== 4. teléfono */
+
+@media (max-width: 599px), (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil body { font-size: 15px; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr { column-gap: 8px; row-gap: 4px; margin-bottom: 12px; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td { min-width: 0; width: auto !important; padding: 0 !important; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td.td-rejilla-etiqueta { font-size: 13px; color: var(--c-on-surface-var); letter-spacing: normal; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td[data-td-etiqueta]::before { content: attr(data-td-etiqueta); margin-bottom: 4px; font-size: 11px; color: var(--c-on-surface-var); }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td :is(input, select) { width: 100% !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .ui-datatable-fixed:not(:has(.td-tarjetas)) { max-width: 100%; }
+  html.td-movil #bottomPanel :is(table, tbody, tr, td) { width: auto !important; height: auto !important; }
+  html.td-movil #bottomPanel td { padding: 0 !important; }
+  html.td-movil #bottomPanel td + td { margin-top: 12px !important; }
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar),
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar),
+  html.td-movil .td-form-tabla { width: 100% !important; height: auto !important; }
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody,
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr,
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr > td,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr > td { width: auto !important; height: auto !important; padding: 2px 0 !important; }
+  html.td-movil :is(#applicationPanel form, .cuadrow) table:not(.td-tarjetas):not(.td-compacta):not(.td-rejilla) > tbody > tr > td:has(:is(input:not([type=hidden]), select, textarea)) + td:not(:empty):not(:has(:is(input:not([type=hidden]), select, textarea), .btn, button, table)) { margin-top: 4px !important; }
+  html.td-movil :is(#applicationPanel form, .cuadrow) :is(input[type=text], input:not([type]), input[type=password], select, textarea) { width: 100% !important; }
+  html.td-movil #applicationPanel form fieldset { height: auto !important; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton { column-gap: 8px; row-gap: 4px; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > .td-etiqueta { font-size: 13px; color: var(--c-on-surface-var) !important; letter-spacing: normal; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > input:not([type=hidden]),
+  html.td-movil #bcMain #applicationPanel .td-con-boton > select { width: auto !important; min-width: 0 !important; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > :is(.btn, .input-group-btn) { width: auto !important; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > .input-group-btn > .btn { margin: 0 !important; }
+  html.td-movil #bcMain #applicationPanel .td-varios { column-gap: 8px; row-gap: 4px; }
+  html.td-movil #bcMain #applicationPanel .td-varios > :is(input:not([type=hidden]), select, textarea) { width: auto !important; min-width: 0 !important; margin: 0 0 8px !important; }
+  html.td-movil #bcMain #applicationPanel .td-varios > .btn { margin: 0 0 8px !important; }
+  html.td-movil #bcMain #applicationPanel .td-varios > .td-etiqueta { font-size: 13px; color: var(--c-on-surface-var) !important; letter-spacing: normal; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) { column-gap: 8px; row-gap: 4px; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > .td-etiqueta { font-size: 13px; color: var(--c-on-surface-var) !important; letter-spacing: normal; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text] { width: auto !important; min-width: 64px !important; max-width: 100%; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text][readonly]:not(.hasDatepicker) { min-width: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html.td-movil .input-group { width: 100% !important; }
+  html.td-movil .input-group > input { width: auto !important; }
+  html.td-movil .input-group > :is(.input-group-btn, .input-group-addon) { width: auto !important; }
+  html.td-movil .input-group:has(> .td-valor) { gap: 8px; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-bajo-etiqueta:not(#td-0) { margin-top: 4px !important; }
+  html.td-movil .toolbar-left-vertical { gap: 8px; margin: 4px 0 12px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+  html.td-movil tr:has(> td > .ui-datatable.td-sin-filas) > td > .toolbar-left-vertical { margin-bottom: 0 !important; }
+  html.td-movil #bcMain div:has(> .paginacion) { gap: 8px 12px; }
+  html.td-movil #bcMain #pageSizeSelect { width: auto !important; min-width: 96px; margin: 0 6px; }
+  html.td-movil #bcMain .paginacion { gap: 4px; }
+  html.td-movil .cuadrow { width: 100vw !important; height: 100vh !important; max-height: none; transform: none; border-radius: 0; }
+  html.td-movil .cuadrow > .panel { min-height: 100%; margin: 0; border-radius: 0 !important; box-shadow: none !important; }
+  html.td-movil .ui-dialog { width: calc(100vw - 32px) !important; }
+
+  /* -------------------------------------------------- barra de acciones abajo */
+  html.td-movil.td-con-barra body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra { gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important; margin: 0 !important; background: var(--c-sc) !important; border: 0 !important; box-shadow: none; }
+  html.td-movil :is(#applicationPanel, .cuadrow) fieldset:not(:has(> legend)):has(> .td-barra):not(:has(> :not(.td-barra, input[type=hidden], script, br))) { margin: 0 !important; padding: 0 !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn { min-width: 0 !important; min-height: 64px; gap: 4px; padding: 6px 2px 4px !important; font-size: 13px !important; font-weight: 600 !important; line-height: 1.15 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--c-on-surface-var) !important; border-radius: var(--r-l) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn > :is(span, i, img):first-child { font-size: 20px !important; margin: 0 !important; width: 56px; height: 32px; border-radius: var(--r-full); transition: background-color .15s var(--mov); }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn:active > :is(span, i, img):first-child { background: var(--c-sec-cont); color: var(--c-on-sec-cont) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn:hover { box-shadow: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .td-mas-icono { font-size: 22px; line-height: 32px; font-weight: 700; letter-spacing: normal; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .td-mas:focus { outline: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.dropdown-toggle { min-width: 0 !important; padding: 0 !important; margin-left: -8px !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.dropdown-toggle > :first-child { width: auto; height: auto; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .open > .dropdown-menu { min-width: 240px; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta::before { content: ''; background: var(--c-scrim); }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta .btn.td-extra { width: min(260px, 70vw) !important; min-height: 44px; gap: 12px; padding: 0 20px 0 12px !important; font-size: 15px !important; font-weight: 600 !important; background: var(--c-sc-high) !important; color: var(--c-on-surface) !important; box-shadow: var(--sombra-3) !important; border-radius: var(--r-l) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta .btn.td-extra > :first-child { width: 24px; height: 24px; }
+  html.td-movil :is(#bcMain, .cuadrow) .btn { min-height: 44px; }
+  html.td-movil #bcMain :is(.btn-xs, .btn-xs-bus) { min-width: 44px; min-height: 44px; }
+
+  /* -------------------------------------------------- página de inicio */
+  html.td-movil #divBandejaEntrada > table,
+  html.td-movil #divBandejaEntrada > table > tbody,
+  html.td-movil #divBandejaEntrada > table > tbody > tr,
+  html.td-movil #divBandejaEntrada > table > tbody > tr > td { width: auto !important; }
+  html.td-movil #td-bandeja-entrada { padding: 12px 16px !important; }
+  html.td-movil #td-imagen-inicio { padding: 0 16px 16px !important; }
+  html.td-movil #divTablaBandejaEntrada { gap: 8px; margin: 0 !important; }
+  html.td-movil #divTablaBandejaEntrada > a.active { padding: 0 2px 4px !important; }
+  html.td-movil #divTablaBandejaEntrada > a.active h4 { font-size: 22px !important; font-weight: 400 !important; margin: 0 0 2px !important; }
+  html.td-movil #divTablaBandejaEntrada > a.active h4 .glyphicon { margin-right: 8px; font-size: 18px; }
+  html.td-movil #divTablaBandejaEntrada > a.active p { font-size: 15px !important; margin: 0 !important; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) { column-gap: 12px; padding: 16px !important; margin: 0 !important; min-height: 72px; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active)::after { content: '\203A'; font-size: 26px; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) .badge { margin: 0 !important; font-size: 32px !important; font-weight: 400; padding: 0 !important; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) h4 { margin: 0 0 4px !important; font-size: 15px !important; font-weight: 600 !important; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) p { margin: 0 !important; font-size: 13px !important; }
+  html.td-movil #divTablaBandejaEntrada > a.td-cero .badge { color: var(--c-on-surface-var) !important; }
+
+  /* -------------------------------------------------- listas como tarjetas */
+  html.td-movil .td-tarjetas :is(.dataTables_scroll, .dataTables_scrollBody) { width: 100% !important; height: auto !important; max-height: none !important; }
+  html.td-movil table.td-tarjetas, html.td-movil .td-tarjetas table.dataTable { width: 100% !important; border: 0 !important; }
+  html.td-movil table.td-tarjetas > tbody > tr, html.td-movil .td-tarjetas table.dataTable > tbody > tr { margin: 0 0 8px !important; padding: 12px 16px !important; border: 0 !important; border-radius: var(--r-l) !important; background: var(--c-sc-lowest) !important; color: var(--c-on-surface) !important; box-shadow: inset 0 0 0 1px var(--c-outline-var); }
+  html.td-movil table.td-tarjetas > tbody > tr > td, html.td-movil .td-tarjetas table.dataTable > tbody > tr > td { gap: 12px; width: 100% !important; max-width: none !important; padding: 4px 0 !important; border: 0 !important; font-size: 15px; color: inherit !important; background: none !important; }
+  html.td-movil .td-tarjetas td[data-td-etiqueta]::before { content: attr(data-td-etiqueta); font-size: 13px; font-weight: 600; color: var(--c-on-surface-var); letter-spacing: normal; padding-top: 2px; }
+  html.td-movil table.td-tarjetas > tbody > tr.row_selected,
+  html.td-movil .td-tarjetas table.dataTable > tbody > tr.row_selected { background: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important; box-shadow: inset 0 0 0 2px var(--c-primary); }
+  html.td-movil .td-tarjetas tr.row_selected td[data-td-etiqueta]::before { color: inherit; }
+  html.td-movil:not(.td-oscuro) .td-tarjetas tr.row_selected .btn.td-solo-icono:not(.btn-success, .btn-primary, .btn-info, .btn-warning, .btn-danger):not(#td-0):not(#td-1) { background-color: var(--c-sc-lowest) !important; }
+  html.td-movil .ui-datatable-scrollable-body:has(> table:is(.td-tarjetas, .td-compacta)) { height: auto !important; max-height: none !important; }
+  html.td-movil .td-tarjetas td.td-acciones { gap: 8px; padding-bottom: 6px !important; }
+  html.td-movil #bcMain #applicationPanel .td-tarjetas td.td-con-boton { column-gap: 12px; }
+  html.td-movil table.td-tarjetas > tbody > tr:last-child { margin-bottom: 0 !important; }
+  html.td-movil table.td-tarjetas > tbody > tr:has(> td.td-estado) { padding-right: 48px !important; }
+  html.td-movil table.td-tarjetas > tbody > tr > td.td-estado.td-estado { width: auto !important; padding: 0 !important; }
+  html.td-movil .td-tarjetas td.td-acciones .btn { width: 44px; padding: 0 !important; border-radius: var(--r-m) !important; }
+  html.td-movil .td-tarjetas td :is(input[type=text], select) { width: auto !important; min-width: 0; }
+}
+
+/* ============================================================== componentes de iOS */
+
+/* Lo que en iOS tiene otra forma, no solo otras medidas: campos rellenos sin borde,
+   botones en cápsula con el texto del color de acento, menús y avisos translúcidos,
+   ayudas como globos, avisos efímeros arriba. Va después de lo derivado y con td-ios
+   en el selector, así que siempre gana. Algunas reglas cambian también la posición
+   (los avisos van arriba en iOS): es la única excepción al reparto entre estructura
+   y tema, y solo con td-ios. */
+
+/* ------------------------------------------------------------ texto */
+html.td-movil.td-ios { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+
+/* Título de la pantalla: título 2 de iOS (22 pt, negrita). */
+html.td-movil.td-ios #applicationPanel .ui-panel-titlebar {
+  font-size: 22px !important; font-weight: 700 !important; line-height: 28px !important;
+  padding: 16px 16px 8px !important;
+}
+
+/* Encabezado de cada grupo (legend): como los de las listas agrupadas de iOS, en gris. */
+html.td-movil.td-ios :is(#applicationPanel, .cuadrow) legend {
+  color: var(--c-on-surface-var) !important; font-size: 13px !important; font-weight: 600 !important;
+  line-height: 18px !important;
+}
+
+/* ------------------------------------------------------------ campos */
+
+/* Color de los campos según el fondo en el que están, como en iOS: sobre el gris de la
+   página (fondo agrupado), blancos; dentro de una celda blanca (recuadros, tarjetas,
+   avisos), con el relleno gris. Se hereda del contenedor más cercano. */
+html.td-movil.td-ios, html.td-movil.td-ios .cuadrow { --c-campo: var(--c-sc-low); }
+html.td-movil.td-ios :is(fieldset, .panel:has(> .panel-collapse), .td-tarjetas, .modal-content, .ui-dialog, #bottomPanel,
+  [id^=resizable], .tree, [id^=tree]) { --c-campo: var(--c-fill); }
+/* Lo mismo con los botones grises de las ventanas: sobre el fondo gris, blancos. */
+html.td-movil.td-ios:not(.td-oscuro) .cuadrow { --c-sec-cont: var(--c-sc-low); }
+html.td-movil.td-ios:not(.td-oscuro) .cuadrow :is(fieldset, .panel:has(> .panel-collapse), .td-tarjetas, [id^=resizable], .tree, [id^=tree]) { --c-sec-cont: var(--c-fill); }
+
+/* Rectángulo redondeado relleno, sin borde (como los campos de búsqueda de iOS); al
+   escribir no cambia de forma: el cursor basta. Texto de 17 pt. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) :is(input[type=text], input[type=password], input[type=number],
+  input[type=email], input[type=date], input:not([type]), textarea, select) {
+  background-color: var(--c-campo) !important; border: 0 !important; border-radius: var(--r-m) !important;
+  min-height: 44px; padding: 0 12px !important; font-size: 17px !important; line-height: 22px !important;
+  box-shadow: none !important; transition: none !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) textarea { padding: 11px 12px !important; min-height: 88px; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) :is(input, textarea, select):focus {
+  box-shadow: none !important; border: 0 !important;
+}
+
+/* Solo lectura: texto, sin relleno. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea)[readonly]:not(.hasDatepicker),
+html.td-movil.td-ios :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea):disabled {
+  background-color: transparent !important; padding: 0 !important; min-height: 22px; font-size: 17px !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) select:disabled {
+  background-color: transparent !important; padding: 0 !important; min-height: 22px;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .td-valor { font: 17px/22px var(--f); }
+
+/* Desplegables: al tocarlos se abre el selector de iOS. Flecha doble de iOS. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not([size]):not(:disabled),
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal) select[size="1"]:not(:disabled) {
+  padding-right: 36px !important; background-position: right 12px center !important; background-size: 16px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios.td-oscuro :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not(:disabled) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238d8d93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .cajaFechas {
+  background-color: var(--c-campo) !important; border: 0 !important; border-radius: var(--r-m) !important;
+  min-height: 44px !important; font: 17px/22px var(--f) !important; background-size: 16px !important;
+  background-position: right 12px center !important; padding-right: 36px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238a8a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios.td-oscuro :is(#bcMain, .cuadrow) .cajaFechas {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238d8d93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6l3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input.hasDatepicker {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a8a8e' stroke-width='1.5'%3E%3Crect x='2.75' y='4' width='14.5' height='13.25' rx='2.5'/%3E%3Cpath d='M2.75 8h14.5M6.5 2.25v3M13.5 2.25v3' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Inicio de sesión: página blanca (negra en modo oscuro) con campos grises, para que el
+   logotipo de la entidad, que suele tener fondo blanco, no se vea como un recuadro. */
+html.td-movil.td-ios body:has(#dlglogin_principal) {
+  background: var(--c-sc-lowest) !important; --c-campo: var(--c-fill);
+}
+html.td-movil.td-ios #dlglogin_principal input:is([type=text], [type=password]) {
+  background-color: var(--c-campo) !important; border: 0 !important; border-radius: var(--r-m) !important;
+  min-height: 44px; font: 17px/22px var(--f) !important; box-shadow: none !important;
+}
+html.td-movil.td-ios #dlglogin_principal input:is([type=text], [type=password]):focus { box-shadow: none !important; }
+html.td-movil.td-ios #dlglogin_principal #imagenCaptcha { border: 0 !important; border-radius: var(--r-m) !important; }
+html.td-movil.td-ios #dlglogin_principal button[type=submit] { min-height: 50px; font-size: 17px !important; }
+html.td-movil.td-ios #dlglogin_principal #titulo_servicios { font: 700 28px/34px var(--f) !important; }
+
+/* La página pasa por detrás de la barra inferior, que flota; al final deja su espacio. */
+html.td-movil.td-ios body:not(:has(#dlglogin_principal)) {
+  padding: 0 env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left) !important;
+}
+
+/* Casillas y opciones: contorno gris sin relleno; marcadas, del color de acento. (Las que
+   dibuja WebKit en modo oscuro se ven como huecos negros.) */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]) {
+  width: 22px !important; height: 22px !important; -webkit-appearance: none; appearance: none;
+  border: 1.5px solid var(--c-on-surface-var) !important; border-radius: 6px; box-sizing: border-box;
+  background: transparent center / 14px no-repeat;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input[type=radio] { border-radius: 50%; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]):checked {
+  background-color: var(--c-primary); border-color: var(--c-primary) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input[type=checkbox]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+html.td-movil.td-ios.td-oscuro :is(#bcMain, .cuadrow) input[type=checkbox]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%2306203d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input[type=radio]:checked { box-shadow: inset 0 0 0 4px var(--c-sc-low); }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]):disabled { opacity: .4; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) label.td-casilla { min-height: 44px; font: 17px/22px var(--f) !important; }
+
+/* Ayudas “(?)” y marcas “(*)”: el globo, como los de iOS (translúcido, esquinas de 14). */
+html.td-movil.td-ios #td-burbuja {
+  max-width: min(300px, calc(100vw - 32px)); padding: 12px 14px; border-radius: 14px;
+  background: color-mix(in srgb, var(--c-sc) 85%, transparent); -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); color: var(--c-on-surface); font: 15px/20px var(--f); letter-spacing: normal;
+  box-shadow: var(--sombra-3);
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a.td-ayuda.td-ayuda:not(#td-0) { color: var(--c-primary) !important; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a.td-ayuda:active { background: none !important; opacity: .4; }
+
+/* ------------------------------------------------------------ botones */
+
+/* Cápsula de 44 pt. Por omisión, gris con el texto del color de acento (botón con
+   borde de iOS); el principal, relleno del color de acento. Al tocar, se aclara. Los
+   del encabezado y los de la barra de acciones tienen los suyos. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:not(.td-barra .btn):not(#headPanel_top .btn) {
+  min-height: 44px; padding: 0 18px !important; font-size: 15px !important; font-weight: 600 !important;
+  letter-spacing: normal; transition: opacity .2s var(--mov) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:active { opacity: .5; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:hover { box-shadow: none !important; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:is(:disabled, .disabled) { opacity: .35; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .btn .glyphicon { font-size: 17px !important; }
+
+/* Botón solo con ícono: círculo de 44 pt, sea botón o enlace (los :not(#…) suben la
+   prioridad sobre el relleno lateral de los demás botones). */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .btn.td-solo-icono:not(:has(.caret)):not(#td-0):not(#td-1) {
+  width: 44px; min-width: 44px; padding: 0 !important; box-sizing: border-box; flex: 0 0 auto; border-radius: var(--r-full) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a.td-boton-icono { width: 44px; height: 44px; border-radius: var(--r-full); }
+html.td-movil.td-ios :is(#bcMain, .cuadrow) .input-group > a.input-group-addon {
+  min-height: 44px; font: 600 15px/20px var(--f) !important; color: var(--c-primary) !important;
+}
+
+/* ------------------------------------------------------------ menús */
+
+/* Los demás menús los abre la aplicación con los de iOS. El selector de periodo, que incluye
+   calendarios, sigue en la página, con las medidas de esos menús: letra de 17, opciones de 42
+   sin líneas divisorias, 10 de aire arriba y abajo, esquinas de 32 y borde fino. */
+html.td-movil.td-ios .seleccionaFecha {
+  background: color-mix(in srgb, var(--c-sc) 82%, transparent) !important; -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); border-radius: 32px !important; padding: 10px 0 !important;
+  box-shadow: inset 0 0 0 .5px var(--c-borde-menu), inset 0 1px 1px rgba(255, 255, 255, .5), var(--sombra-3) !important;
+}
+html.td-movil.td-ios .seleccionaFecha li {
+  box-sizing: border-box; min-height: 42px !important; margin: 0 8px !important; padding: 10px 16px !important;
+  border-radius: 21px !important; font-size: 17px !important; line-height: 22px !important;
+}
+/* Selector de periodo: la opción elegida lleva una marca a la izquierda, no un fondo. */
+html.td-movil.td-ios .seleccionaFecha li { position: relative; padding-left: 36px !important; }
+html.td-movil.td-ios .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ]) {
+  background: none !important; color: var(--c-on-surface) !important;
+}
+html.td-movil.td-ios .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ])::before {
+  content: ''; position: absolute; left: 14px; top: 14px; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: var(--sf-checkmark) center / contain no-repeat; mask: var(--sf-checkmark) center / contain no-repeat;
+  filter: drop-shadow(.3px 0 0 currentColor) drop-shadow(-.3px 0 0 currentColor);
+}
+html.td-movil.td-ios .seleccionaFecha .selectContent > div > div { padding: 0 8px !important; }
+html.td-movil.td-ios { --c-borde-menu: rgba(0, 0, 0, .32); }
+html.td-movil.td-ios.td-oscuro { --c-borde-menu: rgba(255, 255, 255, .28); }
+
+/* En teléfonos, se abre sobre su campo como los menús de iOS (sgd-movil.js calcula el lugar):
+   crece desde el campo, se pasa un poco y se asienta; al cerrarse, se encoge y se
+   desvanece. Con los calendarios no cabe entero: las fechas y los botones quedan fijos. */
+@media (max-width: 599px), (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha {
+    top: var(--td-y, 8px) !important; left: var(--td-x, 8px) !important; max-height: var(--td-alto, 80vh);
+    transform-origin: 50% var(--td-origen, 0); animation: td-menu-entra .42s cubic-bezier(.2, .8, .3, 1);
+  }
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha { padding-bottom: 0 !important; }
+  html.td-movil.td-ios .td-periodo .selectContent > div { padding: 12px 16px 16px !important; }
+  html.td-movil.td-ios .td-periodo .td-largo .selectContent > div {
+    background: var(--c-sc) !important; box-shadow: 0 -.5px 0 var(--c-outline);
+  }
+  html.td-movil.td-ios .td-periodo-sale .seleccionaFecha.seleccionaFecha {
+    transform-origin: 50% 50%; animation: td-menu-sale .24s ease-in forwards;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil.td-ios.td-con-acciones body:not(:has(#dlglogin_principal)) { padding-bottom: max(84px, calc(8px + env(safe-area-inset-bottom))) !important; }
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha { width: 496px !important; }
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha:has(.rangoFechas:not([style*="display: none"]):not([style*="display:none"])) { width: min(640px, calc(100vw - 16px)) !important; }
+}
+@keyframes td-menu-entra {
+  0% { opacity: 0; transform: scale(.4, .12); filter: blur(12px); border-radius: 80px; }
+  35% { opacity: 1; filter: blur(5px); }
+  60% { transform: scale(1.025, 1.02); filter: none; }
+  100% { transform: none; }
+}
+@keyframes td-menu-sale { to { opacity: 0; transform: scale(.25); filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  html.td-movil.td-ios .td-periodo .seleccionaFecha.seleccionaFecha { animation: none; }
+}
+
+/* La cabecera, las secciones y la página son un mismo fondo: sin línea que las separe. El
+   pie, también sobre el fondo de la página, como las notas al pie de las listas de iOS. */
+html.td-movil.td-ios div#menu::after { display: none !important; }
+html.td-movil.td-ios #bottomPanel { background: var(--c-surface) !important; }
+
+/* Selector de periodo en modo oscuro: su fondo es el mismo gris de los botones, así que lo
+   que va encima usa uno más claro. */
+html.td-movil.td-ios.td-oscuro .seleccionaFecha {
+  --c-sec-cont: color-mix(in srgb, var(--c-on-surface) 14%, var(--c-sc-high)); --c-fill: var(--c-sec-cont); --c-campo: var(--c-sec-cont);
+}
+
+/* Menú principal: las secciones como botones en cápsula, blancos sobre el gris de la
+   página (en modo oscuro, grises sobre negro), con la letra a la medida del ancho. */
+html.td-movil.td-ios { --c-seccion: var(--c-sc-low); }
+html.td-movil.td-ios.td-oscuro { --c-seccion: var(--c-sec-cont); }
+html.td-movil.td-ios div#menu ul.menu > li > a {
+  border: 0 !important; border-radius: var(--r-full) !important; background: var(--c-seccion) !important;
+  height: 36px !important; line-height: 36px !important; padding: 0 clamp(8px, 2.4vw, 14px) !important;
+}
+html.td-movil.td-ios div#menu ul.menu > li > a > span { color: var(--c-on-surface) !important; font-size: clamp(12px, 3.1vw, 15px) !important; font-weight: 500 !important; }
+
+/* ------------------------------------------------------------ listas */
+
+/* Encabezados de tabla: sin fondo, en gris, como los de las listas de iOS. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) :is(table.dataTable thead th, table.ui-state-default th, table.ui-state-default td, .ui-state-default:is(th, tr)) {
+  background: transparent !important; font-size: 13px !important; font-weight: 400 !important;
+}
+
+/* Tarjetas de las listas: celdas blancas sobre el fondo agrupado, sin contorno. */
+html.td-movil.td-ios table.td-tarjetas > tbody > tr, html.td-movil.td-ios .td-tarjetas table.dataTable > tbody > tr {
+  background: var(--c-sc-low) !important; box-shadow: none !important;
+}
+html.td-movil.td-ios table.td-compacta.td-lista-acciones > tbody > tr + tr { border-top-width: .5px !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr { min-height: 44px; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal { font: 17px/22px var(--f) !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td:not(.td-lista-principal) { font: 15px/20px var(--f) !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) { color: var(--c-primary) !important; }
+html.td-movil.td-ios table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a):active { background: none !important; opacity: .4; }
+
+/* Documento elegido: el fondo del color de acento marca la selección; el texto se queda
+   como en los demás (datos en negro, etiquetas en gris) y los botones, en blanco. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) tr.row_selected:not(#td-0),
+html.td-movil.td-ios :is(#bcMain, .cuadrow) tr.row_selected:not(#td-0) td { color: var(--c-on-surface) !important; }
+html.td-movil.td-ios .td-tarjetas tr.row_selected td[data-td-etiqueta]::before {
+  color: color-mix(in srgb, var(--c-on-surface) 62%, var(--c-primary-cont));
+}
+html.td-movil.td-ios:not(.td-oscuro) :is(#bcMain, .cuadrow) tr.row_selected .btn.td-solo-icono:not(.btn-success, .btn-primary, .btn-info, .btn-warning, .btn-danger):not(#td-0):not(#td-1) {
+  background-color: var(--c-sc-low) !important;
+}
+
+/* Filas plegables (“Vistos Buenos”): título de 17 pt y flecha pequeña en gris. */
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a[data-toggle="collapse"] {
+  min-height: 44px; font: 600 17px/22px var(--f) !important; color: var(--c-on-surface) !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon { font-size: 17px; }
+
+/* ------------------------------------------------------------ ventanas */
+
+/* Ventanas del SGD: hojas de iOS (esquinas de 20, fondo agrupado). */
+html.td-movil.td-ios .cuadrow > .panel, html.td-movil.td-ios .cuadrow .panel-heading,
+html.td-movil.td-ios .cuadrow .panel-footer { background: var(--c-surface) !important; }
+html.td-movil.td-ios .cuadrow .panel-heading .panel-title { font-size: 17px !important; font-weight: 600 !important; line-height: 22px !important; }
+/* Cerrar: círculo con la ×, como en las hojas de iOS; el título, a la altura del contenido. */
+html.td-movil.td-ios .cuadrow .panel-heading { padding: 16px 64px 12px 16px !important; }
+html.td-movil.td-ios .cuadrow .btn_close_modal {
+  width: 44px; height: 44px; right: 12px; top: 5px; background: var(--c-seccion) !important; color: var(--c-on-surface) !important;
+}
+html.td-movil.td-ios .cuadrow .btn_close_modal .glyphicon { font-size: 16px !important; }
+html.td-movil.td-ios .cuadrow .btn_close_modal:active { opacity: .4; }
+
+/* Avisos y confirmaciones de la página: como las alertas de iOS (270 pt, centradas,
+   translúcidas, título en negrita, texto pequeño y acciones abajo). */
+html.td-movil.td-ios .modal-content, html.td-movil.td-ios .ui-dialog, html.td-movil.td-ios #loadding.box {
+  background: color-mix(in srgb, var(--c-sc) 88%, transparent) !important; -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); border-radius: var(--r-xl) !important; text-align: center;
+}
+html.td-movil.td-ios .modal.in .modal-dialog { width: min(300px, 100%) !important; }
+html.td-movil.td-ios .modal-content { padding: 20px 16px 8px !important; }
+html.td-movil.td-ios .modal-title { font-size: 17px !important; font-weight: 600 !important; line-height: 22px; }
+html.td-movil.td-ios .modal-body, html.td-movil.td-ios .modal-body * { font-size: 13px; line-height: 18px; color: var(--c-on-surface) !important; }
+html.td-movil.td-ios .modal-header { padding: 0 0 4px !important; }
+/* Botones del diálogo: cápsulas del mismo ancho, una al lado de la otra; la principal, a la
+   derecha y con el color de acento. Si un texto no cabe, pasan a una línea cada una. */
+html.td-movil.td-ios .modal-footer { padding: 20px 0 8px !important; gap: 8px; justify-content: center; }
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn:not(#td-0):not(#td-1) {
+  flex: 1 1 calc(50% - 4px); min-width: max-content; min-height: 44px; margin: 0 !important; padding: 0 12px !important;
+  border-radius: var(--r-full) !important; background: var(--c-boton-dialogo) !important; color: var(--c-on-surface) !important;
+  font-size: 17px !important; font-weight: 500 !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn-primary:not(#td-0):not(#td-1) {
+  order: 1; background: var(--c-primary) !important; color: var(--c-on-primary) !important; font-weight: 600 !important;
+}
+html.td-movil.td-ios :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn-danger:not(#td-0):not(#td-1) { order: 1; color: var(--c-error) !important; }
+html.td-movil.td-ios .modal-footer { --c-boton-dialogo: color-mix(in srgb, var(--c-on-surface) 10%, transparent); }
+html.td-movil.td-ios .ui-dialog .ui-dialog-titlebar { font-size: 17px !important; font-weight: 600 !important; }
+html.td-movil.td-ios #loadding .line1 { font: 600 17px/22px var(--f) !important; }
+html.td-movil.td-ios #loadding .line2 { font: 13px/18px var(--f) !important; }
+
+/* Calendario del SGD: como el de iOS (día elegido en círculo de acento). */
+html.td-movil.td-ios .ui-datepicker { background: var(--c-sc) !important; border-radius: var(--r-l) !important; font-size: 17px !important; }
+html.td-movil.td-ios .ui-datepicker th { font-size: 13px; font-weight: 600; text-transform: none; }
+html.td-movil.td-ios .ui-datepicker td a.ui-state-highlight:not(.ui-state-active) { box-shadow: none; color: var(--c-primary) !important; font-weight: 600; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-calendar { font-size: 17px !important; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-title { font-weight: 600 !important; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-header > a { color: var(--c-primary) !important; }
+html.td-movil.td-ios .ui-datepicker .ui-datepicker-header > a > .ui-icon::before { width: 20px; height: 20px; margin: 2px; }
+html.td-movil.td-ios .ui-datepicker td { padding: 2px 0 !important; }
+html.td-movil.td-ios .ui-datepicker td :is(a, span) { height: 40px; }
+html.td-movil.td-ios .seleccionaFecha .ui-datepicker { background: none !important; }
+
+/* ------------------------------------------------------------ avisos */
+
+/* Avisos de la aplicación y efímeros del SGD: arriba, centrados, en cápsula
+   translúcida, como los avisos del sistema de iOS. Los efímeros conservan el color de
+   su tipo (verde, ámbar, rojo, azul). */
+html.td-movil.td-ios #td-aviso {
+  top: 12px; bottom: auto !important; transform: translate(-50%, -16px);
+  background: color-mix(in srgb, var(--c-sc) 85%, transparent); -webkit-backdrop-filter: var(--vidrio);
+  backdrop-filter: var(--vidrio); color: var(--c-on-surface); font: 600 15px/20px var(--f);
+  padding: 12px 20px; border-radius: var(--r-full);
+}
+html.td-movil.td-ios #td-aviso.td-visible { transform: translate(-50%, 0); }
+html.td-movil.td-ios.td-oscuro #td-aviso { background: color-mix(in srgb, var(--c-sc) 85%, transparent); color: var(--c-on-surface); }
+html.td-movil.td-ios .notification.alert.alert {
+  top: 12px !important; bottom: auto !important; border-radius: 22px !important;
+  font: 15px/20px var(--f) !important; padding: 12px 16px 12px 48px !important; box-shadow: var(--sombra-3) !important;
+}
+html.td-movil.td-ios .notification.alert strong { font-weight: 600 !important; }
+
+/* Avisos fijos del SGD (“¡Cuidado! …”): con el color de su tipo, esquinas de 14. */
+html.td-movil.td-ios .alert.alert:not(.notification):is(.alert-warning, .alert-danger, .alert-success, .alert-info) {
+  font: 15px/20px var(--f) !important; padding: 12px 16px 12px 48px !important;
+}
+html.td-movil.td-ios .alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info)::before {
+  left: 16px; top: 13px; width: 20px; height: 20px;
+}
+html.td-movil.td-ios .alert > button.close.close { width: 44px; height: 44px; }
+html.td-movil.td-ios .alert > button.close::before { width: 16px; height: 16px; }
+html.td-movil.td-ios .alert > button.close:active { background: none !important; opacity: .4; }
+html.td-movil.td-ios .alert:not(.notification) strong { font-weight: 600 !important; }
+
+/* Árboles (anexos, seguimiento): la flecha, del tamaño de las de las listas de iOS. La de una
+   rama cerrada es la misma, girada: los dos símbolos de SF tienen proporciones distintas y,
+   con un mismo ancho, uno saldría más grande. */
+html.td-movil.td-ios span.dynatree-node > span.dynatree-expander::before { -webkit-mask-size: 14px auto; mask-size: 14px auto; }
+html.td-movil.td-ios span[class*=dynatree-exp-c] > span.dynatree-expander { --td-icono: var(--sf-chevron-down); }
+html.td-movil.td-ios span[class*=dynatree-exp-c] > span.dynatree-expander::before { transform: rotate(-90deg); }
+
+/* Cerrar sesión: del tamaño del ícono de conexión y con el color de lo que se toca (en gris
+   parecería desactivado). */
+html.td-movil.td-ios #headPanel_top .btn { color: var(--c-primary) !important; }
+html.td-movil.td-ios #headPanel_top .btn .glyphicon { font-size: 24px !important; color: inherit !important; }
+
+/* ------------------------------------------------------------ íconos (generado por herramientas/iconos.py) */
+/* Íconos del SGD (Glyphicons e imágenes) cambiados por SF Symbols, que la aplicación
+   dibuja con el sistema al iniciar (variables --sf-…). Toman el color del texto, así
+   que siguen el modo oscuro y el color de acento. Tamaño: el de la letra (1em). */
+/* Glyphicons: tamaño de 1em con prioridad baja, para que donde la vista adaptada les da
+   otra forma la conserven; el dibujo va centrado. */
+html.td-movil :where(.glyphicon-log-in, .glyphicon-wrench, .glyphicon-question-sign, .glyphicon-lock, .glyphicon-refresh, .glyphicon-log-out, .glyphicon-ban-circle, .glyphicon-ok-circle, .glyphicon-tag, .glyphicon-time, .glyphicon-flash, .glyphicon-transfer, .glyphicon-ok, .glyphicon-remove, .glyphicon-arrow-left, .glyphicon-edit, .glyphicon-list-alt, .glyphicon-file, .glyphicon-paperclip, .glyphicon-search, .glyphicon-filter, .glyphicon-collapse-down, .glyphicon-collapse-up, .glyphicon-calendar, .glyphicon-folder-open, .glyphicon-floppy-disk, .glyphicon-saved, .glyphicon-download, .glyphicon-book, .glyphicon-import, .glyphicon-hdd, .glyphicon-export, .glyphicon-trash, .glyphicon-open, .glyphicon-cloud-upload, .glyphicon-pencil, .glyphicon-download-alt, .glyphicon-chevron-down, .glyphicon-chevron-up, .glyphicon-chevron-right, .glyphicon-chevron-left) {
+  width: 1em; height: 1em; align-items: center; justify-content: center;
+}
+html.td-movil :is(.glyphicon-log-in, .glyphicon-wrench, .glyphicon-question-sign, .glyphicon-lock, .glyphicon-refresh, .glyphicon-log-out, .glyphicon-ban-circle, .glyphicon-ok-circle, .glyphicon-tag, .glyphicon-time, .glyphicon-flash, .glyphicon-transfer, .glyphicon-ok, .glyphicon-remove, .glyphicon-arrow-left, .glyphicon-edit, .glyphicon-list-alt, .glyphicon-file, .glyphicon-paperclip, .glyphicon-search, .glyphicon-filter, .glyphicon-collapse-down, .glyphicon-collapse-up, .glyphicon-calendar, .glyphicon-folder-open, .glyphicon-floppy-disk, .glyphicon-saved, .glyphicon-download, .glyphicon-book, .glyphicon-import, .glyphicon-hdd, .glyphicon-export, .glyphicon-trash, .glyphicon-open, .glyphicon-cloud-upload, .glyphicon-pencil, .glyphicon-download-alt, .glyphicon-chevron-down, .glyphicon-chevron-up, .glyphicon-chevron-right, .glyphicon-chevron-left, .icon_pdf, :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book, span.dynatree-ico-cf > span.dynatree-icon, span.dynatree-ico-ef > span.dynatree-icon, span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon, span[class*=dynatree-exp-c] > span.dynatree-expander, span[class*=dynatree-exp-e] > span.dynatree-expander, .ui-icon-search, .ui-icon-circle-triangle-w, .ui-icon-circle-triangle-e, .ui-icon-circle-plus, .ui-icon-circle-minus, .ui-icon-check, .ui-icon-alert) {
+  top: 0 !important; display: inline-flex !important; vertical-align: middle;
+  background-image: none !important; text-indent: 0 !important; overflow: visible !important;
+}
+html.td-movil :is(.icon_pdf, :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book, span.dynatree-ico-cf > span.dynatree-icon, span.dynatree-ico-ef > span.dynatree-icon, span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon, span[class*=dynatree-exp-c] > span.dynatree-expander, span[class*=dynatree-exp-e] > span.dynatree-expander, .ui-icon-search, .ui-icon-circle-triangle-w, .ui-icon-circle-triangle-e, .ui-icon-circle-plus, .ui-icon-circle-minus, .ui-icon-check, .ui-icon-alert) { width: 1em !important; height: 1em !important; }
+html.td-movil :is(.glyphicon-log-in, .glyphicon-wrench, .glyphicon-question-sign, .glyphicon-lock, .glyphicon-refresh, .glyphicon-log-out, .glyphicon-ban-circle, .glyphicon-ok-circle, .glyphicon-tag, .glyphicon-time, .glyphicon-flash, .glyphicon-transfer, .glyphicon-ok, .glyphicon-remove, .glyphicon-arrow-left, .glyphicon-edit, .glyphicon-list-alt, .glyphicon-file, .glyphicon-paperclip, .glyphicon-search, .glyphicon-filter, .glyphicon-collapse-down, .glyphicon-collapse-up, .glyphicon-calendar, .glyphicon-folder-open, .glyphicon-floppy-disk, .glyphicon-saved, .glyphicon-download, .glyphicon-book, .glyphicon-import, .glyphicon-hdd, .glyphicon-export, .glyphicon-trash, .glyphicon-open, .glyphicon-cloud-upload, .glyphicon-pencil, .glyphicon-download-alt, .glyphicon-chevron-down, .glyphicon-chevron-up, .glyphicon-chevron-right, .glyphicon-chevron-left, .icon_pdf, :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book, span.dynatree-ico-cf > span.dynatree-icon, span.dynatree-ico-ef > span.dynatree-icon, span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon, span[class*=dynatree-exp-c] > span.dynatree-expander, span[class*=dynatree-exp-e] > span.dynatree-expander, .ui-icon-search, .ui-icon-circle-triangle-w, .ui-icon-circle-triangle-e, .ui-icon-circle-plus, .ui-icon-circle-minus, .ui-icon-check, .ui-icon-alert)::before {
+  content: "" !important; display: block; width: 1em; height: 1em; background: currentColor;
+  -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat;
+}
+/* En los árboles: ícono de 20 px y flecha de 24 px, en el color del texto secundario; el
+   conector (sin flecha) solo guarda el lugar. */
+html.td-movil span.dynatree-node > span.dynatree-icon { font-size: 20px; margin: 0 4px !important; color: var(--c-on-surface-var) !important; }
+html.td-movil span.dynatree-node > span.dynatree-expander { font-size: 24px; color: var(--c-on-surface-var) !important; cursor: pointer; }
+html.td-movil span.dynatree-node > span.dynatree-connector { width: 24px !important; height: 24px !important; background-image: none !important; }
+html.td-movil :is(.btn, a) > :is(.icon_pdf, .ui-icon) { font-size: 18px; margin: 0 !important; float: none !important; }
+/* Estado de cada fila en las tablas editables: correcto o con error, en su color. */
+html.td-movil .ui-state-highlight-text > .ui-icon { font-size: 20px; color: var(--c-exito) !important; }
+html.td-movil .ui-state-error-text > .ui-icon { font-size: 20px; color: var(--c-error) !important; }
+html.td-movil .glyphicon-log-in { --td-icono: var(--sf-arrow-right-square); --td-simbolo: "arrow.right.square"; }
+html.td-movil .glyphicon-wrench { --td-icono: var(--sf-wrench-and-screwdriver); --td-simbolo: "wrench.and.screwdriver"; }
+html.td-movil .glyphicon-question-sign { --td-icono: var(--sf-questionmark-circle); --td-simbolo: "questionmark.circle"; }
+html.td-movil .glyphicon-lock { --td-icono: var(--sf-lock); --td-simbolo: "lock"; }
+html.td-movil .glyphicon-refresh { --td-icono: var(--sf-arrow-clockwise); --td-simbolo: "arrow.clockwise"; }
+html.td-movil .glyphicon-log-out { --td-icono: var(--sf-rectangle-portrait-and-arrow-right); --td-simbolo: "rectangle.portrait.and.arrow.right"; }
+html.td-movil .glyphicon-ban-circle { --td-icono: var(--sf-nosign); --td-simbolo: "nosign"; }
+html.td-movil .glyphicon-ok-circle { --td-icono: var(--sf-checkmark-circle); --td-simbolo: "checkmark.circle"; }
+html.td-movil .glyphicon-tag { --td-icono: var(--sf-tag); --td-simbolo: "tag"; }
+html.td-movil .glyphicon-time { --td-icono: var(--sf-clock); --td-simbolo: "clock"; }
+html.td-movil .glyphicon-flash { --td-icono: var(--sf-bolt); --td-simbolo: "bolt"; }
+html.td-movil .glyphicon-transfer { --td-icono: var(--sf-arrow-left-arrow-right); --td-simbolo: "arrow.left.arrow.right"; }
+html.td-movil .glyphicon-ok { --td-icono: var(--sf-checkmark); --td-simbolo: "checkmark"; }
+html.td-movil .glyphicon-remove { --td-icono: var(--sf-xmark); --td-simbolo: "xmark"; }
+html.td-movil .glyphicon-arrow-left { --td-icono: var(--sf-chevron-backward); --td-simbolo: "chevron.backward"; }
+html.td-movil .glyphicon-edit { --td-icono: var(--sf-square-and-pencil); --td-simbolo: "square.and.pencil"; }
+html.td-movil .glyphicon-list-alt { --td-icono: var(--sf-doc-text); --td-simbolo: "doc.text"; }
+html.td-movil .glyphicon-file { --td-icono: var(--sf-doc); --td-simbolo: "doc"; }
+html.td-movil .glyphicon-paperclip { --td-icono: var(--sf-paperclip); --td-simbolo: "paperclip"; }
+html.td-movil .glyphicon-search { --td-icono: var(--sf-magnifyingglass); --td-simbolo: "magnifyingglass"; }
+html.td-movil .glyphicon-filter { --td-icono: var(--sf-line-3-horizontal-decrease-circle); --td-simbolo: "line.3.horizontal.decrease.circle"; }
+html.td-movil .glyphicon-collapse-down { --td-icono: var(--sf-chevron-down); --td-simbolo: "chevron.down"; }
+html.td-movil .glyphicon-collapse-up { --td-icono: var(--sf-chevron-up); --td-simbolo: "chevron.up"; }
+html.td-movil .glyphicon-calendar { --td-icono: var(--sf-calendar); --td-simbolo: "calendar"; }
+html.td-movil .glyphicon-folder-open { --td-icono: var(--sf-folder); --td-simbolo: "folder"; }
+html.td-movil .glyphicon-floppy-disk { --td-icono: var(--sf-square-and-arrow-down); --td-simbolo: "square.and.arrow.down"; }
+html.td-movil .glyphicon-saved { --td-icono: var(--sf-doc-badge-gearshape); --td-simbolo: "doc.badge.gearshape"; }
+html.td-movil .glyphicon-download { --td-icono: var(--sf-arrow-down-circle); --td-simbolo: "arrow.down.circle"; }
+html.td-movil .glyphicon-book { --td-icono: var(--sf-doc-badge-plus); --td-simbolo: "doc.badge.plus"; }
+html.td-movil .glyphicon-import { --td-icono: var(--sf-tray-and-arrow-down); --td-simbolo: "tray.and.arrow.down"; }
+html.td-movil .glyphicon-hdd { --td-icono: var(--sf-laptopcomputer-and-iphone); --td-simbolo: "laptopcomputer.and.iphone"; }
+html.td-movil .glyphicon-export { --td-icono: var(--sf-square-and-arrow-up); --td-simbolo: "square.and.arrow.up"; }
+html.td-movil .glyphicon-trash { --td-icono: var(--sf-trash); --td-simbolo: "trash"; }
+html.td-movil .glyphicon-open { --td-icono: var(--sf-arrow-up-doc); --td-simbolo: "arrow.up.doc"; }
+html.td-movil .glyphicon-cloud-upload { --td-icono: var(--sf-icloud-and-arrow-up); --td-simbolo: "icloud.and.arrow.up"; }
+html.td-movil .glyphicon-pencil { --td-icono: var(--sf-signature); --td-simbolo: "signature"; }
+html.td-movil .glyphicon-download-alt { --td-icono: var(--sf-text-badge-plus); --td-simbolo: "text.badge.plus"; }
+html.td-movil .glyphicon-chevron-down { --td-icono: var(--sf-chevron-down); --td-simbolo: "chevron.down"; }
+html.td-movil .glyphicon-chevron-up { --td-icono: var(--sf-chevron-up); --td-simbolo: "chevron.up"; }
+html.td-movil .glyphicon-chevron-right { --td-icono: var(--sf-chevron-right); --td-simbolo: "chevron.right"; }
+html.td-movil .glyphicon-chevron-left { --td-icono: var(--sf-chevron-left); --td-simbolo: "chevron.left"; }
+html.td-movil .icon_pdf { --td-icono: var(--sf-doc-richtext); --td-simbolo: "doc.richtext"; }
+html.td-movil :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book { --td-icono: var(--sf-doc-plaintext); --td-simbolo: "doc.plaintext"; }
+html.td-movil span.dynatree-ico-cf > span.dynatree-icon { --td-icono: var(--sf-folder-fill); --td-simbolo: "folder.fill"; }
+html.td-movil span.dynatree-ico-ef > span.dynatree-icon { --td-icono: var(--sf-folder); --td-simbolo: "folder"; }
+html.td-movil span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon { --td-icono: var(--sf-doc); --td-simbolo: "doc"; }
+html.td-movil span[class*=dynatree-exp-c] > span.dynatree-expander { --td-icono: var(--sf-chevron-right); --td-simbolo: "chevron.right"; }
+html.td-movil span[class*=dynatree-exp-e] > span.dynatree-expander { --td-icono: var(--sf-chevron-down); --td-simbolo: "chevron.down"; }
+html.td-movil .ui-icon-search { --td-icono: var(--sf-magnifyingglass); --td-simbolo: "magnifyingglass"; }
+html.td-movil .ui-icon-circle-triangle-w { --td-icono: var(--sf-chevron-left); --td-simbolo: "chevron.left"; }
+html.td-movil .ui-icon-circle-triangle-e { --td-icono: var(--sf-chevron-right); --td-simbolo: "chevron.right"; }
+html.td-movil .ui-icon-circle-plus { --td-icono: var(--sf-plus-circle); --td-simbolo: "plus.circle"; }
+html.td-movil .ui-icon-circle-minus { --td-icono: var(--sf-minus-circle); --td-simbolo: "minus.circle"; }
+html.td-movil .ui-icon-check { --td-icono: var(--sf-checkmark-circle); --td-simbolo: "checkmark.circle"; }
+html.td-movil .ui-icon-alert { --td-icono: var(--sf-exclamationmark-circle); --td-simbolo: "exclamationmark.circle"; }
+html.td-movil a.td-ayuda { --td-icono: var(--sf-questionmark-circle); --td-simbolo: "questionmark.circle"; }
+html.td-movil a.td-marca { --td-icono: var(--sf-asterisk); --td-simbolo: "asterisk"; }
+html.td-movil .alert.alert-warning { --td-icono: var(--sf-exclamationmark-triangle); --td-simbolo: "exclamationmark.triangle"; }
+html.td-movil .alert.alert-danger { --td-icono: var(--sf-exclamationmark-circle); --td-simbolo: "exclamationmark.circle"; }
+html.td-movil .alert.alert-success { --td-icono: var(--sf-checkmark-circle); --td-simbolo: "checkmark.circle"; }
+html.td-movil .alert.alert-info { --td-icono: var(--sf-info-circle); --td-simbolo: "info.circle"; }
+html.td-movil .alert > button.close { --td-icono: var(--sf-xmark); --td-simbolo: "xmark"; }
+html.td-movil .caret { --td-icono: var(--sf-chevron-down); --td-simbolo: "chevron.down"; }
+html.td-movil .td-barra .caret { --td-icono: var(--sf-chevron-up); --td-simbolo: "chevron.up"; }
+/* La animación “cargando” del SGD (un GIF) pasa a ser el indicador de actividad de
+   iOS (sus rayos, girando a saltos), en el color del texto secundario. */
+html.td-movil img[src*="loading.gif"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");
+  width: 36px !important; height: 36px !important; background: var(--c-on-surface-var);
+  -webkit-mask: var(--sf-rays) center / contain no-repeat; mask: var(--sf-rays) center / contain no-repeat;
+  animation: td-girar 1s steps(8) infinite;
+}
+@keyframes td-girar { to { transform: rotate(360deg); } }
+/* ------------------------------------------------------------ fin de íconos */

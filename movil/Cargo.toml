@@ -1,0 +1,15 @@
+[package]
+name = "tramitedoc-movil"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Puente entre el núcleo de TramiteSGD y la aplicación Android (JNI)"
+
+[lib]
+name = "tramitedoc_movil"
+crate-type = ["cdylib"]
+
+[dependencies]
+tramitedoc-nucleo = { path = "../nucleo", default-features = false, features = ["movil"] }
+jni = "0.21"
+tokio = { version = "1", features = ["rt-multi-thread", "sync"] }

@@ -1,0 +1,1447 @@
+/*
+ * Vista adaptada del SGD: tema Material 3 (Android).
+ *
+ * Cómo se ve: colores, tipografía, tamaños, espacios, formas, sombras e íconos de
+ * Material. Se carga después de sgd-estructura.css, que ordena el contenido; aquí
+ * no van propiedades de disposición (ver la cabecera de ese archivo).
+ *
+ * Los colores siguen Material 3 y, cuando la aplicación los pasa, son los mismos de
+ * la aplicación (tomados del fondo de pantalla), en modo claro u oscuro.
+ *
+ * Secciones (las mismas en la estructura): 1. variables; 2. componentes, en
+ * cualquier ancho; 3. menos de 1024 px; 4. teléfono (menos de 600 px).
+ */
+
+/* ============================================================== 1. variables */
+
+/* Material 3, esquema “tonal spot” a partir del azul de la marca (#286EC0).
+     sgd-movil.js los reemplaza por los de la aplicación cuando los recibe. */
+/* movimiento “enfatizado” de Material */
+html.td-movil {
+  --c-primary: #3e5f90; --c-on-primary: #ffffff; --c-primary-cont: #d5e3ff; --c-on-primary-cont: #244777;
+  --c-sec-cont: #d9e3f8; --c-on-sec-cont: #3d4758; --c-error: #ba1a1a; --c-on-error: #ffffff;
+  --c-error-cont: #ffdad6; --c-on-error-cont: #93000a; --c-exito: #2f6b2b; --c-on-exito: #ffffff;
+  --c-exito-cont: #b2f2a4; --c-on-exito-cont: #0f3d0e; --c-aviso: #7c5800; --c-aviso-cont: #ffdea3;
+  --c-on-aviso-cont: #261900; --c-surface: #f9f9ff; --c-on-surface: #191c20; --c-on-surface-var: #43474e;
+  --c-sc-lowest: #ffffff; --c-sc-low: #f3f3fa; --c-sc: #ededf4; --c-sc-high: #e7e8ee; --c-sc-highest: #e1e2e9;
+  --c-outline: #74777f; --c-outline-var: #c4c6cf; --c-scrim: rgba(0, 0, 0, .32); --r-xs: 4px; --r-s: 8px;
+  --r-m: 12px; --r-l: 16px; --r-xl: 28px; --r-full: 999px;
+  --f: Roboto, "Google Sans Text", system-ui, sans-serif; --mov: cubic-bezier(.2, 0, 0, 1);
+  --sombra-1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15);
+  --sombra-3: 0 4px 8px 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.3); color-scheme: light;
+}
+
+html.td-movil.td-oscuro {
+  --c-primary: #a7c8ff; --c-on-primary: #03305f; --c-primary-cont: #244777; --c-on-primary-cont: #d5e3ff;
+  --c-sec-cont: #3d4758; --c-on-sec-cont: #d9e3f8; --c-error: #ffb4ab; --c-on-error: #690005;
+  --c-error-cont: #93000a; --c-on-error-cont: #ffdad6; --c-exito: #97d78b; --c-on-exito: #003a03;
+  --c-exito-cont: #1a521a; --c-on-exito-cont: #b2f2a4; --c-aviso: #f5bd48; --c-aviso-cont: #5e4200;
+  --c-on-aviso-cont: #ffdea3; --c-surface: #111318; --c-on-surface: #e1e2e9; --c-on-surface-var: #c4c6cf;
+  --c-sc-lowest: #0c0e13; --c-sc-low: #191c20; --c-sc: #1d2024; --c-sc-high: #282a2f; --c-sc-highest: #32353a;
+  --c-outline: #8e9199; --c-outline-var: #43474e; color-scheme: dark;
+}
+
+/* ============================================================== 2. componentes */
+
+/* ------------------------------------------------------------ base */
+html.td-movil, html.td-movil body, html.td-movil #bcMain, html.td-movil #leftPane,
+html.td-movil #applicationPanel {
+  background: var(--c-surface) !important; color: var(--c-on-surface) !important;
+}
+
+/* Una sola tipografía (los íconos conservan la suya). */
+html.td-movil :is(body, body *):not(.glyphicon):not(.fa):not([class^="fa-"]):not([class*=" fa-"]):not(.caret) {
+  font-family: var(--f) !important;
+}
+
+/* Fondos de escritorio (degradados, imágenes, filas alternas): fuera. Cada
+   componente pone después el suyo. */
+html.td-movil #bcMain :is(.panel, .panel-body, .panel-default, .ui-widget-content, .ui-panel,
+  .ui-panel-body, .ui-widget-header, .well, table, tbody, thead, tr, td, th, .dataTables_wrapper,
+  .dataTables_scrollBody, .dataTables_scrollHead, .ui-datatable, .ui-datatable-scrollable-body,
+  .ui-datatable-scrollable-header),
+html.td-movil .cuadrow :is(.panel, .panel-body, .panel-default, .ui-widget-content, table, tbody,
+  thead, tr, td, th, .dataTables_wrapper, .dataTables_scrollBody, .ui-datatable,
+  .ui-datatable-scrollable-body, .ui-datatable-scrollable-header) {
+  background-color: transparent !important; background-image: none !important;
+}
+
+/* Texto: el color de la superficie, salvo lo que el SGD colorea a propósito. */
+html.td-movil :is(#bcMain, .cuadrow, .modal, .ui-dialog)
+  :is(td, th, label, span, p, div, li, legend, h1, h2, h3, h4, h5, h6, strong, b, font, fieldset):not([style*="color"]) {
+  color: var(--c-on-surface);
+}
+
+/* En modo oscuro, los colores de texto y fondo propios del SGD (pensados para
+   fondo blanco) se anulan. :where() deja estas reglas con la menor prioridad
+   posible, para que las de cada componente (más abajo) siempre ganen. */
+html.td-movil.td-oscuro :where(#bcMain, .cuadrow, .modal, .ui-dialog)
+  :where(td, th, label, span, p, div, li, legend, h1, h2, h3, h4, h5, h6, strong, b, font, fieldset, small):where(:not([style*="color"])) {
+  color: var(--c-on-surface) !important;
+}
+html.td-movil.td-oscuro :where(#bcMain, .cuadrow, .modal)
+  :where(div, table, tbody, tr, td, th, ul, li, form, p, fieldset):where(:not(.badge):not(.label):not(.progress-bar)) {
+  background-color: transparent !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal) a:not(.btn) { color: var(--c-primary); }
+
+/* El rojo de los campos obligatorios “(*)” y similares. */
+html.td-movil :is(#bcMain, .cuadrow) :is([style*="color: red"], [style*="color:red"], [style*="color:#F00"], [style*="color: #F00"], .text-danger, .rojo) {
+  color: var(--c-error) !important;
+}
+
+/* ------------------------------------------------------------ títulos de pantalla */
+html.td-movil #applicationPanel .ui-panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+
+/* Relleno de celdas por omisión del SGD (1 px): fuera de la escala; las tablas que lo
+   necesitan (listas, tarjetas) definen el suyo. */
+html.td-movil :where(#bcMain, .cuadrow) :where(td, th) { padding: 0; }
+html.td-movil #applicationPanel .ui-panel-titlebar {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  color: var(--c-on-surface) !important; padding: 16px 16px 4px !important; font-size: 20px !important;
+  font-weight: 400 !important; line-height: 1.3 !important; text-shadow: none !important;
+}
+html.td-movil #applicationPanel .ui-panel-titlebar * {
+  color: inherit !important; font-size: inherit !important; font-weight: inherit !important;
+}
+
+/* ------------------------------------------------------------ recuadros (fieldset) */
+html.td-movil :is(#applicationPanel, .cuadrow) fieldset {
+  background: var(--c-sc-low) !important; border: 0 !important; border-radius: var(--r-l) !important;
+  padding: 12px 16px 16px !important; margin: 0 0 12px !important; box-shadow: none !important;
+}
+
+/* Paneles de Bootstrap usados como sección (“Vistos Buenos”): mismo espacio debajo. */
+html.td-movil :is(#applicationPanel, .cuadrow) .panel-group:has(> .panel) { margin: 0 0 12px !important; }
+html.td-movil :is(#applicationPanel, .cuadrow) .panel-group > .panel { margin: 0 !important; }
+
+/* Las celdas de la tabla de diseño que contienen recuadros no suman espacio propio: entre
+   recuadro y recuadro queda siempre el mismo (el margen de 12 px de cada uno). */
+html.td-movil :is(#applicationPanel, .cuadrow) :is(tbody, tr, td):has(:is(fieldset, .panel-group)):not(#td-0):not(#td-1) {
+  padding-top: 0 !important; padding-bottom: 0 !important;
+}
+
+/* Un recuadro dentro de otro: sin fondo propio, con una línea. */
+html.td-movil :is(#applicationPanel, .cuadrow) fieldset fieldset {
+  background: transparent !important; border: 1px solid var(--c-outline-var) !important;
+  border-radius: var(--r-m) !important;
+}
+
+/* Recuadro sin título que solo agrupa botones: sin fondo. */
+html.td-movil :is(#applicationPanel, .cuadrow) fieldset:not(:has(> legend)):has(> :is(.btn-group, .td-barra)):not(:has(> :not(.btn-group, .td-barra, input[type=hidden], script, br))) {
+  background: transparent !important; padding: 0 !important;
+}
+html.td-movil :is(#applicationPanel, .cuadrow) legend {
+  width: 100% !important; border: 0 !important; margin: 0 0 8px !important; padding: 0 !important;
+  background: none !important; color: var(--c-primary) !important; font-size: 14px !important;
+  font-weight: 500 !important; letter-spacing: .1px; line-height: 20px !important;
+}
+
+/* ------------------------------------------------------------ etiquetas */
+/* Las ventanas del SGD a menudo ponen sus campos en tablas sin formulario. */
+html.td-movil #applicationPanel form table:not(.td-tarjetas):not(.td-compacta) td,
+html.td-movil .cuadrow table:not(.td-tarjetas, .td-compacta, .dataTable, .ui-state-default, .ui-datatable-data, .ui-datatable-edit-data, .ui-datepicker-calendar) td,
+html.td-movil :is(#applicationPanel, .cuadrow) label {
+  font-size: 12px; color: var(--c-on-surface-var) !important; letter-spacing: .4px;
+}
+
+/* ------------------------------------------------------------ campos */
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input[type=text], input[type=password], input[type=number],
+  input[type=email], input[type=date], input:not([type]), textarea, select) {
+  background: transparent !important; color: var(--c-on-surface) !important;
+  border: 1px solid var(--c-outline) !important; border-radius: var(--r-xs) !important;
+  box-shadow: none !important; min-height: 48px; padding: 0 12px !important; font-size: 16px !important;
+  line-height: 1.4 !important; outline: none !important;
+  transition: border-color .15s var(--mov), box-shadow .15s var(--mov);
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal) textarea { padding: 12px !important; min-height: 72px; }
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input, textarea, select):focus {
+  border-color: var(--c-primary) !important; box-shadow: inset 0 0 0 1px var(--c-primary) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input, textarea)::placeholder { color: var(--c-on-surface-var); }
+
+/* Solo lectura: se lee como texto, sin caja (salvo los que abren un calendario). */
+html.td-movil :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea)[readonly]:not(.hasDatepicker),
+html.td-movil :is(#bcMain, .cuadrow) :is(input[type=text], input:not([type]), textarea):disabled {
+  border-color: transparent !important; box-shadow: none !important; background: transparent !important;
+  padding: 0 !important; min-height: 24px; height: auto !important; font-size: 15px !important;
+  color: var(--c-on-surface) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) textarea[readonly]:not(.hasDatepicker),
+html.td-movil :is(#bcMain, .cuadrow) textarea:disabled { max-height: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) select:disabled {
+  -webkit-appearance: none !important; appearance: none !important; border-color: transparent !important;
+  background-image: none !important; padding: 0 !important; min-height: 24px;
+  color: var(--c-on-surface) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .td-valor {
+  min-width: 0; min-height: 24px; font: 15px/1.4 var(--f); color: var(--c-on-surface);
+}
+
+/* Ayudas “(?)” (sgd-movil.js las marca con td-ayuda): botón de ícono “help” de Material
+   en el color secundario, junto a su etiqueta. El texto “(?)” no se muestra; al tocarlo
+   se abre la ayuda en un cuadro (tooltip enriquecido de Material). */
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda.td-ayuda:not(#td-0) {
+  font-size: 0 !important; line-height: 0 !important; width: 32px; height: 32px;
+  margin: -8px 0 -8px 0 !important; padding: 0 !important; border-radius: var(--r-full);
+  color: var(--c-on-surface-var) !important; text-decoration: none !important; background: none !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda::before {
+  content: ""; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat;
+}
+
+/* Zona táctil de 48 px aunque el ícono mida 20. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda::after { content: ""; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-ayuda:active { background: color-mix(in srgb, var(--c-on-surface-var) 12%, transparent) !important; }
+html.td-movil #td-burbuja {
+  max-width: min(312px, calc(100vw - 32px)); padding: 12px 16px; border-radius: var(--r-m);
+  background: var(--c-sc); color: var(--c-on-surface-var); font: 14px/20px var(--f); letter-spacing: .25px;
+  box-shadow: var(--sombra-1); transform: scale(.96);
+  transition: opacity .15s var(--mov), transform .15s var(--mov);
+}
+html.td-movil #td-burbuja.td-visible { transform: none; }
+
+/* Marca de obligatorio “(*)” (td-marca, la pone sgd-movil.js): el asterisco de Material
+   (ícono “asterisk”) en el color de error; el texto “(*)” sigue en la página, sin verse.
+   Va al final de la etiqueta (dentro de un label, o si sgd-movil.js la pasó ahí:
+   td-obligatorio); si no, debajo del campo. Al tocarla muestra su texto (“Campo
+   Obligatorio”) en el mismo cuadro que las ayudas “(?)”. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca.td-marca {
+  width: 16px !important; height: 16px !important; min-width: 0 !important; margin: 4px 0 0 16px;
+  padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: var(--c-error) !important;
+  text-decoration: none !important; cursor: pointer;
+}
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca.td-marca:is(.td-obligatorio, label > a) {
+  margin: 0 !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca::before {
+  content: ""; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat;
+}
+
+/* Zona táctil de 48 px aunque el ícono mida 14. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca:focus:not(:focus-visible) { outline: none !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-marca::after {
+  content: ""; width: 48px; height: 48px; transform: translate(-50%, -50%);
+}
+
+/* Los que abren un calendario: ícono a la derecha. */
+html.td-movil :is(#bcMain, .cuadrow) input.hasDatepicker {
+  padding-right: 40px !important; background-repeat: no-repeat !important;
+  background-position: right 12px center !important; background-size: 20px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2374777f'%3E%3Cpath d='M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z'/%3E%3C/svg%3E") !important;
+}
+
+/* Desplegables: campo con flecha; al tocarlo, sgd-movil.js abre la hoja inferior. */
+html.td-movil :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not([size]):not(:disabled),
+html.td-movil :is(#bcMain, .cuadrow, .modal) select[size="1"]:not(:disabled) {
+  appearance: none !important; -webkit-appearance: none !important; padding-right: 40px !important;
+  background-repeat: no-repeat !important; background-position: right 10px center !important;
+  background-size: 24px !important; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2343474e'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-oscuro :is(#bcMain, .cuadrow, .modal) select:not([multiple]):not(:disabled) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c4c6cf'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important;
+}
+
+/* Selector de rango de fechas del SGD (“Del: … Al: …”): con la forma de los demás
+   campos (borde, 48 px, ícono a la izquierda y la misma flecha de los desplegables). */
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas {
+  gap: 12px; width: 100% !important; max-width: 100%; min-height: 48px !important; height: auto !important;
+  padding: 0 40px 0 12px !important; margin: 0 0 8px !important;
+  background: transparent no-repeat right 10px center / 24px !important;
+  border: 1px solid var(--c-outline) !important; border-radius: var(--r-xs) !important; cursor: pointer;
+  font: 16px/1.4 var(--f) !important; color: var(--c-on-surface) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2343474e'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important;
+}
+html.td-movil.td-oscuro :is(#bcMain, .cuadrow) .cajaFechas {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c4c6cf'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas > .cajaEtiqueta {
+  width: auto !important; font: inherit !important; color: inherit !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .cajaFechas > .cajaIcono { color: var(--c-on-surface-var) !important; font-size: 18px; line-height: 1; }
+
+/* Casillas y opciones. */
+html.td-movil :is(#bcMain, .cuadrow, .modal) :is(input[type=checkbox], input[type=radio]) {
+  accent-color: var(--c-primary); width: 20px; height: 20px; margin: 0 8px 0 0 !important; min-height: 0;
+}
+
+/* ------------------------------------------------------------ botones */
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn {
+  border: 0 !important; border-radius: var(--r-full) !important; box-shadow: none !important;
+  text-shadow: none !important; background-image: none !important; min-height: 40px;
+  padding: 0 20px !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: .1px;
+  gap: 8px; transition: background-color .15s var(--mov), box-shadow .15s var(--mov);
+}
+
+/* Por clase del SGD: principal relleno, el resto tonal. */
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn {
+  background-color: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn :is(span, i) { color: inherit !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn-primary {
+  background-color: var(--c-primary) !important; color: var(--c-on-primary) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn-success {
+  background-color: var(--c-exito-cont) !important; color: var(--c-on-exito-cont) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) :is(.btn-danger, .btn-warning) {
+  background-color: var(--c-error-cont) !important; color: var(--c-on-error-cont) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn-info {
+  background-color: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:hover { box-shadow: var(--sombra-1) !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn:disabled,
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .btn.disabled { box-shadow: none !important; }
+
+/* Grupos de botones pegados (Bootstrap): separados, cada uno con su forma. */
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) { gap: 8px; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .btn { margin: 0 !important; }
+
+/* Botón dividido (acción + flecha): unidos. */
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra):has(> .dropdown-toggle) { gap: 2px; }
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .btn:has(+ .dropdown-toggle) {
+  border-radius: var(--r-full) var(--r-xs) var(--r-xs) var(--r-full) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .btn-group:not(.td-barra) > .dropdown-toggle {
+  border-radius: var(--r-xs) var(--r-full) var(--r-full) var(--r-xs) !important; padding: 0 12px !important;
+}
+
+/* Botón solo con ícono (buscar, agregar…): cuadrado redondeado de 40 px. */
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono {
+  padding: 0 !important; width: 40px; min-width: 40px; border-radius: var(--r-m) !important;
+}
+
+/* Íconos al inicio de las opciones de un menú: 24 px, en el color secundario, como en
+   los menús de Material. */
+html.td-movil .dropdown-menu > li > a > .glyphicon:first-child {
+  font-size: 24px !important; color: var(--c-on-surface-var) !important; margin-right: 4px;
+}
+
+/* Nada queda a medias por una altura fija: lo que el SGD encierra en una caja de alto
+   fijo con desplazamiento (listas, árboles, textos) crece con su contenido
+   (sgd-movil.js marca esas cajas con td-alto-libre). */
+html.td-movil .td-alto-libre { height: auto !important; max-height: none !important; min-height: 0 !important; }
+html.td-movil table.td-vacia.td-vacia, html.td-movil table.td-vacia > tbody, html.td-movil table.td-vacia > tbody > tr {
+  width: auto !important; border: 0 !important; background: none !important;
+}
+html.td-movil table.td-vacia > tbody > tr > td.dataTables_empty.dataTables_empty { width: auto !important; border: 0 !important; padding: 16px 8px !important; }
+
+/* Un botón suelto junto a un bloque (una tabla, un recuadro) no se pega a él: 12 px
+   de aire, como entre recuadros (sgd-movil.js marca el lado). */
+html.td-movil :is(#bcMain, .cuadrow) :is(.btn, .btn-group, button).td-aire-abajo { margin-bottom: 12px !important; }
+html.td-movil :is(#bcMain, .cuadrow) :is(.btn, .btn-group, button).td-aire-arriba { margin-top: 12px !important; }
+
+/* Botones vecinos sin contenedor que los separe (sgd-movil.js los marca): 8 px. */
+html.td-movil :is(#bcMain, .cuadrow) :is(.btn, button).td-separado { margin-left: 8px !important; }
+
+/* Íconos dentro de botones: 18 px con texto y 20 px en los de solo ícono, como en
+   Material (el SGD les deja la letra pequeña del botón). La barra inferior tiene los suyos. */
+html.td-movil :is(#bcMain, .cuadrow) .btn .glyphicon { font-size: 18px !important; }
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono .glyphicon { font-size: 20px !important; }
+
+/* Si además lleva la flecha ▾ (ícono + menú), el ancho lo da el contenido: el fondo
+   cubre el ícono y la flecha, no solo una parte. */
+/* Flecha ▾ de los botones con lista: Bootstrap la dibuja con bordes y en blanco (pensada
+   para sus botones azules), así que sobre los botones claros de la vista adaptada casi no
+   se ve. Se cambia por la flecha de Material (arrow_drop_down; en la barra inferior, cuya
+   lista se abre hacia arriba, arrow_drop_up) en el color del texto del botón. */
+html.td-movil :is(#bcMain, .cuadrow) .caret.caret {
+  width: 24px !important; height: 24px !important; margin: 0 !important; border: 0 !important;
+  background: currentColor !important; -webkit-mask: var(--td-icono) center / contain no-repeat;
+  mask: var(--td-icono) center / contain no-repeat;
+}
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono:has(.caret) {
+  width: auto; padding: 0 8px 0 12px !important; gap: 4px;
+}
+html.td-movil :is(#bcMain, .cuadrow) .btn.td-solo-icono:has(.caret) > :is(img, .glyphicon, .fa, [class*=ui-icon]) { margin: 0 !important; }
+
+/* Casillas y opciones con su texto (ver prepararCasillas): 18 px, alineadas con el
+   borde de los campos, texto de 14 px y 40 px de alto para tocarlas. */
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla {
+  gap: 12px; min-height: 40px; width: auto !important; margin: 0 24px 0 0 !important; padding: 0 !important;
+  font: 400 14px/20px var(--f) !important; color: var(--c-on-surface) !important; cursor: pointer;
+}
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla > :not(input) { font: inherit !important; margin: 0 !important; }
+html.td-movil :is(#bcMain, .cuadrow) label.td-casilla > a { margin-left: -8px !important; color: var(--c-primary) !important; }
+html.td-movil :is(#bcMain, .cuadrow) input:is([type=checkbox], [type=radio]) {
+  width: 18px !important; height: 18px !important; margin: 0 !important; accent-color: var(--c-primary);
+}
+
+/* Enlace usado como botón de solo ícono (ver JS): igual que los botones de ícono. */
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono {
+  width: 40px; height: 40px; border-radius: var(--r-m); margin: 4px 0;
+  background: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important;
+  text-decoration: none !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono * { color: inherit !important; }
+html.td-movil :is(#bcMain, .cuadrow) a.td-boton-icono:active { box-shadow: var(--sombra-1); }
+
+/* Botones pegados a un campo (input-group-addon usado como enlace con acción, como
+   “Seleccionar” y “Limpiar” del ubigeo): botones tonales debajo del campo. */
+html.td-movil :is(#bcMain, .cuadrow) .input-group:has(> a.input-group-addon) {
+  gap: 8px; width: 100% !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .input-group:has(> a.input-group-addon) > :is(input, select) { width: auto !important; }
+html.td-movil :is(#bcMain, .cuadrow) .input-group > a.input-group-addon {
+  gap: 8px; width: auto !important; min-height: 40px; padding: 0 16px !important; border: 0 !important;
+  border-radius: var(--r-full) !important; background: var(--c-sec-cont) !important;
+  color: var(--c-on-sec-cont) !important; font: 500 14px/20px var(--f) !important;
+  text-decoration: none !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) .input-group > a.input-group-addon * { color: inherit !important; }
+/* Menús de la página: con las medidas del menú de Material que usa la aplicación (letra de
+   16, opciones de 48, esquinas de 4, 8 de aire arriba y abajo). Lo mismo en los submenús
+   del menú principal y en el selector de periodo. */
+html.td-movil .dropdown-menu {
+  background: var(--c-sc) !important; border: 0 !important; border-radius: var(--r-xs) !important;
+  box-shadow: var(--sombra-3) !important; padding: 8px 0 !important; min-width: 200px;
+}
+html.td-movil .dropdown-menu > li > a {
+  color: var(--c-on-surface) !important; padding: 12px 16px !important; font-size: 16px !important;
+  box-sizing: border-box; min-height: 48px; line-height: 24px; gap: 12px;
+}
+html.td-movil .dropdown-menu > li > a:hover, html.td-movil .dropdown-menu > li > a:focus {
+  background: color-mix(in srgb, var(--c-on-surface) 8%, transparent) !important;
+}
+
+/* ------------------------------------------------------------ encabezado */
+
+/* El encabezado del SGD es una sola imagen: el logotipo de la entidad a la izquierda y un
+   fondo claro. Toma el fondo del tema y conserva solo el logotipo, como una etiqueta con
+   su propio fondo. sgd-movil.js mide el logotipo (--td-logo-…) y, si es más ancho que su
+   espacio, lo reduce hasta que quepa. */
+html.td-movil #headPanel { background: var(--c-surface) !important; }
+html.td-movil #headPanel_top { background-color: var(--c-surface) !important; background-size: 0 0 !important; }
+html.td-movil #headPanel_top::before {
+  width: var(--td-logo-ancho, 112px); height: var(--td-logo-alto, 40px); margin-right: 12px;
+  background-image: inherit; background-repeat: no-repeat; background-color: #ffffff;
+  background-size: var(--td-logo-escala, auto 40px); background-position: var(--td-logo-x, 0) 0;
+  border-radius: var(--r-s);
+}
+html.td-movil #txt_nav, html.td-movil #txt_nav * { color: var(--c-on-surface) !important; }
+html.td-movil #txt_nav .txt_nav2 a { color: var(--c-primary) !important; font-weight: 500; font-size: 16px !important; }
+html.td-movil #headPanel_top .btn {
+  background: transparent !important; color: var(--c-on-surface-var) !important; width: 48px; height: 48px;
+  padding: 0 !important; border-radius: var(--r-full) !important;
+}
+
+/* ------------------------------------------------------------ menú principal */
+html.td-movil div#menu {
+  height: auto !important; background: var(--c-surface) !important; border-bottom: 0 !important;
+}
+html.td-movil div#menu::after { background: var(--c-outline-var); }
+html.td-movil div#menu > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+html.td-movil #appletIco {
+  margin-top: 0 !important; height: 40px !important; line-height: 40px !important;
+}
+
+/* Estado de la conexión con TramiteSGD: el SGD lo pinta rojo (sin conectar) o verde
+   (conectado) con colores fijos; aquí, con los de error y éxito del tema, que se leen
+   bien también en modo oscuro. */
+html.td-movil #appletIco .glyphicon { font-size: 24px !important; }
+html.td-movil #appletIco .glyphicon-ban-circle { color: var(--c-error) !important; }
+html.td-movil #appletIco .glyphicon-ok-circle { color: var(--c-exito) !important; }
+/* Una sola fila; si no cabe, se desliza de lado. Los submenús se ubican respecto
+     de #menu (no de esta fila), así el deslizamiento no los recorta. */
+html.td-movil div#menu ul.menu {
+  padding: 8px 8px 8px 4px !important; gap: 8px; min-width: 0;
+}
+html.td-movil div#menu ul.menu > li { background: none !important; }
+html.td-movil div#menu ul.menu > li > a {
+  height: 32px !important; line-height: 32px !important; padding: 0 clamp(8px, 2.2vw, 12px) !important;
+  border-radius: var(--r-s); background: transparent !important; border: 1px solid var(--c-outline-var);
+}
+html.td-movil div#menu ul.menu > li:hover > a { background: var(--c-sec-cont) !important; border-color: transparent; }
+html.td-movil div#menu ul.menu > li > a > span {
+  padding: 0 !important; background: none !important; font-size: 13px !important; font-weight: 500 !important;
+  color: var(--c-on-surface-var) !important; text-transform: none !important; letter-spacing: .1px;
+}
+html.td-movil div#menu ul.menu > li:hover > a > span { color: var(--c-on-sec-cont) !important; }
+
+/* Submenús: hoja bajo la fila de botones, a todo el ancho; nunca se sale. */
+html.td-movil div#menu ul.menu > li > div {
+  width: max-content !important; min-width: 200px !important; max-width: calc(100vw - 32px) !important;
+  height: auto !important; padding: 0 !important; margin: 4px 0 0 !important; background: none !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul {
+  width: 100% !important; margin: 0 !important; padding: 8px 0 !important; background: var(--c-sc) !important;
+  border-radius: var(--r-xs) !important; border: 0; box-shadow: var(--sombra-3);
+}
+html.td-movil div#menu ul.menu > li > div > ul > li {
+  width: 100% !important; padding: 0 !important; background: none !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul > li > a {
+  width: auto !important; min-height: 48px; height: auto !important; padding: 0 16px !important;
+  margin: 0 !important; background: none !important; line-height: 1.3 !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul > li > a:active,
+html.td-movil div#menu ul.menu > li > div > ul > li > a:hover {
+  background: color-mix(in srgb, var(--c-on-surface) 8%, transparent) !important;
+}
+html.td-movil div#menu ul.menu > li > div > ul > li > a > span {
+  padding: 0 !important; background: none !important; font-size: 16px !important; font-weight: 400 !important;
+  color: var(--c-on-surface) !important; text-transform: none !important;
+}
+
+/* ------------------------------------------------------------ listas */
+
+/* Encabezados de tabla. */
+html.td-movil :is(#bcMain, .cuadrow) :is(table.dataTable thead th, table.ui-state-default th, table.ui-state-default td, .ui-state-default:is(th, tr)) {
+  background: var(--c-sc-high) !important; color: var(--c-on-surface-var) !important;
+  border-color: var(--c-outline-var) !important; font-size: 12px !important; font-weight: 500 !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) table.dataTable tbody td,
+html.td-movil :is(#bcMain, .cuadrow) table.td-compacta td { border-color: var(--c-outline-var) !important; }
+
+/* Fila elegida y filas con color del SGD: el de la superficie. */
+html.td-movil :is(#bcMain, .cuadrow) tr:is(.row_selected, .seleccionado),
+html.td-movil :is(#bcMain, .cuadrow) tr:is(.row_selected, .seleccionado) td {
+  background: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) tr:is(.row_selected, .seleccionado) td * { color: inherit; }
+
+/* Lista vacía: el mensaje del SGD, centrado. */
+html.td-movil :is(#bcMain, .cuadrow) td.dataTables_empty {
+  padding: 24px 8px !important; color: var(--c-on-surface-var) !important; background: none !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) tr:has(> td.dataTables_empty) {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+}
+
+/* El SGD marca como elegida la fila del mensaje de lista vacía: sin color de elegida
+   (los :not(#…) solo suben la prioridad sobre las reglas de filas elegidas). */
+html.td-movil :is(#bcMain, .cuadrow) tr:not(#td-0):not(#td-1) > td.dataTables_empty {
+  background: none !important; color: var(--c-on-surface-var) !important;
+}
+
+/* La marca propia del SGD (contorno amarillo) en filas elegidas: la reemplaza el color. */
+html.td-movil :is(#bcMain, .cuadrow) tr { outline: none !important; }
+html.td-movil .dataTables_info { color: var(--c-on-surface-var) !important; padding: 8px 4px !important; }
+html.td-movil .dataTables_wrapper:has(table.td-compacta) .dataTables_info { padding: 8px 0 !important; }
+html.td-movil #bcMain .paginacion > * {
+  border-radius: var(--r-full) !important; min-width: 40px; min-height: 40px;
+}
+
+/* ------------------------------------------------------------ ventanas */
+html.td-movil .bloquea { background: var(--c-scrim) !important; }
+html.td-movil .cuadrow > .panel {
+  background: var(--c-surface) !important; border: 0 !important; border-radius: var(--r-xl) !important;
+  box-shadow: var(--sombra-3) !important;
+}
+html.td-movil .cuadrow .panel-heading {
+  background: var(--c-surface) !important; border: 0 !important; padding: 16px 56px 8px 20px !important;
+}
+html.td-movil .cuadrow .panel-heading .panel-title {
+  color: var(--c-on-surface) !important; font-size: 20px !important; font-weight: 400 !important;
+}
+html.td-movil .cuadrow .panel-heading .panel-title { line-height: 28px !important; }
+html.td-movil .cuadrow .btn_close_modal {
+  width: 48px; height: 48px; margin: 0 !important; border-radius: var(--r-full);
+  color: var(--c-on-surface-var) !important; padding: 0 !important;
+}
+
+/* La × (glyphicon-remove) se dibuja con el ícono “close” de Material (ver la sección de
+   íconos), a 24 px y del color del texto secundario. */
+html.td-movil .cuadrow .btn_close_modal { text-decoration: none !important; }
+html.td-movil .cuadrow .btn_close_modal .glyphicon { font-size: 24px !important; }
+html.td-movil .cuadrow .btn_close_modal:active { background: color-mix(in srgb, var(--c-on-surface-var) 12%, transparent) !important; }
+
+/* Cuerpo de las ventanas: el mismo margen que el de las pantallas. */
+html.td-movil .cuadrow .panel-body { padding: 4px 12px 12px !important; }
+html.td-movil .cuadrow .panel-footer {
+  background: var(--c-surface) !important; border: 0 !important; gap: 8px; padding: 12px 20px 16px !important;
+}
+
+/* Ventanas de Bootstrap/bootbox (avisos y confirmaciones). */
+html.td-movil .modal-backdrop { background: #000 !important; }
+html.td-movil .modal-content {
+  background: var(--c-sc-high) !important; color: var(--c-on-surface) !important; border: 0 !important;
+  border-radius: var(--r-xl) !important; box-shadow: var(--sombra-3) !important;
+}
+html.td-movil .modal-header, html.td-movil .modal-footer { border: 0 !important; }
+html.td-movil .modal-body, html.td-movil .modal-body * { color: var(--c-on-surface-var) !important; font-size: 15px; }
+html.td-movil .modal-title { font-size: 22px !important; color: var(--c-on-surface) !important; }
+html.td-movil .modal-header .close { color: var(--c-on-surface-var) !important; text-shadow: none; }
+
+/* Diálogo de Material: centrado, márgenes de 24 px y acciones como botones de texto
+   alineados a la derecha. La × sobra cuando hay botones (Cancelar cierra). */
+html.td-movil .modal.in { padding: 24px !important; }
+html.td-movil .modal.in .modal-dialog { margin: auto !important; width: min(560px, 100%) !important; transform: none !important; }
+html.td-movil .modal-content { padding: 24px !important; }
+html.td-movil .modal-header { padding: 0 0 16px !important; }
+html.td-movil .modal-body { padding: 0 !important; line-height: 20px; }
+html.td-movil .modal-footer {
+  gap: 8px; padding: 24px 0 0 !important; margin: 0 !important;
+}
+/* El SGD pone el foco en un botón al abrir el diálogo: sin el recuadro del navegador. */
+html.td-movil :is(.modal, .bootbox) .modal-footer .btn:focus { outline: none !important; }
+html.td-movil .modal-footer::before, html.td-movil .modal-footer::after { content: none !important; }
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn {
+  background: transparent !important; color: var(--c-primary) !important; box-shadow: none !important;
+  margin: 0 !important; padding: 0 12px !important; min-width: 48px;
+}
+html.td-movil :is(#bcMain, .cuadrow, .modal, .bootbox) .modal-footer .btn:active { background: color-mix(in srgb, var(--c-primary) 12%, transparent) !important; }
+
+/* jQuery UI (por ejemplo, el aviso “Procesando”). */
+html.td-movil .ui-dialog {
+  background: var(--c-sc-high) !important; border: 0 !important; border-radius: var(--r-xl) !important;
+  box-shadow: var(--sombra-3) !important; padding: 8px !important; color: var(--c-on-surface) !important;
+}
+html.td-movil .ui-dialog .ui-dialog-titlebar {
+  background: none !important; border: 0 !important; color: var(--c-on-surface) !important;
+  font-size: 22px !important; font-weight: 400 !important;
+}
+html.td-movil .ui-dialog .ui-dialog-content { background: none !important; color: var(--c-on-surface-var) !important; }
+html.td-movil .ui-widget-overlay { background: var(--c-scrim) !important; }
+
+/* ------------------------------------------------------------ calendarios */
+html.td-movil .ui-datepicker {
+  background: var(--c-sc-high) !important; border: 0 !important; border-radius: var(--r-l) !important;
+  box-shadow: var(--sombra-3) !important; padding: 8px !important; color: var(--c-on-surface) !important;
+  font-size: 15px !important;
+}
+html.td-movil .ui-datepicker .ui-datepicker-header {
+  background: none !important; border: 0 !important; color: var(--c-on-surface) !important;
+}
+html.td-movil .ui-datepicker .ui-datepicker-title, html.td-movil .ui-datepicker .ui-datepicker-title * { color: var(--c-on-surface) !important; }
+html.td-movil .ui-datepicker .ui-datepicker-title select {
+  min-height: 36px; background-color: transparent !important; border-radius: var(--r-s) !important;
+}
+html.td-movil .ui-datepicker th { color: var(--c-on-surface-var) !important; background: none !important; font-weight: 500; }
+html.td-movil .ui-datepicker td { background: none !important; border: 0 !important; padding: 1px !important; }
+html.td-movil .ui-datepicker td :is(a, span) {
+  background: none !important; border: 0 !important; color: var(--c-on-surface) !important;
+  border-radius: var(--r-full) !important; min-width: 36px; min-height: 36px;
+}
+html.td-movil .ui-datepicker td a.ui-state-highlight { box-shadow: inset 0 0 0 1px var(--c-primary); color: var(--c-primary) !important; }
+html.td-movil .ui-datepicker td a.ui-state-active {
+  background: var(--c-primary) !important; color: var(--c-on-primary) !important;
+}
+html.td-movil .ui-datepicker .ui-datepicker-header { padding: 0 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a {
+  width: 40px !important; height: 40px !important; background: none !important; border: 0 !important; color: var(--c-on-surface-var) !important;
+}
+/* El texto (“Ant”, “Sig”) no se muestra: solo la flecha. */
+html.td-movil .ui-datepicker .ui-datepicker-header > a > .ui-icon { margin: 0 !important; width: 24px !important; height: 24px !important; font-size: 0 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a > .ui-icon::before { width: 24px; height: 24px; }
+html.td-movil .ui-datepicker .ui-datepicker-header > a.ui-state-disabled { opacity: .38; }
+html.td-movil .ui-datepicker .ui-datepicker-title { margin: 0 !important; gap: 8px; font-size: 16px; font-weight: 500 !important; line-height: 1.3 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-title select { width: auto !important; margin: 0 !important; }
+html.td-movil .ui-datepicker .ui-datepicker-calendar { margin: 0 !important; font-size: 14px !important; }
+html.td-movil .ui-datepicker th { padding: 8px 0 !important; text-align: center !important; font-size: 12px !important; }
+html.td-movil .ui-datepicker th * { color: inherit !important; font-weight: inherit !important; }
+html.td-movil .ui-datepicker td :is(a, span) {
+  box-sizing: border-box; width: 100% !important; max-width: 40px; height: 40px; min-width: 0 !important; margin: 0 auto !important; padding: 0 !important; font-weight: 400;
+}
+
+/* Selector de periodo del SGD (Hoy, Ayer, Mes actual…). */
+html.td-movil .seleccionaFecha {
+  background: var(--c-sc) !important; border: 0 !important; border-radius: var(--r-xs) !important;
+  box-shadow: var(--sombra-3) !important; padding: 8px 0 !important;
+}
+html.td-movil .seleccionaFecha li {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-sizing: border-box;
+  color: var(--c-on-surface) !important; min-height: 48px; padding: 0 16px !important; margin: 0 !important;
+  font-size: 16px !important;
+}
+html.td-movil .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ]) {
+  background: var(--c-sec-cont) !important; color: var(--c-on-sec-cont) !important;
+}
+html.td-movil .seleccionaFecha label { color: var(--c-on-surface-var) !important; font-size: 12px; font-weight: 400 !important; margin: 0 !important; }
+html.td-movil .seleccionaFecha :is(.selectContent, .rangoFechas, .anioMes, .fechaIni, .fechaFin) { margin: 0 !important; }
+html.td-movil .seleccionaFecha ul { margin: 0 !important; }
+html.td-movil .seleccionaFecha .selectContent > div { gap: 12px 8px; padding: 12px 16px 8px !important; }
+html.td-movil .seleccionaFecha .selectContent > div > div { margin: 0 !important; padding: 0 !important; }
+html.td-movil .seleccionaFecha .selectContent > div input { width: 100% !important; margin: 0 !important; }
+html.td-movil .seleccionaFecha .selectContent > div > .btn { margin: 0 !important; width: 100% !important; padding: 0 8px !important; }
+html.td-movil .seleccionaFecha :is(.rangoFechas, .anioMes) { padding: 12px 16px 0 !important; }
+html.td-movil .seleccionaFecha .ui-datepicker {
+  width: auto !important; max-width: none !important; padding: 0 !important; background: none !important; box-shadow: none !important;
+}
+html.td-movil .seleccionaFecha .fechaFin { margin-top: 16px !important; }
+/* Si el panel llega más abajo que la página, sus botones no quedan detrás de la barra. */
+html.td-movil .seleccionaFecha { margin-bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
+html.td-movil .seleccionaFecha :is(.fechaIni, .fechaFin)::before { padding: 0 0 4px; font-size: 12px; color: var(--c-on-surface-var); }
+html.td-movil .seleccionaFecha .anioMes > div { margin: 0 !important; gap: 8px; }
+html.td-movil .seleccionaFecha .comboFechas { margin: 0 !important; width: auto !important; }
+html.td-movil .seleccionaFecha .comboFechas > p { margin: 0 0 4px !important; font-size: 12px; color: var(--c-on-surface-var) !important; }
+html.td-movil .seleccionaFecha .comboFechas > select { width: 100% !important; margin: 0 !important; }
+
+/* ------------------------------------------------------------ árboles (anexos, seguimiento) */
+html.td-movil ul.dynatree-container { background: transparent !important; border: 0 !important; color: var(--c-on-surface) !important; }
+html.td-movil span.dynatree-node a, html.td-movil span.dynatree-node .dynatree-title { color: var(--c-on-surface) !important; background: none !important; outline: none !important; }
+html.td-movil span.dynatree-node:is(.dynatree-active, .dynatree-focused, .dynatree-selected) a {
+  background: var(--c-primary-cont) !important; color: var(--c-on-surface) !important;
+  border-radius: var(--r-s); outline: none !important; font-style: normal;
+}
+
+/* El contenedor del árbol (el SGD le pone un marco de jQuery UI): un recuadro como los
+   fieldset, separado de lo que sigue con el mismo espacio que ellos. */
+html.td-movil :is(#bcMain, .cuadrow) div:is([id^=resizable], .tree, [id^=tree], :has(> ul.dynatree-container)) {
+  border: 0 !important; background: var(--c-sc-low) !important; border-radius: var(--r-l) !important;
+  box-shadow: none !important;
+}
+html.td-movil :is(#bcMain, .cuadrow) div:is([id^=resizable], .tree, [id^=tree], :has(> ul.dynatree-container)):not(div:is([id^=resizable], .tree, [id^=tree], :has(> ul.dynatree-container)) *) {
+  margin: 0 0 12px !important; padding: 8px !important;
+}
+
+/* ------------------------------------------------------------ pie de página */
+
+/* Una sola franja de ancho completo. El SGD pone el contenido en un bloque flotante
+   del 75 %, que dejaba el pie con 24 px de alto y el texto desbordado debajo. */
+html.td-movil #bottomPanel {
+  height: auto !important; background: var(--c-sc-low) !important; border: 0 !important; margin: 0 !important;
+  padding: 16px !important; font: 12px/16px var(--f) !important; letter-spacing: .4px;
+}
+html.td-movil #bottomPanel * { background: transparent !important; color: var(--c-on-surface-var) !important; font-size: inherit !important; line-height: inherit !important; }
+html.td-movil #bottomPanel > div { width: 100% !important; }
+html.td-movil #bottomPanel table { width: 100% !important; }
+html.td-movil #bottomPanel td { padding: 0 16px 0 0 !important; }
+html.td-movil #bottomPanel strong { color: var(--c-on-surface) !important; font-weight: 500 !important; }
+html.td-movil #bottomPanel a { color: var(--c-primary) !important; }
+
+/* ------------------------------------------------------------ aviso (snackbar) */
+#td-aviso {
+  transform: translate(-50%, 16px); width: max-content; max-width: min(560px, calc(100vw - 32px));
+  background: var(--c-inverse-surface, #2e3036); color: var(--c-inverse-on-surface, #eff0f7);
+  font: 14px/20px var(--f); padding: 14px 16px; border-radius: var(--r-xs); box-shadow: var(--sombra-3);
+  transition: opacity .2s var(--mov), transform .2s var(--mov);
+}
+#td-aviso.td-visible { transform: translate(-50%, 0); }
+html.td-movil.td-oscuro #td-aviso { background: #e2e2e9; color: #2e3036; }
+
+/* Avisos efímeros del SGD (“¡Éxito! …”, “¡Cuidado! …”, arriba a la derecha): como aviso
+   de Material, abajo y centrado, igual que el aviso de las ayudas, pero con el color de
+   su tipo (más abajo), que en el SGD distingue lo que salió bien, los avisos y los errores. */
+html.td-movil .notification.alert {
+  margin: 0 auto !important; max-width: 560px; padding: 14px 16px !important;
+  background: var(--c-inverse-surface, #2e3036) !important;
+  color: var(--c-inverse-on-surface, #eff0f7) !important; border: 0 !important;
+  border-radius: var(--r-xs) !important; box-shadow: var(--sombra-3) !important;
+  font: 14px/20px var(--f) !important; text-shadow: none !important;
+}
+html.td-movil .notification.alert * { color: inherit !important; font: inherit !important; }
+html.td-movil .notification.alert strong { font-weight: 500 !important; }
+html.td-movil.td-oscuro .notification.alert { background: #e2e2e9 !important; color: #2e3036 !important; }
+
+/* Avisos de Bootstrap del SGD (.alert): ícono del tipo a la izquierda (advertencia,
+   error, éxito o información; lo pone herramientas/iconos.py en --td-icono). */
+html.td-movil .alert.alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info) {
+  padding-left: 52px !important; text-shadow: none !important;
+}
+html.td-movil .alert:is(.alert-warning, .alert-danger, .alert-success, .alert-info)::before {
+  content: ""; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat;
+}
+html.td-movil :is(#bcMain, .cuadrow) :has(> .notification_shadow) > * { min-width: 0; }
+html.td-movil :is(#bcMain, .cuadrow) .notification_shadow.notification_shadow {
+  width: auto !important; margin: 12px 12px 0 !important; box-shadow: none !important;
+  font-size: inherit !important;
+}
+html.td-movil .alert.alert:not(.notification):is(.alert-warning, .alert-danger, .alert-success, .alert-info) {
+  margin: 0 !important; border: 0 !important; border-radius: var(--r-l) !important;
+  box-shadow: none !important; padding: 14px 16px 14px 52px !important; font: 14px/20px var(--f) !important;
+}
+html.td-movil .alert:not(.notification):has(> .close) { padding-right: 52px !important; }
+html.td-movil .alert:not(.notification) strong { font-weight: 500 !important; }
+
+/* Colores por tipo, como en el SGD (verde: se hizo; ámbar: aviso, por ejemplo “no hubo
+   cambios”; rojo: error; azul: información), en tonos de Material. Valen para los fijos
+   y para los efímeros de abajo. */
+html.td-movil .alert.alert.alert-warning { background: var(--c-aviso-cont) !important; color: var(--c-on-aviso-cont) !important; }
+html.td-movil .alert.alert.alert-danger { background: var(--c-error-cont) !important; color: var(--c-on-error-cont) !important; }
+html.td-movil .alert.alert.alert-success { background: var(--c-exito-cont) !important; color: var(--c-on-exito-cont) !important; }
+html.td-movil .alert.alert.alert-info { background: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important; }
+html.td-movil .alert > button.close.close {
+  width: 48px; height: 48px; margin: 0 !important; padding: 0 !important; font-size: 0 !important;
+  line-height: 0 !important; color: inherit !important; background: none !important; border: 0 !important;
+  border-radius: var(--r-full); text-shadow: none !important;
+}
+html.td-movil .alert > button.close::before {
+  content: ""; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat;
+}
+html.td-movil .alert > button.close:active { background: color-mix(in srgb, currentColor 12%, transparent) !important; }
+
+/* ------------------------------------------------------------ hoja inferior (selector de periodo) */
+/* En teléfonos, el selector de periodo es una hoja inferior, igual que la de los
+   desplegables: fondo atenuado, asa, opciones de 52 y la elegida con su marca. */
+@media (max-width: 599px), (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil .td-periodo .td-velo { background: var(--c-scrim); animation: td-velo-entra .2s var(--mov); }
+  html.td-movil .td-periodo .seleccionaFecha.seleccionaFecha {
+    left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important; width: 100% !important;
+    max-width: 640px !important; margin: 0 auto !important;
+    max-height: 88vh; border-radius: var(--r-xl) var(--r-xl) 0 0 !important; background: var(--c-sc-low) !important;
+    padding: 0 !important; animation: td-hoja-entra .3s var(--mov);
+  }
+  html.td-movil .td-periodo .seleccionaFecha.seleccionaFecha::before {
+    content: '' !important; display: block !important; position: static; flex: 0 0 auto; border: 0;
+    width: 32px; height: 4px; border-radius: 2px; background: var(--c-on-surface-var); margin: 16px auto 12px;
+  }
+  html.td-movil .td-periodo .seleccionaFecha li { min-height: 52px; padding: 0 24px !important; justify-content: space-between; }
+  html.td-movil .td-periodo .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ]) { font-weight: 500; }
+  html.td-movil .td-periodo .seleccionaFecha li:is(.active, .selected, .seleccionado, [class*=activ])::after {
+    content: ''; width: 24px; height: 24px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  html.td-movil .td-periodo .seleccionaFecha :is(.rangoFechas, .anioMes) { padding: 12px 24px 0 !important; }
+  html.td-movil .td-periodo .seleccionaFecha .ui-datepicker { max-width: 360px !important; margin: 0 auto !important; }
+  html.td-movil .td-periodo .selectContent > div { padding: 12px 24px calc(16px + var(--td-pie, 0px)) !important; background: var(--c-sc-low) !important; }
+  html.td-movil .td-periodo .td-largo .selectContent > div { box-shadow: 0 -1px 0 var(--c-outline-var); }
+  /* Mientras la aplicación oculta la barra de acciones (abreHoja). */
+  html.td-movil .td-periodo.td-espera > * { visibility: hidden !important; animation: none !important; }
+  html.td-movil .td-periodo-sale .td-velo { animation: td-velo-entra .25s var(--mov) reverse forwards; }
+  html.td-movil .td-periodo-sale .seleccionaFecha.seleccionaFecha { animation: td-hoja-sale .25s var(--mov) forwards; }
+}
+@keyframes td-velo-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes td-hoja-entra { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes td-hoja-sale { to { transform: translateY(100%); } }
+
+/* ------------------------------------------------------------ hoja inferior (desplegables) */
+#td-hoja {
+  background: var(--c-scrim); transition: opacity .2s var(--mov); font-family: var(--f);
+}
+#td-hoja .td-hoja {
+  background: var(--c-sc-low); color: var(--c-on-surface); width: 100%; max-width: 640px; max-height: 80vh;
+  border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 0 0 max(env(safe-area-inset-bottom), var(--td-pie, 0px));
+  transform: translateY(100%); transition: transform .3s var(--mov); box-shadow: var(--sombra-3);
+}
+#td-hoja.td-visible .td-hoja { transform: none; }
+#td-hoja .td-hoja-asa { width: 32px; height: 4px; border-radius: 2px; background: var(--c-on-surface-var); margin: 16px auto 8px; }
+#td-hoja .td-hoja-titulo { padding: 4px 24px 12px; font-size: 16px; font-weight: 500; color: var(--c-on-surface); }
+#td-hoja .td-hoja-buscar {
+  margin: 0 16px 8px; min-height: 48px; border-radius: var(--r-full); border: 0; padding: 0 20px;
+  background: var(--c-sc-high); color: var(--c-on-surface); font-size: 16px; outline: none;
+  font-family: var(--f);
+}
+#td-hoja .td-hoja-lista { padding: 0 0 12px; }
+#td-hoja .td-hoja-grupo { padding: 16px 24px 4px; font-size: 12px; font-weight: 500; color: var(--c-on-surface-var); }
+#td-hoja .td-hoja-op {
+  gap: 12px; width: 100%; min-height: 52px; padding: 8px 24px; border: 0; background: none; font-size: 16px;
+  color: var(--c-on-surface); font-family: var(--f); cursor: pointer;
+}
+#td-hoja .td-hoja-op:active { background: color-mix(in srgb, var(--c-on-surface) 10%, transparent); }
+#td-hoja .td-hoja-op[aria-selected="true"] {
+  background: var(--c-sec-cont); color: var(--c-on-sec-cont); font-weight: 500;
+}
+#td-hoja .td-hoja-op[aria-selected="true"]::after {
+  content: ""; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#td-hoja .td-hoja-vacia { padding: 24px; color: var(--c-on-surface-var); }
+
+/* ------------------------------------------------------------ página de inicio */
+html.td-movil #divTablaBandejaEntrada > a.active {
+  background: none !important; border: 0 !important; color: var(--c-on-surface) !important;
+}
+html.td-movil #divTablaBandejaEntrada > a.active :is(h4, p, strong) { color: var(--c-on-surface) !important; }
+html.td-movil #divTablaBandejaEntrada > a.active p { color: var(--c-on-surface-var) !important; }
+html.td-movil #divTablaBandejaEntrada > a.active h4 .glyphicon { color: var(--c-primary) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) {
+  background: var(--c-sc-low) !important; border: 0 !important; border-radius: var(--r-l) !important;
+  color: var(--c-on-surface) !important;
+}
+html.td-movil #divTablaBandejaEntrada > a:not(.active) h4 { color: var(--c-on-surface) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) p { color: var(--c-on-surface-var) !important; }
+html.td-movil #divTablaBandejaEntrada > a:not(.active) .badge {
+  background: none !important; color: var(--c-primary) !important;
+}
+html.td-movil #divTablaBandejaEntrada > a:not(.active)::after { color: var(--c-on-surface-var) !important; }
+
+/* ------------------------------------------------------------ inicio de sesión */
+
+/* Una columna centrada (máx. 440 px), como la pantalla de acceso de una app de
+   Material: imagen, título, campos con la etiqueta encima, botón principal a lo ancho
+   y los enlaces como botones de texto. Vale en cualquier ancho. */
+html.td-movil body:has(#dlglogin_principal) {
+  background: var(--c-surface) !important; margin: 0 !important; min-height: 100dvh;
+  font-family: var(--f) !important; color: var(--c-on-surface) !important;
+}
+html.td-movil #page:has(#dlglogin_principal) { width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+html.td-movil #dlglogin_principal {
+  width: auto !important; max-width: 440px; height: auto !important; margin: 0 auto !important;
+  padding: 24px 24px calc(24px + env(safe-area-inset-bottom)) !important; background: none !important;
+  border: 0 !important; box-shadow: none !important; min-height: 100dvh;
+}
+html.td-movil #dlglogin_principal :is(table, tbody, tr, td) {
+  width: auto !important; height: auto !important; padding: 0 !important; border: 0 !important;
+  background: none !important;
+}
+html.td-movil #dlglogin_principal img[width="352"] {
+  width: 100% !important; max-width: 240px; height: auto !important; margin: 0 auto 24px;
+  border-radius: var(--r-xl);
+}
+html.td-movil #dlglogin_principal #rightPane { padding: 0 !important; }
+html.td-movil #dlglogin_principal :is(div, form, #dlglogin, #loginMaster) { background: none !important; border: 0 !important; box-shadow: none !important; }
+html.td-movil #dlglogin_principal #titulo_servicios {
+  font: 400 24px/32px var(--f) !important; color: var(--c-on-surface) !important; margin: 0 0 24px !important;
+}
+html.td-movil #dlglogin_principal #subti_noti {
+  font: 400 12px/16px var(--f) !important; letter-spacing: .4px; color: var(--c-on-surface-var) !important;
+  margin: 0 0 4px !important;
+}
+html.td-movil #dlglogin_principal #tabla-login > tbody > tr:not(:first-child):not(:last-child) { margin-bottom: 16px !important; }
+html.td-movil #dlglogin_principal input:is([type=text], [type=password]) {
+  width: 100% !important; min-height: 48px; padding: 0 16px !important; margin: 0 !important;
+  font: 400 16px/24px var(--f) !important; color: var(--c-on-surface) !important;
+  background: transparent !important; border: 1px solid var(--c-outline) !important;
+  border-radius: var(--r-xs) !important; box-shadow: none !important; outline: none !important;
+}
+html.td-movil #dlglogin_principal input:is([type=text], [type=password]):focus {
+  border-color: var(--c-primary) !important; box-shadow: inset 0 0 0 1px var(--c-primary) !important;
+}
+html.td-movil #dlglogin_principal #textoCaptcha { margin-top: 8px !important; }
+html.td-movil #dlglogin_principal #filaCaptcha .input-group { width: 100% !important; gap: 8px; }
+html.td-movil #dlglogin_principal #filaCaptcha .input-group-btn { width: auto !important; }
+html.td-movil #dlglogin_principal #imagenCaptcha {
+  min-width: 0; height: 48px !important; width: auto !important; padding: 4px !important;
+  border: 1px solid var(--c-outline-var) !important; border-radius: var(--r-xs) !important; background: #fff;
+}
+html.td-movil #dlglogin_principal .btn {
+  gap: 8px; border: 0 !important; border-radius: var(--r-full) !important; box-shadow: none !important;
+  text-shadow: none !important; background-image: none !important; font: 500 14px/20px var(--f) !important;
+  letter-spacing: .1px;
+}
+html.td-movil #dlglogin_principal #filaCaptcha .btn {
+  width: 48px !important; height: 48px !important; padding: 0 !important;
+  border-radius: var(--r-m) !important; background: var(--c-sec-cont) !important;
+  color: var(--c-on-sec-cont) !important;
+}
+
+/* Ingresar: botón principal, a lo ancho. */
+html.td-movil #dlglogin_principal button[type=submit] {
+  width: 100% !important; min-height: 48px; margin: 8px 0 0 !important; padding: 0 24px !important;
+  background: var(--c-primary) !important; color: var(--c-on-primary) !important;
+}
+html.td-movil #dlglogin_principal .btn * { color: inherit !important; }
+
+/* Íconos de los botones: 18 px, como en Material. */
+html.td-movil #dlglogin_principal :is(.btn, .navbar-login a) .glyphicon { font-size: 18px !important; }
+html.td-movil #dlglogin_principal #filaCaptcha .btn .glyphicon { font-size: 24px !important; }
+html.td-movil #dlglogin_principal #msgs-content:not(:empty) {
+  margin-top: 16px; padding: 12px 16px; border-radius: var(--r-s); background: var(--c-error-cont);
+  color: var(--c-on-error-cont); font: 14px/20px var(--f);
+}
+html.td-movil #dlglogin_principal #msgs-content * { color: inherit !important; font: inherit !important; background: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; }
+
+/* Enlaces de ayuda: botones de texto, centrados, debajo. */
+html.td-movil #dlglogin_principal .navbar-login {
+  gap: 4px 8px; margin: 24px 0 0 !important; padding: 0 !important; list-style: none; width: auto !important;
+}
+html.td-movil #dlglogin_principal .navbar-login li { margin: 0 !important; }
+html.td-movil #dlglogin_principal .navbar-login a {
+  gap: 8px; min-height: 40px; padding: 0 12px !important; border-radius: var(--r-full);
+  font: 500 14px/20px var(--f) !important; color: var(--c-primary) !important;
+  text-decoration: none !important; background: none !important;
+}
+html.td-movil #dlglogin_principal .navbar-login a:active { background: color-mix(in srgb, var(--c-primary) 12%, transparent) !important; }
+
+/* “Procesando”: como diálogo de Material. */
+html.td-movil #loadding.box {
+  transform: translate(-50%, -50%); width: min(320px, calc(100vw - 48px)) !important; height: auto !important;
+  margin: 0 !important; padding: 24px !important; border: 0 !important; border-radius: var(--r-xl) !important;
+  background: var(--c-sc-high) !important; box-shadow: var(--sombra-3) !important;
+}
+html.td-movil #loadding > * { width: auto !important; border: 0 !important; }
+html.td-movil #loadding .line1 { font: 400 22px/28px var(--f) !important; color: var(--c-on-surface) !important; margin-top: 12px; }
+html.td-movil #loadding .line2 { font: 400 14px/20px var(--f) !important; color: var(--c-on-surface-var) !important; margin-top: 8px; }
+
+/* ============================================================== 3. menos de 1024 px */
+
+@media (max-width: 1023px) {
+  html.td-movil #bcMain {
+    min-width: 0 !important; width: 100% !important; min-height: 100dvh;
+  }
+  html.td-movil.td-con-barra #bcMain { min-height: calc(100dvh - 84px - env(safe-area-inset-bottom)); }
+  html.td-movil #leftPane, html.td-movil #applicationPanel,
+  html.td-movil #headPanel, html.td-movil #bottomPanel { width: 100% !important; }
+  html.td-movil #applicationPanel .ui-panel,
+  html.td-movil #applicationPanel .ui-panel-body,
+  html.td-movil #applicationPanel form,
+  html.td-movil .td-ancho {
+    width: auto !important; min-width: 0 !important; max-width: 100% !important;
+  }
+  html.td-movil #applicationPanel .ui-panel-body { padding: 4px 12px 12px !important; }
+  html.td-movil .td-ancho { margin-left: 0 !important; }
+  html.td-movil fieldset { min-width: 0 !important; max-width: 100%; }
+  html.td-movil #applicationPanel img { max-width: 100%; height: auto; }
+  html.td-movil #bottomPanel { height: auto !important; }
+  html.td-movil :is(#bcMain, .cuadrow) :is(input, select, textarea) {
+    max-width: 100% !important;
+  }
+
+  /* Encabezado: logotipo, dependencia y usuario, y cerrar sesión como ícono. */
+  html.td-movil #headPanel_top {
+    height: auto !important; min-height: 56px; padding: 4px 4px 4px 16px !important;
+  }
+  html.td-movil #headPanel_top > div { width: auto !important; margin: 0 !important; }
+  html.td-movil #headPanel_top table { width: 100% !important; }
+  html.td-movil #txt_nav { width: auto !important; font-size: 12px !important; line-height: 1.35; padding-right: 6px; }
+  html.td-movil #headPanel_top td:last-child { width: 1%; }
+  html.td-movil #headPanel_top .btn { font-size: 0 !important; }
+  html.td-movil #headPanel_top .btn .glyphicon { font-size: 24px !important; }
+
+  /* Paneles plegables de Bootstrap (como “Vistos Buenos”): tarjeta, con el título como
+     fila que se toca para abrir o cerrar; la flecha a la derecha, girada si está abierto. */
+  html.td-movil :is(#bcMain, .cuadrow) .panel:has(> .panel-collapse) {
+    background: var(--c-sc-low) !important; border: 0 !important; border-radius: var(--r-l) !important;
+    box-shadow: none !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .panel:has(> .panel-collapse) > .panel-heading {
+    background: none !important; border: 0 !important; padding: 4px 16px 12px !important;
+    color: var(--c-on-surface) !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .panel:has(> .panel-collapse) > .panel-collapse > .panel-body {
+    border: 0 !important; padding: 0 16px 16px !important; background: none !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] {
+    gap: 12px; min-height: 48px; color: var(--c-primary) !important; font: 500 16px/24px var(--f) !important;
+    text-decoration: none !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"]:focus:not(:focus-visible) { outline: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon {
+    font-size: 24px; color: var(--c-on-surface-var) !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"] > .glyphicon::before { transition: transform .2s var(--mov); }
+  html.td-movil :is(#bcMain, .cuadrow) a[data-toggle="collapse"]:not(.collapsed) > :is(.glyphicon-chevron-down, .glyphicon-chevron-up)::before { transform: rotate(180deg); }
+
+  /* Títulos de panel con partes en posición absoluta dentro de una caja de alto fijo
+     (“Vistos Buenos” a la izquierda, “Grupo: [lista] [botón]” a la derecha): cada parte
+     en su propia línea, a todo el ancho. */
+  html.td-movil :is(#bcMain, .cuadrow) .panel-title > div { height: auto !important; row-gap: 4px; }
+  html.td-movil :is(#bcMain, .cuadrow) .panel-title > div > div { min-width: 0; }
+
+  /* Barras de botones (tabletas): arriba, en las filas que hagan falta. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra {
+    background: var(--c-surface) !important; padding: 8px 0; gap: 8px; max-width: 100% !important;
+    width: auto !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn { margin: 0 !important; }
+
+  /* Ventanas: centradas, con margen. */
+  html.td-movil .cuadrow {
+    width: min(720px, 96vw) !important; max-height: 94vh; transform: translateX(-50%);
+  }
+  html.td-movil .ui-dialog { max-width: 96vw !important; }
+  html.td-movil .resizable.ui-resizable { width: auto !important; }
+  html.td-movil .cuadrow:has(.td-barra) { padding-bottom: 88px; }
+
+  /* Árboles. */
+  html.td-movil ul.dynatree-container {
+    width: auto !important; height: auto !important; max-height: none !important; font-size: 15px !important;
+  }
+
+  /* Jerarquía: cada nivel entra 16 px y lleva una guía vertical que une a los hijos con
+     su padre. Desde el sexto nivel entra solo 8 px, para que en seguimientos largos
+     el texto siga teniendo espacio. */
+  html.td-movil ul.dynatree-container ul {
+    padding-left: 8px !important; margin-left: 8px !important; border-left: 1px solid var(--c-outline-var);
+    background-image: none !important;
+  }
+  html.td-movil ul.dynatree-container ul ul ul ul ul ul { padding-left: 4px !important; margin-left: 4px !important; }
+  html.td-movil span.dynatree-node { min-height: 44px; }
+  html.td-movil span.dynatree-node a, html.td-movil span.dynatree-node .dynatree-title {
+    font-size: 15px !important; line-height: 1.3; min-width: 0; padding: 4px 6px;
+  }
+  html.td-movil .tree, html.td-movil [id^=tree] { height: auto !important; width: auto !important; }
+  html.td-movil [id^=resizable] {
+    height: auto !important; width: auto !important;
+  }
+
+  /* Tablas pequeñas (hasta 3 columnas): tabla con cabecera y cuerpo alineados. */
+  html.td-movil table.td-compacta { width: 100% !important; }
+  html.td-movil table.td-compacta > tbody > tr > td,
+  html.td-movil table.td-compacta > thead > tr > th {
+    width: auto !important; padding: 8px !important; font-size: 13px;
+  }
+  html.td-movil table.td-compacta > * > tr > .td-col-accion { width: 48px !important; padding: 4px !important; }
+
+  /* DataTables con cabecera separada: la cabecera ocupa el mismo ancho que el cuerpo
+     y la fila de medición del cuerpo no ocupa espacio. */
+  html.td-movil .dataTables_scrollHeadInner:has(> table.td-compacta),
+  html.td-movil .dataTables_scrollHeadInner > table.td-compacta { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  html.td-movil table.td-compacta > thead > tr > th:has(> .dataTables_sizing) {
+    padding: 0 !important; border: 0 !important; height: 0 !important; line-height: 0 !important;
+  }
+
+  /* Tabla pequeña con un botón por fila (Referencia, …): lista de Material (ver
+     prepararCompacta en el JS). Sin cabecera ni bordes; filas de 56 px como mínimo,
+     separadas por una línea; el botón, de ícono y de 48 px, al final y alineado con la
+     primera línea (en una fila de una sola línea queda centrado). */
+  html.td-movil table.td-compacta.td-lista-acciones,
+  html.td-movil table.td-compacta.td-lista-acciones > tbody { border: 0 !important; background: none !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr {
+    min-height: 56px; padding: 16px 56px 16px 0 !important; border: 0 !important; background: none !important;
+    outline: none !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr + tr { border-top: 1px solid var(--c-outline-var) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td {
+    width: auto !important; padding: 0 !important; border: 0 !important; background: none !important;
+    font: 400 13px/18px var(--f) !important; letter-spacing: .25px; color: var(--c-on-surface-var) !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal {
+    font: 400 15px/22px var(--f) !important; letter-spacing: 0; color: var(--c-on-surface) !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal + td.td-lista-principal::before { content: " "; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-lista-principal + td:not(.td-lista-principal) { margin-top: 2px !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr {
+    min-height: 48px; margin: 0 -12px !important; padding: 12px !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal { font: 400 16px/24px var(--f) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td:not(.td-lista-principal) { font: 400 14px/20px var(--f) !important; margin-top: 0 !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr > td.td-lista-principal + td.td-lista-principal::before { content: none; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr:active { background: color-mix(in srgb, var(--c-on-surface) 10%, transparent) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr.row_selected {
+    background: var(--c-primary-cont) !important; border-radius: var(--r-m); border-top-color: transparent !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones.td-lista-datos > tbody > tr.row_selected + tr { border-top-color: transparent !important; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td[data-td-titulo]::before { content: attr(data-td-titulo) ": "; }
+  html.td-movil table.td-compacta.td-lista-acciones > tbody > tr > td.td-col-accion {
+    width: 48px !important; padding: 0 !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) {
+    width: 48px !important; height: 48px !important; min-width: 0 !important; padding: 0 !important;
+    margin: 0 !important; border: 0 !important; border-radius: var(--r-full) !important;
+    background: none !important; box-shadow: none !important; color: var(--c-on-surface-var) !important;
+    font-size: 24px !important;
+  }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a):active { background: color-mix(in srgb, var(--c-on-surface-var) 12%, transparent) !important; }
+  html.td-movil table.td-compacta.td-lista-acciones td.td-col-accion :is(button, a) > * {
+    margin: 0 !important; font-size: 24px !important;
+  }
+
+  /* Página de inicio. */
+  html.td-movil #td-img-imagen-inicio { margin: 0 !important; width: auto !important; height: auto !important; max-width: 100% !important; border-radius: var(--r-l); }
+  html.td-movil #divBandejaEntrada > table { width: 100% !important; }
+
+  html.td-movil .ui-datepicker { max-width: 96vw; }
+}
+
+/* ============================================================== 4. teléfono */
+
+@media (max-width: 599px), (max-width: 1023px) and (max-height: 499px) {
+  html.td-movil body { font-size: 15px; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr { column-gap: 8px; row-gap: 4px; margin-bottom: 12px; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td { min-width: 0; width: auto !important; padding: 0 !important; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td.td-rejilla-etiqueta { font-size: 12px; color: var(--c-on-surface-var); letter-spacing: .4px; }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td[data-td-etiqueta]::before {
+    content: attr(data-td-etiqueta); margin-bottom: 4px; font-size: 11px; color: var(--c-on-surface-var);
+  }
+  html.td-movil :is(#bcMain, .cuadrow) table.td-rejilla:not(#td-0):not(#td-1) > tbody > tr > td :is(input, select) { width: 100% !important; }
+
+  /* Una tabla que todavía no es lista (vacía, antes de la primera búsqueda) no debe
+     ensanchar la página: se desplaza dentro de su recuadro. */
+  html.td-movil :is(#bcMain, .cuadrow) .ui-datatable-fixed:not(:has(.td-tarjetas)) { max-width: 100%; }
+
+  /* Pie: en una columna. */
+  html.td-movil #bottomPanel :is(table, tbody, tr, td) { width: auto !important; height: auto !important; }
+  html.td-movil #bottomPanel td { padding: 0 !important; }
+  html.td-movil #bottomPanel td + td { margin-top: 12px !important; }
+
+  /* Formularios armados con tablas: una sola columna, etiqueta arriba. */
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar),
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar),
+  html.td-movil .td-form-tabla {
+    width: 100% !important; height: auto !important;
+  }
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody,
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr,
+  html.td-movil #applicationPanel form table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr > td,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr,
+  html.td-movil .cuadrow table:not(.dataTable):not(.ui-datatable-edit-data):not(.ui-state-default):not(.td-tarjetas):not(.td-compacta):not(.ui-datepicker-calendar) > tbody > tr > td {
+    width: auto !important; height: auto !important; padding: 2px 0 !important;
+  }
+  /* Dos datos en la misma fila (etiqueta, campo, etiqueta, campo): el segundo se separa del
+     primero lo mismo que una fila de la siguiente. */
+  html.td-movil :is(#applicationPanel form, .cuadrow) table:not(.td-tarjetas):not(.td-compacta):not(.td-rejilla) > tbody > tr > td:has(:is(input:not([type=hidden]), select, textarea)) + td:not(:empty):not(:has(:is(input:not([type=hidden]), select, textarea), .btn, button, table)) {
+    margin-top: 4px !important;
+  }
+  html.td-movil :is(#applicationPanel form, .cuadrow) :is(input[type=text], input:not([type]), input[type=password], select, textarea) {
+    width: 100% !important;
+  }
+  html.td-movil #applicationPanel form fieldset { height: auto !important; }
+
+  /* Campo con su botón al lado (buscar, agregar). */
+  html.td-movil #bcMain #applicationPanel .td-con-boton { column-gap: 8px; row-gap: 4px; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > .td-etiqueta { font-size: 12px; color: var(--c-on-surface-var) !important; letter-spacing: .4px; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > input:not([type=hidden]),
+  html.td-movil #bcMain #applicationPanel .td-con-boton > select { width: auto !important; min-width: 0 !important; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > :is(.btn, .input-group-btn) { width: auto !important; }
+  html.td-movil #bcMain #applicationPanel .td-con-boton > .input-group-btn > .btn { margin: 0 !important; }
+
+  /* Varios campos seguidos: cada etiqueta en su línea; debajo, el campo con su botón. */
+  html.td-movil #bcMain #applicationPanel .td-varios { column-gap: 8px; row-gap: 4px; }
+  html.td-movil #bcMain #applicationPanel .td-varios > :is(input:not([type=hidden]), select, textarea) {
+    width: auto !important; min-width: 0 !important; margin: 0 0 8px !important;
+  }
+  html.td-movil #bcMain #applicationPanel .td-varios > .btn { margin: 0 0 8px !important; }
+  html.td-movil #bcMain #applicationPanel .td-varios > .td-etiqueta { font-size: 12px; color: var(--c-on-surface-var) !important; letter-spacing: .4px; }
+
+  /* Campos cortos con etiqueta en la misma celda (los :not(#…) solo suben la
+     prioridad sobre las reglas de tablas de formulario): etiqueta arriba (igual que las
+     demás) y los campos en una línea, cada uno según el ancho que pide el SGD. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) {
+    column-gap: 8px; row-gap: 4px;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > .td-etiqueta { font-size: 12px; color: var(--c-on-surface-var) !important; letter-spacing: .4px; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text] {
+    width: auto !important; min-width: 64px !important; max-width: 100%;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-en-linea:not(#td-0):not(#td-1) > input[type=text][readonly]:not(.hasDatepicker) {
+    min-width: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
+  }
+  html.td-movil .input-group { width: 100% !important; }
+  html.td-movil .input-group > input { width: auto !important; }
+  html.td-movil .input-group > :is(.input-group-btn, .input-group-addon) { width: auto !important; }
+  html.td-movil .input-group:has(> .td-valor) { gap: 8px; }
+
+  /* Botones de agregar y quitar filas: en fila. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-bajo-etiqueta:not(#td-0) { margin-top: 4px !important; }
+  /* Los botones de agregar y quitar van sobre el fondo del recuadro, sin la franja gris ni el
+     margen que el SGD les da para ponerlos al lado de la tabla. */
+  html.td-movil .toolbar-left-vertical { gap: 8px; margin: 4px 0 12px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+  html.td-movil tr:has(> td > .ui-datatable.td-sin-filas) > td > .toolbar-left-vertical { margin-bottom: 0 !important; }
+
+  /* Pie de las listas: “Mostrar n registros por página”, páginas y total. */
+  html.td-movil #bcMain div:has(> .paginacion) { gap: 8px 12px; }
+  html.td-movil #bcMain #pageSizeSelect { width: auto !important; min-width: 96px; margin: 0 6px; }
+  html.td-movil #bcMain .paginacion { gap: 4px; }
+
+  /* Ventanas a pantalla completa (Material: ventana de pantalla completa). */
+  html.td-movil .cuadrow {
+    width: 100vw !important; height: 100vh !important; max-height: none; transform: none; border-radius: 0;
+  }
+  html.td-movil .cuadrow > .panel { min-height: 100%; margin: 0; border-radius: 0 !important; box-shadow: none !important; }
+  html.td-movil .ui-dialog { width: calc(100vw - 32px) !important; }
+
+  /* -------------------------------------------------- barra de acciones abajo */
+  html.td-movil.td-con-barra body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra {
+    gap: 0; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important; margin: 0 !important;
+    background: var(--c-sc) !important; border: 0 !important; box-shadow: none;
+  }
+
+  /* El recuadro que solo contenía la barra queda vacío: que no ocupe espacio. */
+  html.td-movil :is(#applicationPanel, .cuadrow) fieldset:not(:has(> legend)):has(> .td-barra):not(:has(> :not(.td-barra, input[type=hidden], script, br))) { margin: 0 !important; padding: 0 !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn {
+    min-width: 0 !important; min-height: 64px; gap: 4px; padding: 6px 2px 4px !important;
+    font-size: 12px !important; font-weight: 500 !important; line-height: 1.15 !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    color: var(--c-on-surface-var) !important; border-radius: var(--r-l) !important;
+  }
+
+  /* Indicador del ícono (la “píldora” de la barra de navegación de Material). */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn > :is(span, i, img):first-child {
+    font-size: 20px !important; margin: 0 !important; width: 56px; height: 32px; border-radius: var(--r-full);
+    transition: background-color .15s var(--mov);
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn:active > :is(span, i, img):first-child { background: var(--c-sec-cont); color: var(--c-on-sec-cont) !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn:hover { box-shadow: none !important; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .td-mas-icono { font-size: 22px; line-height: 32px; font-weight: 700; letter-spacing: 1px; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .td-mas:focus { outline: none !important; }
+
+  /* Botón dividido (Atender/Derivar ▾): la flecha, angosta y pegada a su botón. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.dropdown-toggle {
+    min-width: 0 !important; padding: 0 !important; margin-left: -8px !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .btn.dropdown-toggle > :first-child { width: auto; height: auto; }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra .open > .dropdown-menu {
+    min-width: 240px;
+  }
+
+  /* Menú “Más”: fondo atenuado y opciones que suben desde la barra. */
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta::before {
+    content: ''; background: var(--c-scrim);
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta .btn.td-extra {
+    width: min(260px, 70vw) !important; min-height: 48px; gap: 12px; padding: 0 20px 0 12px !important;
+    font-size: 15px !important; font-weight: 500 !important; background: var(--c-sc-high) !important;
+    color: var(--c-on-surface) !important; box-shadow: var(--sombra-3) !important;
+    border-radius: var(--r-l) !important;
+  }
+  html.td-movil :is(#bcMain, .cuadrow) .td-barra.td-abierta .btn.td-extra > :first-child { width: 24px; height: 24px; }
+
+  /* Botones al tamaño del dedo. */
+  html.td-movil :is(#bcMain, .cuadrow) .btn { min-height: 40px; }
+  html.td-movil #bcMain :is(.btn-xs, .btn-xs-bus) { min-width: 40px; min-height: 40px; }
+
+  /* -------------------------------------------------- página de inicio */
+  html.td-movil #divBandejaEntrada > table,
+  html.td-movil #divBandejaEntrada > table > tbody,
+  html.td-movil #divBandejaEntrada > table > tbody > tr,
+  html.td-movil #divBandejaEntrada > table > tbody > tr > td { width: auto !important; }
+  html.td-movil #td-bandeja-entrada { padding: 12px 16px !important; }
+  html.td-movil #td-imagen-inicio { padding: 0 16px 16px !important; }
+  html.td-movil #divTablaBandejaEntrada { gap: 8px; margin: 0 !important; }
+  html.td-movil #divTablaBandejaEntrada > a.active { padding: 0 2px 4px !important; }
+  html.td-movil #divTablaBandejaEntrada > a.active h4 { font-size: 22px !important; font-weight: 400 !important; margin: 0 0 2px !important; }
+  html.td-movil #divTablaBandejaEntrada > a.active h4 .glyphicon { margin-right: 8px; font-size: 18px; }
+  html.td-movil #divTablaBandejaEntrada > a.active p { font-size: 14px !important; margin: 0 !important; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) {
+    column-gap: 12px; padding: 16px !important; margin: 0 !important; min-height: 72px;
+  }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active)::after {
+    content: '\203A'; font-size: 26px;
+  }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) .badge {
+    margin: 0 !important; font-size: 32px !important; font-weight: 400; padding: 0 !important;
+  }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) h4 { margin: 0 0 4px !important; font-size: 15px !important; font-weight: 500 !important; }
+  html.td-movil #divTablaBandejaEntrada > a:not(.active) p { margin: 0 !important; font-size: 13px !important; }
+  html.td-movil #divTablaBandejaEntrada > a.td-cero .badge { color: var(--c-on-surface-var) !important; }
+
+  /* -------------------------------------------------- listas como tarjetas */
+  html.td-movil .td-tarjetas :is(.dataTables_scroll, .dataTables_scrollBody) {
+    width: 100% !important; height: auto !important; max-height: none !important;
+  }
+  html.td-movil table.td-tarjetas, html.td-movil .td-tarjetas table.dataTable {
+    width: 100% !important; border: 0 !important;
+  }
+  html.td-movil table.td-tarjetas > tbody > tr, html.td-movil .td-tarjetas table.dataTable > tbody > tr {
+    margin: 0 0 8px !important; padding: 12px 16px !important; border: 0 !important;
+    border-radius: var(--r-l) !important; background: var(--c-sc-lowest) !important;
+    color: var(--c-on-surface) !important; box-shadow: inset 0 0 0 1px var(--c-outline-var);
+  }
+  html.td-movil table.td-tarjetas > tbody > tr > td, html.td-movil .td-tarjetas table.dataTable > tbody > tr > td {
+    gap: 12px; width: 100% !important; max-width: none !important; padding: 4px 0 !important;
+    border: 0 !important; font-size: 14px; color: inherit !important; background: none !important;
+  }
+  html.td-movil .td-tarjetas td[data-td-etiqueta]::before {
+    content: attr(data-td-etiqueta); font-size: 12px; font-weight: 500; color: var(--c-on-surface-var);
+    letter-spacing: .3px; padding-top: 2px;
+  }
+  html.td-movil table.td-tarjetas > tbody > tr.row_selected,
+  html.td-movil .td-tarjetas table.dataTable > tbody > tr.row_selected {
+    background: var(--c-primary-cont) !important; color: var(--c-on-primary-cont) !important;
+    box-shadow: inset 0 0 0 2px var(--c-primary);
+  }
+  html.td-movil .td-tarjetas tr.row_selected td[data-td-etiqueta]::before { color: inherit; }
+  /* Sus botones de ícono, en blanco: con su color de siempre se pierden sobre el de la selección. */
+  html.td-movil:not(.td-oscuro) .td-tarjetas tr.row_selected .btn.td-solo-icono:not(.btn-success, .btn-primary, .btn-info, .btn-warning, .btn-danger):not(#td-0):not(#td-1) {
+    background-color: var(--c-sc-lowest) !important;
+  }
+  html.td-movil .ui-datatable-scrollable-body:has(> table:is(.td-tarjetas, .td-compacta)) {
+    height: auto !important; max-height: none !important;
+  }
+  html.td-movil .td-tarjetas td.td-acciones { gap: 8px; padding-bottom: 6px !important; }
+
+  /* Mismo espacio entre etiqueta y valor con botón al lado o sin él (columnas parejas). */
+  html.td-movil #bcMain #applicationPanel .td-tarjetas td.td-con-boton { column-gap: 12px; }
+  html.td-movil table.td-tarjetas > tbody > tr:last-child { margin-bottom: 0 !important; }
+
+  /* Celda que solo indica el estado de la fila (ícono de correcto o de error): en la
+     esquina superior derecha de la tarjeta, sin ocupar una línea. */
+  html.td-movil table.td-tarjetas > tbody > tr:has(> td.td-estado) { padding-right: 48px !important; }
+  html.td-movil table.td-tarjetas > tbody > tr > td.td-estado.td-estado {
+    width: auto !important; padding: 0 !important;
+  }
+  html.td-movil .td-tarjetas td.td-acciones .btn { width: 40px; padding: 0 !important; border-radius: var(--r-m) !important; }
+  html.td-movil .td-tarjetas td :is(input[type=text], select) { width: auto !important; min-width: 0; }
+}
+
+/* ------------------------------------------------------------ íconos (generado por herramientas/iconos.py) */
+/* Íconos del SGD (Glyphicons e imágenes) cambiados por Material Symbols (redondeados,
+   peso 400, licencia Apache 2.0). Toman el color del texto, así que siguen el modo
+   oscuro y el color de acento. Tamaño: el de la letra de donde están (1em). */
+/* Glyphicons: tamaño de 1em con prioridad baja, para que donde la vista adaptada les da
+   otra forma la conserven; el dibujo va centrado. */
+html.td-movil :where(.glyphicon-log-in, .glyphicon-wrench, .glyphicon-question-sign, .glyphicon-lock, .glyphicon-refresh, .glyphicon-log-out, .glyphicon-ban-circle, .glyphicon-ok-circle, .glyphicon-tag, .glyphicon-time, .glyphicon-flash, .glyphicon-transfer, .glyphicon-ok, .glyphicon-remove, .glyphicon-arrow-left, .glyphicon-edit, .glyphicon-list-alt, .glyphicon-file, .glyphicon-paperclip, .glyphicon-search, .glyphicon-filter, .glyphicon-collapse-down, .glyphicon-collapse-up, .glyphicon-calendar, .glyphicon-folder-open, .glyphicon-floppy-disk, .glyphicon-saved, .glyphicon-download, .glyphicon-book, .glyphicon-import, .glyphicon-hdd, .glyphicon-export, .glyphicon-trash, .glyphicon-open, .glyphicon-cloud-upload, .glyphicon-pencil, .glyphicon-download-alt, .glyphicon-chevron-down, .glyphicon-chevron-up, .glyphicon-chevron-right, .glyphicon-chevron-left) {
+  width: 1em; height: 1em; align-items: center; justify-content: center;
+}
+html.td-movil :is(.glyphicon-log-in, .glyphicon-wrench, .glyphicon-question-sign, .glyphicon-lock, .glyphicon-refresh, .glyphicon-log-out, .glyphicon-ban-circle, .glyphicon-ok-circle, .glyphicon-tag, .glyphicon-time, .glyphicon-flash, .glyphicon-transfer, .glyphicon-ok, .glyphicon-remove, .glyphicon-arrow-left, .glyphicon-edit, .glyphicon-list-alt, .glyphicon-file, .glyphicon-paperclip, .glyphicon-search, .glyphicon-filter, .glyphicon-collapse-down, .glyphicon-collapse-up, .glyphicon-calendar, .glyphicon-folder-open, .glyphicon-floppy-disk, .glyphicon-saved, .glyphicon-download, .glyphicon-book, .glyphicon-import, .glyphicon-hdd, .glyphicon-export, .glyphicon-trash, .glyphicon-open, .glyphicon-cloud-upload, .glyphicon-pencil, .glyphicon-download-alt, .glyphicon-chevron-down, .glyphicon-chevron-up, .glyphicon-chevron-right, .glyphicon-chevron-left, .icon_pdf, :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book, span.dynatree-ico-cf > span.dynatree-icon, span.dynatree-ico-ef > span.dynatree-icon, span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon, span[class*=dynatree-exp-c] > span.dynatree-expander, span[class*=dynatree-exp-e] > span.dynatree-expander, .ui-icon-search, .ui-icon-circle-triangle-w, .ui-icon-circle-triangle-e, .ui-icon-circle-plus, .ui-icon-circle-minus, .ui-icon-check, .ui-icon-alert) {
+  top: 0 !important; display: inline-flex !important; vertical-align: middle;
+  background-image: none !important; text-indent: 0 !important; overflow: visible !important;
+}
+html.td-movil :is(.icon_pdf, :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book, span.dynatree-ico-cf > span.dynatree-icon, span.dynatree-ico-ef > span.dynatree-icon, span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon, span[class*=dynatree-exp-c] > span.dynatree-expander, span[class*=dynatree-exp-e] > span.dynatree-expander, .ui-icon-search, .ui-icon-circle-triangle-w, .ui-icon-circle-triangle-e, .ui-icon-circle-plus, .ui-icon-circle-minus, .ui-icon-check, .ui-icon-alert) { width: 1em !important; height: 1em !important; }
+html.td-movil :is(.glyphicon-log-in, .glyphicon-wrench, .glyphicon-question-sign, .glyphicon-lock, .glyphicon-refresh, .glyphicon-log-out, .glyphicon-ban-circle, .glyphicon-ok-circle, .glyphicon-tag, .glyphicon-time, .glyphicon-flash, .glyphicon-transfer, .glyphicon-ok, .glyphicon-remove, .glyphicon-arrow-left, .glyphicon-edit, .glyphicon-list-alt, .glyphicon-file, .glyphicon-paperclip, .glyphicon-search, .glyphicon-filter, .glyphicon-collapse-down, .glyphicon-collapse-up, .glyphicon-calendar, .glyphicon-folder-open, .glyphicon-floppy-disk, .glyphicon-saved, .glyphicon-download, .glyphicon-book, .glyphicon-import, .glyphicon-hdd, .glyphicon-export, .glyphicon-trash, .glyphicon-open, .glyphicon-cloud-upload, .glyphicon-pencil, .glyphicon-download-alt, .glyphicon-chevron-down, .glyphicon-chevron-up, .glyphicon-chevron-right, .glyphicon-chevron-left, .icon_pdf, :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book, span.dynatree-ico-cf > span.dynatree-icon, span.dynatree-ico-ef > span.dynatree-icon, span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon, span[class*=dynatree-exp-c] > span.dynatree-expander, span[class*=dynatree-exp-e] > span.dynatree-expander, .ui-icon-search, .ui-icon-circle-triangle-w, .ui-icon-circle-triangle-e, .ui-icon-circle-plus, .ui-icon-circle-minus, .ui-icon-check, .ui-icon-alert)::before {
+  content: "" !important; display: block; width: 1em; height: 1em; background: currentColor;
+  -webkit-mask: var(--td-icono) center / contain no-repeat; mask: var(--td-icono) center / contain no-repeat;
+}
+/* En los árboles: ícono de 20 px y flecha de 24 px, en el color del texto secundario; el
+   conector (sin flecha) solo guarda el lugar. */
+html.td-movil span.dynatree-node > span.dynatree-icon { font-size: 20px; margin: 0 4px !important; color: var(--c-on-surface-var) !important; }
+html.td-movil span.dynatree-node > span.dynatree-expander { font-size: 24px; color: var(--c-on-surface-var) !important; cursor: pointer; }
+html.td-movil span.dynatree-node > span.dynatree-connector { width: 24px !important; height: 24px !important; background-image: none !important; }
+html.td-movil :is(.btn, a) > :is(.icon_pdf, .ui-icon) { font-size: 18px; margin: 0 !important; float: none !important; }
+/* Estado de cada fila en las tablas editables: correcto o con error, en su color. */
+html.td-movil .ui-state-highlight-text > .ui-icon { font-size: 20px; color: var(--c-exito) !important; }
+html.td-movil .ui-state-error-text > .ui-icon { font-size: 20px; color: var(--c-error) !important; }
+html.td-movil .glyphicon-log-in { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M511-120q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269v-600H511q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h269q24 0 42 18t18 42v600q0 24-18 42t-42 18H511Zm-26-330H150q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L447-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z'/%3E%3C/svg%3E"); --td-simbolo: "login"; }
+html.td-movil .glyphicon-wrench { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M354-370q-97.08 0-165.04-67.67Q121-505.33 121-602q0-20 3-37.5t11-36.5q3-8 9-12t12.81-6q6.81-2 14 0t13.19 8l113 113 92-86-118-118q-6.15-5.93-8.08-12.96Q261-797 263-804q2-7 6-12.25t12-8.75q19-8 36-11.5t36.85-3.5q99.23 0 168.69 69.42Q592-701.17 592-602q0 24-5 47t-13 46l221 221q27 26 26.5 63.5T793-161q-26 24-61.5 23.5T670-164L447-388q-23 8-46 13t-47 5Zm0-60q25 0 53-8t49-24l257 257q8 8 20 8t20-8q8-8 8-20t-8-20L500-498q16-21 24-49.5t8-54.5q0-75-55.5-127T350-782l102 104q9 9 8.5 21.5T451-635L318-510q-9.27 8-21.64 8-12.36 0-20.36-8l-98-97q3 77 54.67 127T354-430Zm117-58Z'/%3E%3C/svg%3E"); --td-simbolo: "build"; }
+html.td-movil .glyphicon-question-sign { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M511-258.03q11-11.03 11-27T510.97-312q-11.03-11-27-11T457-311.97q-11 11.03-11 27T457.03-258q11.03 11 27 11T511-258.03ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Zm2.77-180Q513-660 536-641.5q23 18.5 23 47.2 0 26.3-15.65 45.73Q527.7-529.14 508-512q-23 19-40 42.38-17 23.39-17 52.62 0 11 8.4 17.5T479-393q12 0 19.88-8 7.87-8 10.12-20 3-21 16-38t30.23-30.78Q580-510 596-537q16-27 16-58.61 0-50.39-37.5-83.89T485.55-713Q450-713 417-698t-54 44q-7 10-6.5 21.5t9.47 18.5q11.41 8 23.65 5 12.23-3 20.38-14 12.75-17.9 31.88-27.45Q461-660 482.77-660Z'/%3E%3C/svg%3E"); --td-simbolo: "help"; }
+html.td-movil .glyphicon-lock { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM350-634h260v-96q0-54.17-37.88-92.08-37.88-37.92-92-37.92T388-822.08q-38 37.91-38 92.08v96ZM220-140v-434 434Z'/%3E%3C/svg%3E"); --td-simbolo: "lock"; }
+html.td-movil .glyphicon-refresh { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-99q0-13 8.5-21.5T770-800q13 0 21.5 8.5T800-770v194q0 13-8.5 21.5T770-546H576q-13 0-21.5-8.5T546-576q0-13 8.5-21.5T576-606h138q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q75 0 140-39.5T717-366q5-11 16.5-16.5t22.5-.5q12 5 16 16.5t-1 23.5q-39 84-117.5 133.5T480-160Z'/%3E%3C/svg%3E"); --td-simbolo: "refresh"; }
+html.td-movil .glyphicon-log-out { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v600h269q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm545-330H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h333l-81-81q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l133 133q9 9 9 21t-9 21L687-326q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l80-80Z'/%3E%3C/svg%3E"); --td-simbolo: "logout"; }
+html.td-movil .glyphicon-ban-circle { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-140q61.01 0 117.51-20.5Q654-181 699-220L220-699q-38 46-59 102.17T140-480q0 142.37 98.81 241.19Q337.63-140 480-140Zm259-121q37-45 59-101.49 22-56.5 22-117.51 0-142.38-98.81-241.19T480-820q-60.66 0-116.83 21T261-739l478 478ZM480-480Z'/%3E%3C/svg%3E"); --td-simbolo: "block"; }
+html.td-movil .glyphicon-ok-circle { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m421-389-98-98q-9-9-22-9t-23 10q-9 9-9 22t9 22l122 123q9 9 21 9t21-9l239-239q10-10 10-23t-10-23q-10-9-23.5-8.5T635-603L421-389Zm59 309q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z'/%3E%3C/svg%3E"); --td-simbolo: "check_circle"; }
+html.td-movil .glyphicon-tag { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M863-404 557-97q-9 8.5-20.25 12.75T514.25-80Q503-80 492-84.5T472-97L98-472q-8-8-13-18.96-5-10.95-5-23.04v-306q0-24.75 17.63-42.38Q115.25-880 140-880h307q12.07 0 23.39 4.87Q481.7-870.25 490-862l373 373q9.39 9 13.7 20.25 4.3 11.25 4.3 22.5t-4.5 22.75Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 36.5-15.5T297-716q0-21-15.5-36.5T245-768q-21 0-36.5 15.5T193-716q0 21 15.5 36.5T245-664Zm236 185Z'/%3E%3C/svg%3E"); --td-simbolo: "sell"; }
+html.td-movil .glyphicon-time { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Zm0-400Zm0 340q140 0 240-100t100-240q0-140-100-240T480-820q-140 0-240 100T140-480q0 140 100 240t240 100Z'/%3E%3C/svg%3E"); --td-simbolo: "schedule"; }
+html.td-movil .glyphicon-flash { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m393-165 279-335H492l36-286-253 366h154l-36 255Zm-33-195H217q-18 0-26.5-16t2.5-31l338-488q8-11 20-15t24 1q12 5 19 16t5 24l-39 309h176q19 0 27 17t-4 32L388-66q-8 10-20.5 13T344-55q-11-5-17.5-16T322-95l38-265Zm113-115Z'/%3E%3C/svg%3E"); --td-simbolo: "bolt"; }
+html.td-movil .glyphicon-transfer { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m194-323 100 100q9 9 9 21t-9 21q-9 9-21 9t-21-9L101-332q-5-5-7-10t-2-11q0-6 2-11t7-10l151-151q9-9 21-9t21 9q9 9 9 21t-9 21L194-383h286q13 0 21.5 8.5T510-353q0 13-8.5 21.5T480-323H194Zm572-254H480q-13 0-21.5-8.5T450-607q0-13 8.5-21.5T480-637h286L666-737q-9-9-9-21t9-21q9-9 21-9t21 9l151 151q5 5 7 10t2 11q0 6-2 11t-7 10L708-435q-9 9-21 9t-21-9q-9-9-9-21t9-21l100-100Z'/%3E%3C/svg%3E"); --td-simbolo: "swap_horiz"; }
+html.td-movil .glyphicon-ok { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z'/%3E%3C/svg%3E"); --td-simbolo: "check"; }
+html.td-movil .glyphicon-remove { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z'/%3E%3C/svg%3E"); --td-simbolo: "close"; }
+html.td-movil .glyphicon-arrow-left { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z'/%3E%3C/svg%3E"); --td-simbolo: "arrow_back"; }
+html.td-movil .glyphicon-edit { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h333q15 0 22.5 9.32t7.5 20.5q0 11.18-7.68 20.68-7.69 9.5-22.32 9.5H180v600h600v-336q0-15 9.32-22.5t20.5-7.5q11.18 0 20.68 7.5T840-516v336q0 24-18 42t-42 18H180Zm300-360Zm-120 90v-115q0-12.44 5-23.72T378-548l364-364q9-9 20-13t22-4q11 0 22.32 4.5Q817.63-920 827-911l83 84q8.61 8.96 13.3 19.78 4.7 10.83 4.7 22.02 0 11.2-4.5 22.7T910-742L548-378q-8 8-19.28 13-11.28 5-23.72 5H390q-12.75 0-21.37-8.63Q360-377.25 360-390Zm508-395-84-84 84 84ZM420-420h85l253-253-43-42-43-42-252 251v86Zm295-295-43-42 43 42 43 42-43-42Z'/%3E%3C/svg%3E"); --td-simbolo: "edit_square"; }
+html.td-movil .glyphicon-list-alt { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Zm127 501h215q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H307q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-171h346q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H307q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-171h346q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H307q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Z'/%3E%3C/svg%3E"); --td-simbolo: "article"; }
+html.td-movil .glyphicon-file { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'/%3E%3C/svg%3E"); --td-simbolo: "draft"; }
+html.td-movil .glyphicon-paperclip { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M728-326q0 103-72.18 174.5-72.17 71.5-175 71.5Q378-80 305.5-151.5T233-326v-380q0-72.5 51.5-123.25T408-880q72 0 123.5 50.75T583-706v360q0 42-30 72t-72.5 30q-42.5 0-72.5-29.67-30-29.68-30-72.33v-340q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v340q0 17 12.5 29.5t30.64 12.5q18.14 0 30-12.5T523-346v-360q0-48-33.5-81t-81.71-33q-48.21 0-81.5 33.06T293-706v380q0 78 54.97 132T481-140q77.92 0 132.46-54Q668-248 668-326v-360q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v360Z'/%3E%3C/svg%3E"); --td-simbolo: "attach_file"; }
+html.td-movil .glyphicon-search { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E"); --td-simbolo: "search"; }
+html.td-movil .glyphicon-filter { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M440-160q-17 0-28.5-11.5T400-200v-240L161-745q-14-17-4-36t31-19h584q21 0 31 19t-4 36L560-440v240q0 17-11.5 28.5T520-160h-80Zm40-276 240-304H240l240 304Zm0 0Z'/%3E%3C/svg%3E"); --td-simbolo: "filter_alt"; }
+html.td-movil .glyphicon-collapse-down { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_down"; }
+html.td-movil .glyphicon-collapse-up { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_up"; }
+html.td-movil .glyphicon-calendar { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z'/%3E%3C/svg%3E"); --td-simbolo: "calendar_today"; }
+html.td-movil .glyphicon-folder-open { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M140-160q-23 0-41.5-18.5T80-220v-520q0-23 18.5-41.5T140-800h256q12.44 0 23.72 5t19.37 13.09L481-740h369q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H455l-60-60H140v520l90-355q5-20 21.83-32.5Q268.65-620 289-620h574q29 0 47.5 23t10.5 52l-88 339q-6 24-22 35t-41 11H140Zm63-60h572l84-340H287l-84 340Zm-63-353v-167 167Zm63 353 84-340-84 340Z'/%3E%3C/svg%3E"); --td-simbolo: "folder_open"; }
+html.td-movil .glyphicon-floppy-disk { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h478q12.44 0 23.72 5T701-822l121 121q8 8 13 19.28 5 11.28 5 23.72v478q0 24-18 42t-42 18H180Zm600-536L656-780H180v600h600v-476ZM553.5-275.26q30.5-30.27 30.5-73.5 0-43.24-30.26-73.74-30.27-30.5-73.5-30.5-43.24 0-73.74 30.26-30.5 30.27-30.5 73.5 0 43.24 30.26 73.74 30.27 30.5 73.5 30.5 43.24 0 73.74-30.26ZM263-584h298q12.75 0 21.38-8.63Q591-601.25 591-614v-83q0-12.75-8.62-21.38Q573.75-727 561-727H263q-12.75 0-21.37 8.62Q233-709.75 233-697v83q0 12.75 8.63 21.37Q250.25-584 263-584Zm-83-72v476-600 124Z'/%3E%3C/svg%3E"); --td-simbolo: "save"; }
+html.td-movil .glyphicon-saved { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-480Zm300 360H390q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h390v-600H180v210q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-210q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18ZM110-80q-12.75 0-21.37-8.68Q80-97.35 80-110.18q0-12.82 8.63-21.32Q97.25-140 110-140h64q-45-22-72-64.5T75-300q0-74.84 52.58-127.42T255-480q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5-50 0-85 34.91T135-300q0 46 30 80t75 39v-89q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v160q0 12.75-8.62 21.37Q282.75-80 270-80H110Zm280-199h132q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H390q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-171h263q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H390q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm-83-171h346q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H307q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Z'/%3E%3C/svg%3E"); --td-simbolo: "convert_to_text"; }
+html.td-movil .glyphicon-download { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M469-327q-5-2-10-7L308-485q-9-9.27-8.5-21.64.5-12.36 9.11-21.36 9.39-9 21.89-9t21.5 9l98 99v-341q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v341l99-99q8.8-9 20.9-8.5 12.1.5 21.49 9.5 8.61 9 8.61 21.5t-9 21.5L501-334q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2ZM220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Z'/%3E%3C/svg%3E"); --td-simbolo: "download"; }
+html.td-movil .glyphicon-book { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M450-363v99q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63 8.5-8.62 8.5-21.37v-99h100q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H510v-100q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v100H350q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5h100ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'/%3E%3C/svg%3E"); --td-simbolo: "note_add"; }
+html.td-movil .glyphicon-import { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M450-538v-159q0-13 8.5-21.5T480-727q13 0 21.5 8.5T510-697v159l59-59q5-5 10.5-7t11-2q5.5 0 11.5 2t10 7q9 9 9 21.5t-9 21.5L501-443q-5 5-10 7t-11 2q-6 0-11-2t-10-7L348-554q-4-5-6.5-10.5t-2-11q.5-5.5 3-11.5t6.5-10q9-9 21.5-9t21.5 9l58 59ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-136H634q-26 40-67.5 61.5T480-233q-45 0-86.5-21.5T326-316H180v136Zm300-113q35 0 64.5-17.5T591-359q7-10 18.5-13.5T633-376h147v-404H180v404h147q12 0 23.5 3.5T369-359q17 31 46.5 48.5T480-293ZM180-180h600-600Z'/%3E%3C/svg%3E"); --td-simbolo: "move_to_inbox"; }
+html.td-movil .glyphicon-hdd { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M501-540Zm-30 380H110q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q97.25-220 110-220h361q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5ZM180-280q-24 0-42-18t-18-42v-400q0-24 18-42t42-18h630q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180v400h291q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H180Zm640 60v-400H621v400h199Zm-214 60q-18 0-31.5-13.5T561-205v-430q0-18 13.5-31.5T606-680h229q18 0 31.5 13.5T880-635v430q0 18-13.5 31.5T835-160H606Zm115-360q12 0 21-9t9-21q0-12-9-21t-21.48-9Q709-580 700-571t-9 21.48q0 11.52 9 20.52t21 9Zm0 100Z'/%3E%3C/svg%3E"); --td-simbolo: "devices"; }
+html.td-movil .glyphicon-export { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-480ZM329-207 222-100q-9 9-21 8.5t-21.39-9.5q-8.61-9-8.61-21t9-21l107-107h-96q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h168q12.75 0 21.38 8.62Q389-292.75 389-280v168q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Q329-99.25 329-112v-95ZM168.5-378.63Q160-387.25 160-400v-420q0-24.75 17.63-42.38Q195.25-880 220-880h340l240 240v500q0 24.75-17.62 42.37Q764.75-80 740-80H479q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h261v-460H550q-12.75 0-21.37-8.63Q520-617.25 520-630v-190H220v420q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Z'/%3E%3C/svg%3E"); --td-simbolo: "file_export"; }
+html.td-movil .glyphicon-trash { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-11q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h158q0-13 8.63-21.5 8.62-8.5 21.37-8.5h204q12.75 0 21.38 8.62Q612-822.75 612-810h158q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-11v570q0 24.75-17.62 42.37Q723.75-120 699-120H261Zm438-630H261v570h438v-570ZM418.5-274.63q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm166 0q8.5-8.62 8.5-21.37v-339q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v339q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM261-750v570-570Z'/%3E%3C/svg%3E"); --td-simbolo: "delete"; }
+html.td-movil .glyphicon-open { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M220-160q-24 0-42-18t-18-42v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113h520v-113q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v113q0 24-18 42t-42 18H220Zm230-524-99 99q-8.8 9-20.9 8.5-12.1-.5-21.49-9.5-8.61-9-8.61-21.5t9-21.5l150-150q5-5 10.13-7 5.14-2 11-2 5.87 0 10.87 2 5 2 10 7l151 151q9 9 9 21t-8.61 21q-9.39 9-21.89 9t-21.5-9l-99-98v341q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-341Z'/%3E%3C/svg%3E"); --td-simbolo: "upload"; }
+html.td-movil .glyphicon-cloud-upload { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m450-478-62 62q-9 9-21.1 9-12.1 0-20.9-9-9-9-9-21.5t9-21.5l113-114q9-9 21-9t21 9l114 114q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9l-62-61v258h241q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-89-60.5-153T478-739q-89 0-150 64t-61 153h-19q-62 0-105 43.5T100-371q0 62 43.93 106.5T250-220h110q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H250q-86 0-148-62T40-370q0-78 49.5-137.5T217-579q20-97 94-158.5T482-799q113 0 189.5 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H510q-24 0-42-18t-18-42v-258Zm30 28Z'/%3E%3C/svg%3E"); --td-simbolo: "cloud_upload"; }
+html.td-movil .glyphicon-pencil { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m480-522 42 42 249-249-42-42-249 249ZM180-180h42l258-258-42-42-258 258v42Zm362-238L418-542l198-198-30-30-213 213q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l206-206q25-25 49.5-25.5T637-807l23 23 45-45q11-11 25-11t25 11l73 73q11 11 11 26t-11 26L542-418ZM150-120q-13 0-21.5-8.5T120-150v-69q0-12 5-23.5t13-19.5l280-280 124 124-280 280q-8 8-19.5 13t-23.5 5h-69Z'/%3E%3C/svg%3E"); --td-simbolo: "ink_pen"; }
+html.td-movil .glyphicon-download-alt { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M150-330q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm508.5 491.37Q650-177.25 650-190v-140H510q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h140v-140q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v140h140q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H710v140q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Z'/%3E%3C/svg%3E"); --td-simbolo: "playlist_add"; }
+html.td-movil .glyphicon-chevron-down { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_down"; }
+html.td-movil .glyphicon-chevron-up { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-554 304-378q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l197-197q9-9 21-9t21 9l198 198q9 9 9 21t-9 21q-9 9-21.5 9t-21.5-9L480-554Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_up"; }
+html.td-movil .glyphicon-chevron-right { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_right"; }
+html.td-movil .glyphicon-chevron-left { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_left"; }
+html.td-movil .icon_pdf { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M368-514h48q15.73 0 26.36-10.64Q453-535.28 453-551v-48q0-15.72-10.64-26.36Q431.73-636 416-636h-66q-7.6 0-13.3 5-5.7 5-5.7 13.41v168.18q0 8.41 5.5 13.41t13.5 5q8 0 13-5.7t5-13.3v-64Zm0-37v-48h48v48h-48Zm213 120q15 0 26-10.64 11-10.63 11-26.36v-131q0-15.72-11-26.36Q596-636 581-636h-65q-7.6 0-13.3 5-5.7 5-5.7 13.36v167.28q0 8.36 5.7 13.86T516-431h65Zm-47-37v-131h47v131h-47Zm170-46h32q8 0 13-5.5t5-13.5q0-8-5-13t-13-5h-32v-48h32q8 0 13-5.5t5-13.5q0-8-5-13t-13-5h-50q-7.6 0-13.3 5-5.7 5-5.7 13.41v168.18q0 8.41 5.5 13.41t13.5 5q8 0 13-5.7t5-13.3v-64ZM260-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h560q24 0 42 18t18 42v560q0 24-18 42t-42 18H260Zm0-60h560v-560H260v560ZM140-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h590q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q742.75-80 730-80H140Zm120-740v560-560Z'/%3E%3C/svg%3E"); --td-simbolo: "picture_as_pdf"; }
+html.td-movil :is(.dropdown-menu, .dropdown-toggle) .glyphicon-book { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'/%3E%3C/svg%3E"); --td-simbolo: "description"; }
+html.td-movil span.dynatree-ico-cf > span.dynatree-icon { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M140-160q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h256q12.44 0 23.72 5t19.37 13.09L481-740h339q23 0 41.5 18.5T880-680v460q0 23-18.5 41.5T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z'/%3E%3C/svg%3E"); --td-simbolo: "folder"; }
+html.td-movil span.dynatree-ico-ef > span.dynatree-icon { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M140-160q-23 0-41.5-18.5T80-220v-520q0-23 18.5-41.5T140-800h256q12.44 0 23.72 5t19.37 13.09L481-740h369q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H455l-60-60H140v520l90-355q5-20 21.83-32.5Q268.65-620 289-620h574q29 0 47.5 23t10.5 52l-88 339q-6 24-22 35t-41 11H140Zm63-60h572l84-340H287l-84 340Zm-63-353v-167 167Zm63 353 84-340-84 340Z'/%3E%3C/svg%3E"); --td-simbolo: "folder_open"; }
+html.td-movil span:is(.dynatree-ico-c, .dynatree-ico-e) > span.dynatree-icon { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z'/%3E%3C/svg%3E"); --td-simbolo: "draft"; }
+html.td-movil span[class*=dynatree-exp-c] > span.dynatree-expander { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_right"; }
+html.td-movil span[class*=dynatree-exp-e] > span.dynatree-expander { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M469-358q-5-2-10-7L261-563q-9-9-8.5-21.5T262-606q9-9 21.5-9t21.5 9l175 176 176-176q9-9 21-8.5t21 9.5q9 9 9 21.5t-9 21.5L501-365q-5 5-10 7t-11 2q-6 0-11-2Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_down"; }
+html.td-movil .ui-icon-search { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E"); --td-simbolo: "search"; }
+html.td-movil .ui-icon-circle-triangle-w { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_left"; }
+html.td-movil .ui-icon-circle-triangle-e { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z'/%3E%3C/svg%3E"); --td-simbolo: "keyboard_arrow_right"; }
+html.td-movil .ui-icon-circle-plus { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M453-446v136q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63 8.5-8.62 8.5-21.37v-136h137q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H513v-144q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v144H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5h143Zm27.27 366q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z'/%3E%3C/svg%3E"); --td-simbolo: "add_circle"; }
+html.td-movil .ui-icon-circle-minus { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M310-453h340q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H310q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z'/%3E%3C/svg%3E"); --td-simbolo: "do_not_disturb_on"; }
+html.td-movil .ui-icon-check { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m421-389-98-98q-9-9-22-9t-23 10q-9 9-9 22t9 22l122 123q9 9 21 9t21-9l239-239q10-10 10-23t-10-23q-10-9-23.5-8.5T635-603L421-389Zm59 309q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z'/%3E%3C/svg%3E"); --td-simbolo: "check_circle"; }
+html.td-movil .ui-icon-alert { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M503.5-289.48q9.5-9.48 9.5-23.5t-9.48-23.52q-9.48-9.5-23.5-9.5t-23.52 9.48q-9.5 9.48-9.5 23.5t9.48 23.52q9.48 9.5 23.5 9.5t23.52-9.48Zm1-152.15q8.5-8.62 8.5-21.37v-193q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v193q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z'/%3E%3C/svg%3E"); --td-simbolo: "error"; }
+html.td-movil a.td-ayuda { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M511-258.03q11-11.03 11-27T510.97-312q-11.03-11-27-11T457-311.97q-11 11.03-11 27T457.03-258q11.03 11 27 11T511-258.03ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Zm2.77-180Q513-660 536-641.5q23 18.5 23 47.2 0 26.3-15.65 45.73Q527.7-529.14 508-512q-23 19-40 42.38-17 23.39-17 52.62 0 11 8.4 17.5T479-393q12 0 19.88-8 7.87-8 10.12-20 3-21 16-38t30.23-30.78Q580-510 596-537q16-27 16-58.61 0-50.39-37.5-83.89T485.55-713Q450-713 417-698t-54 44q-7 10-6.5 21.5t9.47 18.5q11.41 8 23.65 5 12.23-3 20.38-14 12.75-17.9 31.88-27.45Q461-660 482.77-660Z'/%3E%3C/svg%3E"); --td-simbolo: "help"; }
+html.td-movil a.td-marca { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M458.5-128.63Q450-137.25 450-150v-258L268-226q-8.8 9-20.9 9-12.1 0-21.1-8.84-9-8.84-9-21t9-21.16l182-182H150q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h259L226-693q-9-8.8-9-20.9 0-12.1 8.84-21.1 8.84-9 21-9t21.16 9l182 182v-257q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v258l183-183q8.8-9 20.9-9 12.1 0 21.1 8.84 9 8.84 9 21T735-693L552-510h258q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H553l182 182q9 8.8 9 20.9 0 12.1-8.84 21.1-8.84 9-21 9T693-226L510-409v259q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Z'/%3E%3C/svg%3E"); --td-simbolo: "asterisk"; }
+html.td-movil .alert.alert-warning { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M92-120q-9 0-15.5-4T66-135q-4-7-4.5-14.5T66-165l388-670q5-8 11.5-11.5T480-850q8 0 14.5 3.5T506-835l388 670q5 8 4.5 15.5T894-135q-4 7-10.5 11t-15.5 4H92Zm52-60h672L480-760 144-180Zm361.5-65.5Q514-254 514-267t-8.5-21.5Q497-297 484-297t-21.5 8.5Q454-280 454-267t8.5 21.5Q471-237 484-237t21.5-8.5Zm0-111Q514-365 514-378v-164q0-13-8.5-21.5T484-572q-13 0-21.5 8.5T454-542v164q0 13 8.5 21.5T484-348q13 0 21.5-8.5ZM480-470Z'/%3E%3C/svg%3E"); --td-simbolo: "warning"; }
+html.td-movil .alert.alert-danger { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M503.5-289.48q9.5-9.48 9.5-23.5t-9.48-23.52q-9.48-9.5-23.5-9.5t-23.52 9.48q-9.5 9.48-9.5 23.5t9.48 23.52q9.48 9.5 23.5 9.5t23.52-9.48Zm1-152.15q8.5-8.62 8.5-21.37v-193q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v193q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z'/%3E%3C/svg%3E"); --td-simbolo: "error"; }
+html.td-movil .alert.alert-success { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='m421-389-98-98q-9-9-22-9t-23 10q-9 9-9 22t9 22l122 123q9 9 21 9t21-9l239-239q10-10 10-23t-10-23q-10-9-23.5-8.5T635-603L421-389Zm59 309q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z'/%3E%3C/svg%3E"); --td-simbolo: "check_circle"; }
+html.td-movil .alert.alert-info { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M504.5-288.63q8.5-8.62 8.5-21.37v-180q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v180q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63 12.82 0 21.32-8.63Zm-1-314.57q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z'/%3E%3C/svg%3E"); --td-simbolo: "info"; }
+html.td-movil .alert > button.close { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z'/%3E%3C/svg%3E"); --td-simbolo: "close"; }
+html.td-movil .caret { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M464-376 306-533q-2-2-3.5-4.76-1.5-2.77-1.5-5.92 0-6.32 4.13-10.82 4.12-4.5 10.87-4.5h328q6.75 0 10.88 4.64 4.12 4.63 4.12 10.81 0 1.55-5 10.55L496-376q-3 3-7.06 5t-8.94 2q-4.87 0-8.94-2-4.06-2-7.06-5Z'/%3E%3C/svg%3E"); --td-simbolo: "arrow_drop_down"; }
+html.td-movil .td-barra .caret { --td-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M316-400q-6.75 0-10.87-4.64-4.13-4.63-4.13-10.81 0-1.55 5-10.55l158-157q3-3 7.06-5 4.07-2 8.94-2 4.88 0 8.94 2t7.06 5l158 157q2 2 3.5 4.76 1.5 2.77 1.5 5.92 0 6.32-4.12 10.82-4.13 4.5-10.88 4.5H316Z'/%3E%3C/svg%3E"); --td-simbolo: "arrow_drop_up"; }
+/* La animación “cargando” del SGD (un GIF) pasa a ser el indicador circular de Material,
+   del color de acento: se conserva la imagen y solo cambia lo que dibuja. */
+html.td-movil img[src*="loading.gif"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E");
+  width: 48px !important; height: 48px !important; background: var(--c-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M323-111q-73-31-127-85t-85-127q-31-73-31-157t31-157q31-73 85-127t127-85q73-31 157-31 12 0 21 9t9 21q0 12-9 21t-21 9q-141 0-240.5 99.5T140-480q0 141 99.5 240.5T480-140q141 0 240.5-99.5T820-480q0-12 9-21t21-9q12 0 21 9t9 21q0 84-31 157t-85 127q-54 54-127 85T480-80q-84 0-157-31Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M323-111q-73-31-127-85t-85-127q-31-73-31-157t31-157q31-73 85-127t127-85q73-31 157-31 12 0 21 9t9 21q0 12-9 21t-21 9q-141 0-240.5 99.5T140-480q0 141 99.5 240.5T480-140q141 0 240.5-99.5T820-480q0-12 9-21t21-9q12 0 21 9t9 21q0 84-31 157t-85 127q-54 54-127 85T480-80q-84 0-157-31Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: td-girar 1s linear infinite;
+}
+@keyframes td-girar { to { transform: rotate(360deg); } }
+/* ------------------------------------------------------------ fin de íconos */

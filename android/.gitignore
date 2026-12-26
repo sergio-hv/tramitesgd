@@ -1,0 +1,9 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+# Criterio de JVM del proceso de Gradle que crea Android Studio en cada equipo.
+gradle/gradle-daemon-jvm.properties

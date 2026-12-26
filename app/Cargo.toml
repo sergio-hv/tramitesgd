@@ -1,0 +1,21 @@
+[package]
+name = "tramitesgd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TramiteSGD: cliente del Sistema de Gestión Documental (SGD) para el escritorio"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tramitedoc-nucleo = { path = "../nucleo" }
+open = "5"
+serde_json = "1"
+tauri-plugin-autostart = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1.0.229", features = ["derive"] }

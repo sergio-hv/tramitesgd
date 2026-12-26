@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name={{name}}
+Comment=Cliente del Sistema de Gestión Documental
+Exec={{exec}} %u
+Icon={{icon}}
+Terminal=false
+Categories=Office;
+StartupWMClass=tramitesgd
+MimeType=x-scheme-handler/tramitedoc;x-scheme-handler/Tramitedoc;

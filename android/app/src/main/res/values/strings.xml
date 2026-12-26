@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TramiteSGD</string>
+    <string name="sin_conexion">Sin conexión con el SGD</string>
+    <string name="conectado">Conectado al SGD</string>
+    <string name="inicio">Ir al inicio del SGD</string>
+    <string name="recargar">Recargar</string>
+    <string name="adaptada">Vista adaptada a la pantalla</string>
+    <string name="nota_adaptada">Ajusta el SGD, hecho para computadoras, al tamaño de la pantalla. Solo cambia la presentación, no los datos.</string>
+    <string name="seccion_sgd">SGD</string>
+    <string name="seccion_apariencia">Apariencia</string>
+    <string name="seccion_ayuda">Ayuda e información</string>
+    <string name="seccion_desarrollo">Desarrollo</string>
+    <string name="auditoria">Auditoría de diseño</string>
+    <string name="configuracion">Configuración</string>
+    <string name="tema">Tema</string>
+    <string name="tema_sistema">Sistema</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="estilo_oscuro">Modo oscuro</string>
+    <string name="oscuro_estandar">Gris oscuro</string>
+    <string name="oscuro_negro">Negro</string>
+    <string name="nota_oscuro">El negro ahorra batería en pantallas OLED. El color de acento es el del fondo de pantalla.</string>
+    <string name="direccion">Dirección del SGD</string>
+    <string name="sin_direccion">Sin indicar</string>
+    <string name="registro">Compartir registro de hoy</string>
+    <string name="sin_registro">Todavía no hay registro de hoy.</string>
+    <string name="acerca">Acerca de TramiteSGD</string>
+    <string name="documentos">Documentos</string>
+    <string name="volver">Volver</string>
+    <string name="sin_documentos">Aún no hay documentos. Los que abra o genere desde el SGD aparecerán aquí y en la aplicación Archivos, en “TramiteSGD”.</string>
+    <string name="vaciar_temp">Vaciar temporales</string>
+    <string name="abrir">Abrir</string>
+    <string name="compartir">Compartir</string>
+    <string name="eliminar">Eliminar</string>
+</resources>
