@@ -120,6 +120,20 @@ mientras está conectado.
   Windows, Linux, Android y iOS, y los publica en Releases.
 - `diseno/`: fuentes de los íconos (generador en Python y capas para Icon Composer).
 
+## Hoja de ruta
+
+TramiteSGD está en desarrollo. La versión 0.1.0 permite trabajar con los documentos del
+SGD y emitir los que no requieren firma, pero **no firma digitalmente**.
+
+Lo que sigue:
+
+- **Firma digital.** La hará un programa aparte, también de código abierto y
+  multiplataforma, que TramiteSGD abrirá cuando haga falta. Está en desarrollo.
+- **Pantallas grandes.** Mejor adaptación a tablets, iPad y teléfonos plegables.
+- **Versión 1.0.0.** Se publicará cuando la firma digital esté integrada y probada.
+
+Estos planes pueden cambiar y no tienen fechas comprometidas.
+
 ## Licencia
 
 © 2026 Sergio Haro Velasquez.
