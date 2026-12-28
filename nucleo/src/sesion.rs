@@ -23,11 +23,10 @@ pub struct EntornoSistema;
 #[cfg(feature = "escritorio")]
 impl Entorno for EntornoSistema {
     fn abrir(&self, ruta: &Path) -> Result<(), String> {
-        open::that_detached(ruta).map_err(|e| e.to_string())
+        crate::externo::abrir(ruta).map_err(|e| e.to_string())
     }
     fn ejecutar(&self, programa: &str, argumentos: &[String]) -> Result<(), String> {
-        std::process::Command::new(programa)
-            .args(argumentos)
+        crate::externo::preparar(std::process::Command::new(programa).args(argumentos))
             .spawn()
             .map(|_| ())
             .map_err(|e| e.to_string())

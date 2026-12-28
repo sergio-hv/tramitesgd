@@ -50,6 +50,9 @@ pub struct Config {
     pub minutos_inactividad: u64,
     /// Mostrar una notificación del sistema cuando una operación falla.
     pub notificar_errores: bool,
+    /// Buscar versiones nuevas al iniciar y una vez al día (solo en escritorio y si la
+    /// aplicación no viene de una tienda).
+    pub buscar_actualizaciones: bool,
 }
 
 impl Default for Config {
@@ -66,6 +69,7 @@ impl Default for Config {
             comando_firma: Vec::new(),
             minutos_inactividad: 10,
             notificar_errores: true,
+            buscar_actualizaciones: true,
         }
     }
 }
@@ -108,6 +112,10 @@ minutos_inactividad = 10
 
 # Mostrar una notificación cuando falla una descarga, una subida o la conexión.
 notificar_errores = true
+
+# Buscar versiones nuevas de TramiteSGD al iniciar y una vez al día (en GitHub).
+# No tiene efecto si la instaló desde una tienda: la actualiza la tienda.
+buscar_actualizaciones = true
 "#;
 
 /// Valor para [`Config::fijar`].
@@ -302,6 +310,7 @@ mod pruebas {
         assert_eq!(c.al_firmar, AlFirmar::Abrir);
         assert_eq!(c.minutos_inactividad, 10);
         assert!(c.notificar_errores);
+        assert!(c.buscar_actualizaciones);
         assert_eq!(c.sw_firma.as_deref(), Some("O"));
         assert_eq!(Config::default().sw_firma.as_deref(), Some("O"));
     }

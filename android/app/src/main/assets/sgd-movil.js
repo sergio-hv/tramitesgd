@@ -1,5 +1,5 @@
 /*
- * Vista adaptada del SGD (complemento de sgd-movil.css).
+ * Vista adaptada del SGD (complemento de sgd-estructura.css y del tema de cada sistema).
  *
  * La aplicación define window.__tdCss con el texto de la hoja de estilos y ejecuta
  * este programa al inicio de cada página (antes de que se dibuje nada, para que no

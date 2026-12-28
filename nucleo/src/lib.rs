@@ -14,7 +14,10 @@ pub mod acciones;
 pub mod config;
 pub mod enlace;
 pub mod error;
+#[cfg(feature = "escritorio")]
+pub mod externo;
 pub mod http;
+pub mod licencias;
 pub mod maquina;
 pub mod mensajes;
 pub mod registro;

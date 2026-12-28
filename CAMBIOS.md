@@ -2,6 +2,67 @@
 
 Novedades de cada versión, de la más reciente a la más antigua.
 
+## 0.1.9
+
+La versión 0.1.0 no busca actualizaciones: descargue esta e instálela encima. Se conserva su
+configuración.
+
+### macOS, Windows y Linux
+
+- **Actualizaciones:** TramiteSGD busca versiones nuevas al iniciar y una vez al día, muestra
+  los cambios y se actualiza si usted lo acepta. Se puede desactivar en Configuración.
+- Las ventanas usan los controles propios de cada sistema.
+- Al abrir TramiteSGD cuando ya está abierto, se muestra su configuración o, en Linux sin
+  íconos en el panel, la ventana con sus opciones.
+- La ventana “Ajustes” ahora se llama “Configuración”, como en el resto del sistema.
+
+### Windows y Linux
+
+- El menú del ícono sigue las costumbres de cada sistema.
+- “Abrir al iniciar sesión” funciona aunque la ruta del programa tenga espacios.
+
+### Windows
+
+- Instalador nuevo, con el aspecto de Windows 11, claro y oscuro.
+- Al desinstalar se quita todo lo que TramiteSGD creó para funcionar. Sus documentos no se
+  borran.
+
+### macOS
+
+- La ventana de instalación explica cómo instalar la aplicación y cómo permitir que se
+  abra.
+- Si se abre sin moverla a la carpeta Aplicaciones, TramiteSGD lo avisa.
+
+### Linux
+
+- En los escritorios que no muestran íconos en el panel, como GNOME sin extensiones,
+  TramiteSGD abre una ventana con todas sus opciones, incluida la de salir.
+- Paquete para Arch Linux, Manjaro y derivadas.
+- Ya no necesita WebKitGTK: ocupa menos y se instala con menos dependencias.
+- La AppImage lleva dentro todo lo que necesita, así que sirve también en distribuciones más
+  antiguas y en las que no tienen `.deb` ni `.rpm` compatible.
+
+### Android
+
+- **Actualizaciones:** busca versiones nuevas una vez al día y pregunta antes de
+  instalarlas. Se puede desactivar en Configuración.
+
+### Android, iPhone y iPad
+
+- Configuración indica dónde encontrar la carpeta de documentos.
+
+### Todas las versiones
+
+- **Acerca de TramiteSGD:** ahora incluye un resumen de la licencia en español, su texto
+  completo y la lista de componentes de terceros.
+- Al descargar o subir documentos, ya no se siguen redirecciones a servidores que usted no
+  haya aprobado.
+- Al recargar la página del SGD, ya no puede aparecer “Sin conexión” si hay conexión.
+- Permiso adicional a la GPL para distribuir TramiteSGD en tiendas de aplicaciones.
+- Los instaladores tienen nombres más claros: indican el sistema para el que son.
+- Cada instalador tiene una constancia de origen, que demuestra que se compiló en GitHub a
+  partir del código público.
+
 ## 0.1.0
 
 Primera versión de TramiteSGD, un cliente independiente y no oficial para el Sistema de

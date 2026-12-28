@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Configuración: vista adaptada, tema (sistema, claro u oscuro), dirección del SGD, registro
-/// de hoy, “Acerca de” y, en compilaciones de depuración, la auditoría de diseño. (El
-/// modo oscuro de iOS ya es negro: “Gris oscuro / Negro” de Android no hace falta.) Los
+/// Configuración: vista adaptada, tema (sistema, claro u oscuro), dirección del SGD, carpeta
+/// de documentos, registro de hoy, “Acerca de” y, en compilaciones de depuración, la auditoría
+/// de diseño. (El modo oscuro de iOS ya es negro: “Gris oscuro / Negro” de Android no hace falta.) Los
 /// cambios se aplican al momento; el cambio de tema no recarga el SGD, para no perder
 /// lo que se esté escribiendo.
 struct VistaConfiguracion: View {
@@ -45,6 +45,15 @@ struct VistaConfiguracion: View {
                     }
                 }
 
+                Section {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Carpeta de documentos")
+                        Text("Archivos › En mi \(UIDevice.current.model) › TramiteSGD › TDOCUMENTOS")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
                 #if DEBUG
                 Section {
                     Toggle("Auditoría de diseño", isOn: $auditoria)
@@ -60,11 +69,16 @@ struct VistaConfiguracion: View {
                         Label("Compartir registro de hoy", systemImage: "square.and.arrow.up")
                             .foregroundStyle(.secondary)
                     }
-                    NavigationLink("Acerca de TramiteSGD") { VistaAcerca() }
+                } header: {
+                    Text("Ayuda")
                 } footer: {
                     if Archivos.registroDeHoy == nil {
                         Text("Todavía no hay registro de hoy.")
                     }
+                }
+
+                Section {
+                    NavigationLink("Acerca de TramiteSGD") { VistaLicencias() }
                 }
             }
             .navigationTitle("Configuración")
@@ -128,31 +142,5 @@ private struct VistaDireccion: View {
         } else {
             noValida = true
         }
-    }
-}
-
-/// Versión, ubicación de los documentos y licencia.
-private struct VistaAcerca: View {
-    private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
-    }
-
-    var body: some View {
-        Form {
-            Section {
-                LabeledContent("Versión", value: version)
-            } footer: {
-                Text("Cliente del Sistema de Gestión Documental.")
-            }
-            Section("Documentos") {
-                Text("Archivos › En mi \(UIDevice.current.model) › TramiteSGD › TDOCUMENTOS")
-            }
-            Section("Licencia") {
-                Text("© 2026 Sergio Haro Velasquez. Software libre bajo la licencia GPL-3.0 o posterior.")
-                Text("Proyecto independiente, sin relación con la ONPE ni con las entidades que usan el SGD.")
-            }
-        }
-        .navigationTitle("Acerca de TramiteSGD")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }

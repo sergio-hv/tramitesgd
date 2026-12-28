@@ -1,0 +1,6 @@
+{
+  "identifier": "instalador",
+  "description": "Ventana del instalador: solo escucha el avance; las órdenes propias están permitidas por omisión.",
+  "windows": ["instalador"],
+  "permissions": ["core:event:default"]
+}

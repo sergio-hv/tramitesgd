@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/texto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    android:background="@drawable/fondo_busqueda"
+    android:hint="@string/buscar_componente"
+    android:imeOptions="actionSearch"
+    android:importantForAutofill="no"
+    android:inputType="textNoSuggestions"
+    android:minHeight="48dp"
+    android:paddingHorizontal="16dp"
+    android:textAppearance="?attr/textAppearanceBodyLarge" />

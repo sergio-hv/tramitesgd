@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Instalar TramiteSGD</title>
+  <link rel="stylesheet" href="comun.css">
+  <script src="fluent.js" defer></script>
+  <script src="asistente.js" defer></script>
+  <script src="instalar.js" defer></script>
+</head>
+<body>
+  <section class="asistente" data-paso="inicio" aria-labelledby="t1">
+    <div class="cuerpo">
+      <div>
+        <h1 id="t1">¿Instalar TramiteSGD?</h1>
+        <p class="nota version" data-version></p>
+        <p>Conecta su equipo con el Sistema de Gestión Documental (SGD) de su entidad. Es un programa independiente y no oficial.</p>
+        <p>Se instalará solo para su usuario y no pedirá permisos de administrador.</p>
+        <div class="advertencia" id="version_prueba">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15.2 14.4H.8z"/><path d="M8 6v4M8 11.6v1.1"/></svg>
+          <div><strong>Versión de prueba.</strong> Todavía no firma documentos. Si necesita firmar, no la instale en este equipo.</div>
+        </div>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <label class="opcion" id="opcion_escritorio"><fluent-checkbox id="escritorio"></fluent-checkbox>Crear acceso directo en el escritorio</label>
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" id="instalar" data-principal>Instalar</fluent-button>
+      <fluent-button data-cerrar data-esc>Cancelar</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="avance" aria-labelledby="t2" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t2">Instalando TramiteSGD</h1>
+        <p class="nota version" data-version></p>
+        <div class="avance">
+          <fluent-progress-bar id="barra" value="0" max="100" aria-labelledby="t2"></fluent-progress-bar>
+          <div class="nota">Copiando archivos…</div>
+        </div>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button id="cancelar" data-esc>Cancelar</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="listo" aria-labelledby="t3" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t3">TramiteSGD está listo</h1>
+        <p class="nota version" data-version></p>
+        <p>Lo encontrará en la bandeja del sistema, junto al reloj.</p>
+        <p>Cuando inicie sesión en el SGD, su navegador le pedirá permiso para abrir TramiteSGD. Acéptelo para trabajar con sus documentos.</p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" id="abrir" data-principal>Abrir TramiteSGD</fluent-button>
+      <fluent-button data-cerrar data-esc>Cerrar</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="fallo" aria-labelledby="t4" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t4">No se pudo instalar TramiteSGD</h1>
+        <p class="detalle" id="fallo" role="alert"></p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" id="reintentar" data-principal>Intentar de nuevo</fluent-button>
+      <fluent-button data-cerrar data-esc>Cerrar</fluent-button>
+    </div>
+  </section>
+</body>
+</html>

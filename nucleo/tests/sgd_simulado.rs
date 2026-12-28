@@ -76,6 +76,11 @@ async fn documento(
     }
 }
 
+/// Manda a la dirección que se le pida, como haría un servidor mal configurado.
+async fn redirige(Query(q): Query<HashMap<String, String>>) -> impl IntoResponse {
+    axum::response::Redirect::temporary(&q["a"])
+}
+
 async fn reporte() -> impl IntoResponse {
     ([(header::CONTENT_TYPE, "application/pdf")], PDF)
 }
@@ -138,6 +143,7 @@ async fn servidor_simulado() -> (u16, mpsc::Receiver<axum::extract::ws::WebSocke
         .route("/sgdwsserver/chat/:canal/APPCLIENT", get(ws_appclient))
         .route("/sgd/documento", get(documento).post(documento))
         .route("/sgd/reporte", get(reporte))
+        .route("/sgd/redirige", get(redirige))
         .with_state(estado);
     let oyente = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let puerto = oyente.local_addr().unwrap().port();
@@ -418,4 +424,25 @@ async fn sin_confirmacion_se_rechaza_sin_preguntar() {
     let r = nucleo::ejecutar_enlace(enlace, config, entorno.clone()).await;
     assert!(matches!(r, Err(nucleo::Error::NoPermitido(_))), "{r:?}");
     assert!(entorno.preguntas.lock().unwrap().is_empty());
+}
+
+/// Un servidor permitido no puede desviar una descarga o una subida a otro que no lo está.
+#[tokio::test]
+async fn no_sigue_redirecciones_a_otros_servidores() {
+    use nucleo::http::{ClienteSgd, SiExiste};
+    let (puerto, _rx, _) = servidor_simulado().await;
+    let carpeta = tempfile::tempdir().unwrap();
+    let config = Config {
+        servidores_permitidos: vec!["127.0.0.1".into()],
+        ruta_aprobados: Some(carpeta.path().join("aprobados.txt")),
+        permitir_sin_cifrar: true,
+        ..Config::default()
+    };
+    let cliente = ClienteSgd::nuevo(&format!("http://127.0.0.1:{puerto}/sgd/"), config).unwrap();
+    for (servidor, llega) in [("127.0.0.1", true), ("localhost", false)] {
+        let destino = carpeta.path().join(format!("{servidor}.pdf"));
+        let url = format!("redirige?a=http://{servidor}:{puerto}/sgd/reporte");
+        let r = cliente.descargar(&url, &destino, SiExiste::Reemplazar).await;
+        assert_eq!((r.es_ok(), destino.exists()), (llega, llega), "{servidor}: {r:?}");
+    }
 }

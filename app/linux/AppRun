@@ -1,0 +1,46 @@
+#!/bin/sh
+# Arranque de la AppImage. Usa solo las bibliotecas que lleva dentro, con su propio
+# cargador (cargador.so): no cambia LD_LIBRARY_PATH, así que los programas que abre
+# TramiteSGD (Word, el visor de PDF…) siguen usando las del equipo.
+#
+# Guarda en TSGD_ANTES_… el valor original de cada variable que cambia; antes de abrir otro
+# programa, TramiteSGD los restaura (nucleo/src/externo.rs, con la misma lista).
+D=$(dirname "$(readlink -f "$0")")
+APPDIR=${APPDIR:-$D}
+export APPDIR
+
+# Al reiniciarse después de actualizar, las variables ya son las nuestras.
+if [ -n "${TSGD_DENTRO-}" ]; then
+  for v in $TSGD_DENTRO; do eval "$v=\${TSGD_ANTES_$v-}"; done
+fi
+TSGD_DENTRO="GTK_THEME GTK_DATA_PREFIX GTK_EXE_PREFIX GTK_PATH GTK_IM_MODULE_FILE
+  GDK_PIXBUF_MODULE_FILE GSETTINGS_SCHEMA_DIR GIO_MODULE_DIR XDG_DATA_DIRS GDK_GL"
+export TSGD_DENTRO
+for v in $TSGD_DENTRO; do
+  eval "TSGD_ANTES_$v=\${$v-}; export TSGD_ANTES_$v"
+done
+
+# Claro u oscuro, según el escritorio. Los temas instalados en el equipo pueden no ser
+# compatibles con nuestra copia de GTK.
+if [ -z "$GTK_THEME" ]; then
+  oscuro=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null)
+  case "$oscuro" in *prefer-dark*) GTK_THEME=Adwaita:dark ;; *) GTK_THEME=Adwaita ;; esac
+fi
+
+# Nuestras ventanas no usan OpenGL: así GTK no carga los controladores gráficos del equipo.
+GDK_GL=disable
+GTK_DATA_PREFIX=$D/usr
+GTK_EXE_PREFIX=$D/usr
+GTK_PATH=$D/usr/lib/gtk-3.0
+GTK_IM_MODULE_FILE=$D/usr/lib/gtk-3.0/3.0.0/immodules.cache
+GDK_PIXBUF_MODULE_FILE=$D/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+GSETTINGS_SCHEMA_DIR=$D/usr/share/glib-2.0/schemas
+GIO_MODULE_DIR=$D/usr/lib/gio/modules
+XDG_DATA_DIRS=$D/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+export GTK_THEME GTK_DATA_PREFIX GTK_EXE_PREFIX GTK_PATH GTK_IM_MODULE_FILE \
+  GDK_PIXBUF_MODULE_FILE GSETTINGS_SCHEMA_DIR GIO_MODULE_DIR XDG_DATA_DIRS GDK_GL
+
+L=$D/usr/lib
+exec "$L/cargador.so" --inhibit-cache \
+  --library-path "$L:$L/gdk-pixbuf-2.0/2.10.0/loaders:$L/gtk-3.0/3.0.0/immodules" \
+  "$D/usr/bin/tramitesgd" "$@"

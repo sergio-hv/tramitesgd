@@ -161,6 +161,21 @@ def iconos_ios(raiz):
 }
 """)
 
+    # El mismo, en pequeño, para “Acerca de TramiteSGD”.
+    dentro = os.path.join(raiz, "ios/TramiteSGD/Assets.xcassets/Icono.imageset")
+    os.makedirs(dentro, exist_ok=True)
+    for nombre, cuerpo in (("icono.png", normal), ("icono-oscuro.png", oscuro)):
+        render(svg(100, 100, cuerpo), 252).convert("RGB").save(os.path.join(dentro, nombre))
+    open(os.path.join(dentro, "Contents.json"), "w").write("""{
+  "images" : [
+    { "filename" : "icono.png", "idiom" : "universal" },
+    { "appearances" : [ { "appearance" : "luminosity", "value" : "dark" } ],
+      "filename" : "icono-oscuro.png", "idiom" : "universal" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}
+""")
+
 
 iconos_ios(RAIZ)
 print("listo:", RAIZ)

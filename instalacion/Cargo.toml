@@ -1,0 +1,29 @@
+[package]
+name = "tramitesgd-instalacion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Instala, actualiza y desinstala TramiteSGD en Windows, solo para el usuario actual"
+
+[features]
+# Ventanas de Windows con el aspecto del sistema (las usan el instalador y la aplicación).
+ventanas = ["dep:tauri"]
+
+[target.'cfg(windows)'.dependencies]
+dirs = "5"
+tauri = { version = "2", optional = true }
+windows-registry = "0.6"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }

@@ -1,6 +1,7 @@
 //! Descarga y subida de archivos al servidor del SGD.
 //!
 //! - Se valida el certificado TLS del servidor.
+//! - Si el servidor redirige a otro, ese también tiene que estar permitido.
 //! - La descarga se escribe en un archivo provisional y se renombra al terminar,
 //!   para no dejar documentos a medias.
 
@@ -32,6 +33,21 @@ pub enum SiExiste {
     ReemplazarOFallar,
 }
 
+/// Las que sigue un navegador, pero solo hacia direcciones cifradas de servidores permitidos.
+fn redirecciones(config: Config) -> reqwest::redirect::Policy {
+    reqwest::redirect::Policy::custom(move |r| {
+        if r.previous().len() > 10 {
+            r.error("demasiadas redirecciones")
+        } else if config.servidor_permitido(r.url()) {
+            r.follow()
+        } else {
+            let destino = r.url().host_str().unwrap_or_default().to_string();
+            registrar!("Redirección rechazada a un servidor no permitido o sin cifrar: {destino}");
+            r.error("redirección a un servidor no permitido")
+        }
+    })
+}
+
 impl ClienteSgd {
     pub fn nuevo(url_base: &str, config: Config) -> Res<Self> {
         let base: url::Url = url_base
@@ -43,6 +59,7 @@ impl ClienteSgd {
         let http = reqwest::Client::builder()
             .connect_timeout(Duration::from_secs(30))
             .timeout(Duration::from_secs(15 * 60))
+            .redirect(redirecciones(config.clone()))
             .build()?;
         Ok(ClienteSgd {
             http,

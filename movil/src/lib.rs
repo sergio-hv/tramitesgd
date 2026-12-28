@@ -8,6 +8,7 @@
 //!     static native boolean atenderEnlace(String enlace, String carpetaDocumentos, OyenteNucleo oyente);
 //!     static native void detenerTodo();
 //!     static native int sesionesActivas();
+//!     static native String licencias(String md, String version);
 //! }
 //!
 //! interface OyenteNucleo {
@@ -22,7 +23,7 @@
 //! actividades.
 
 use jni::objects::{GlobalRef, JClass, JObject, JString, JValue};
-use jni::sys::{jboolean, jint, JNI_FALSE, JNI_TRUE};
+use jni::sys::{jboolean, jint, jstring, JNI_FALSE, JNI_TRUE};
 use jni::{JNIEnv, JavaVM};
 use nucleo::{registrar, Config, Entorno};
 use std::collections::HashMap;
@@ -195,7 +196,9 @@ pub extern "system" fn Java_local_tramitedoc_movil_Nucleo_atenderEnlace(
                 registrar!("Sesión terminada con error: {e}");
             }
             if let Some(estado) = ESTADO.get() {
-                estado.sesiones.lock().unwrap().remove(&clave2);
+                // Solo si sigue siendo esta: al recargar la página, otra pudo tomar su lugar.
+                let esta = tokio::task::try_id();
+                estado.sesiones.lock().unwrap().retain(|c, h| *c != clave2 || Some(h.id()) != esta);
             }
             notificar_estado(&oyente2);
         });
@@ -240,4 +243,27 @@ pub extern "system" fn Java_local_tramitedoc_movil_Nucleo_sesionesActivas(_env: 
             .unwrap_or(0)
     })
     .unwrap_or(0)
+}
+
+/// Las licencias (`LICENCIAS.md`) preparadas para mostrarlas, en JSON: véase
+/// `nucleo/src/licencias.rs`. `md` puede ser nulo si no se pudo leer.
+#[no_mangle]
+pub extern "system" fn Java_local_tramitedoc_movil_Nucleo_licencias(
+    mut env: JNIEnv,
+    _clase: JClass,
+    md: JString,
+    version: JString,
+) -> jstring {
+    catch_unwind(AssertUnwindSafe(|| {
+        let version = texto(&mut env, &version).unwrap_or_default();
+        let l = match (!md.is_null()).then(|| texto(&mut env, &md)).flatten() {
+            Some(md) => nucleo::licencias::leer(&md, "Android", &version),
+            None => nucleo::licencias::no_encontradas(&version),
+        };
+        let json = nucleo::licencias::json(&l)?;
+        env.new_string(json).ok().map(|s| s.into_raw())
+    }))
+    .ok()
+    .flatten()
+    .unwrap_or(std::ptr::null_mut())
 }

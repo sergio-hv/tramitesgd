@@ -23,4 +23,7 @@ public final class Nucleo {
 
     /** Número de sesiones activas con el SGD. */
     public static native int sesionesActivas();
+
+    /** Las licencias (LICENCIAS.md) preparadas para mostrarlas, en JSON. md es null si no se pudo leer. */
+    public static native String licencias(String md, String version);
 }

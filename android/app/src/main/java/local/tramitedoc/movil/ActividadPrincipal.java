@@ -202,6 +202,7 @@ public final class ActividadPrincipal extends AppCompatActivity {
             Nucleo.atenderEnlace(ultimoEnlace, Archivos.documentos(this).getAbsolutePath(), oyente);
         }
         mostrarEstado(Nucleo.sesionesActivas());
+        Actualizador.alMostrar(this);
     }
 
     @Override

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Copia los guiones de la vista adaptada (los mismos de Android) a la aplicación, en
 # la carpeta “vista”. La auditoría de diseño solo va en las compilaciones de depuración.
+# Copia también las licencias (la GPL y las de terceros), que se ven en Configuración.
 set -eu
 
 ORIGEN="$PROJECT_DIR/../android/app/src/main/assets"
@@ -14,3 +15,4 @@ if [ "$CONFIGURATION" = "Debug" ]; then
 else
     rm -f "$DESTINO/sgd-auditoria.js"
 fi
+cp "$PROJECT_DIR/../LICENCIAS.md" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"

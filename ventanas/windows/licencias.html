@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Acerca de TramiteSGD</title>
+  <link rel="stylesheet" href="comun.css">
+  <script src="fluent.js" defer></script>
+  <script src="licencias.js" defer></script>
+</head>
+<body>
+  <main id="lista">
+    <div class="cabecera">
+      <img src="tramitesgd.png" alt="">
+      <div>
+        <h1>TramiteSGD</h1>
+        <p class="nota" id="version"></p>
+        <div id="proyecto"></div>
+        <p>Código fuente: <fluent-link href="#" id="codigo_fuente"></fluent-link></p>
+      </div>
+    </div>
+    <h2 class="grande">Licencia</h2>
+    <div id="inicio"></div>
+    <div id="bloque_resumen" hidden>
+      <h2>En resumen</h2>
+      <div class="fila"><ul class="resumen" id="resumen"></ul></div>
+      <p class="nota bajo" id="nota_resumen"></p>
+      <h2>Textos completos</h2>
+      <div id="documentos"></div>
+      <h2 id="titulo_componentes"></h2>
+      <p class="nota" id="nota_componentes"></p>
+      <fluent-text-input type="search" id="buscar" placeholder="Buscar un componente o una licencia" aria-label="Buscar un componente o una licencia"></fluent-text-input>
+      <div id="componentes"></div>
+      <p class="nota bajo" id="nada" hidden>Ningún componente coincide con la búsqueda.</p>
+    </div>
+  </main>
+  <div class="detalle_licencia" id="detalle" hidden>
+    <header>
+      <fluent-button id="volver">Volver</fluent-button>
+      <h2 id="titulo"></h2>
+      <p id="licencia"></p>
+      <p id="autores"></p>
+      <fluent-link href="#" id="sitio"></fluent-link>
+    </header>
+    <div class="texto_licencia" id="texto" tabindex="0"></div>
+  </div>
+</body>
+</html>

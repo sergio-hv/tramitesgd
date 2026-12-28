@@ -1,4 +1,9 @@
 target/
+
+# Los genera la compilación en Windows.
+instalador/gen/
+app/gen/schemas/windows-schema.json
+
 *.dmg
 .DS_Store
 
@@ -11,6 +16,7 @@ privado/
 *.p12
 *.pfx
 *.p8
+*.key
 *.mobileprovision
 
 # Archivos temporales de Python.

@@ -17,8 +17,8 @@ escritorio = [
   "reqwest/rustls-tls-native-roots",
   "tokio-tungstenite/rustls-tls-native-roots",
 ]
-# Android: certificados raíz incluidos en el programa (Android no expone los
-# suyos a Rust); los archivos los abre la aplicación en Kotlin.
+# Android y iOS: certificados raíz incluidos en el programa (Android no expone los
+# suyos a Rust); los archivos los abre la aplicación.
 movil = [
   "reqwest/rustls-tls-webpki-roots",
   "tokio-tungstenite/rustls-tls-webpki-roots",

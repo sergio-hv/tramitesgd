@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Desinstalar TramiteSGD</title>
+  <link rel="stylesheet" href="comun.css">
+  <script src="fluent.js" defer></script>
+  <script src="asistente.js" defer></script>
+  <script src="desinstalar.js" defer></script>
+</head>
+<body>
+  <section class="asistente" data-paso="inicio" aria-labelledby="t1">
+    <div class="cuerpo">
+      <div>
+        <h1 id="t1">¿Desinstalar TramiteSGD?</h1>
+        <p>Se quitarán el programa, su configuración y todos los archivos que creó para funcionar.</p>
+        <p id="documentos">La carpeta TDOCUMENTOS y los documentos que contiene no se borrarán.</p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" id="desinstalar">Desinstalar</fluent-button>
+      <fluent-button data-cerrar data-esc data-principal>Cancelar</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="listo" aria-labelledby="t2" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t2">TramiteSGD se desinstaló</h1>
+        <p id="siguen">Sus documentos siguen en la carpeta TDOCUMENTOS.</p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" data-cerrar data-esc data-principal>Cerrar</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="fallo" aria-labelledby="t3" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t3">No se pudo desinstalar TramiteSGD</h1>
+        <p class="detalle" id="fallo" role="alert"></p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" id="reintentar" data-principal>Intentar de nuevo</fluent-button>
+      <fluent-button data-cerrar data-esc>Cerrar</fluent-button>
+    </div>
+  </section>
+</body>
+</html>

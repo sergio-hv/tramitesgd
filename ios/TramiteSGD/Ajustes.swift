@@ -9,13 +9,11 @@ enum Ajustes {
     static let auditoria = "auditoria_diseno"
     static let ultimoEnlace = "ultimo_enlace"
     static let tema = "tema"
-    static let negro = "oscuro_negro"
 
     private static var d: UserDefaults { .standard }
 
     static var direccionSgd: String { d.string(forKey: urlSgd) ?? "" }
     static var vistaAdaptada: Bool { d.object(forKey: adaptada) as? Bool ?? true }
-    static var modoNegro: Bool { d.bool(forKey: negro) }
     static var temaElegido: Tema { Tema(rawValue: d.string(forKey: tema) ?? "") ?? .sistema }
 
     static var auditoriaActiva: Bool {

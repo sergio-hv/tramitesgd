@@ -1,0 +1,14 @@
+{
+  "name": "tramitesgd-fluent",
+  "private": true,
+  "description": "Componentes de Fluent UI (Microsoft, MIT) que usan las ventanas de Windows",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "construir": "esbuild entrada.js --bundle --minify --format=iife --target=chrome111 --charset=utf8 --legal-comments=inline --outfile=../windows/fluent.js"
+  },
+  "devDependencies": {
+    "@fluentui/tokens": "1.0.0-alpha.25",
+    "@fluentui/web-components": "3.3.0",
+    "esbuild": "0.28.2"
+  }
+}

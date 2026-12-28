@@ -5,6 +5,12 @@ edition.workspace = true
 license.workspace = true
 description = "TramiteSGD: cliente del Sistema de Gestión Documental (SGD) para el escritorio"
 
+[features]
+default = ["actualizador"]
+# Se actualiza a sí misma desde GitHub. Las tiendas y los repositorios de las
+# distribuciones compilan sin ella: cargo tauri build -- --no-default-features
+actualizador = ["dep:tauri-plugin-updater"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
@@ -14,8 +20,16 @@ tauri-plugin-deep-link = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 tramitedoc-nucleo = { path = "../nucleo" }
-open = "5"
 serde_json = "1"
 tauri-plugin-autostart = "2"
 tauri-plugin-notification = "2"
+tauri-plugin-updater = { version = "2", optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
+tokio = { version = "1", features = ["rt"] }
+
+[target.'cfg(windows)'.dependencies]
+tramitesgd-instalacion = { path = "../instalacion", features = ["ventanas"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }

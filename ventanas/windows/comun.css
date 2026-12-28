@@ -1,0 +1,98 @@
+/* Ventanas de Windows, con las medidas y los colores de Windows 11. */
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --fondo: #f3f3f3; --texto: #1b1b1b; --tarjeta: #fbfbfb; --borde: #e5e5e5; --suave: #5d5d5d;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #202020; --texto: #fff; --tarjeta: #2b2b2b; --borde: #1d1d1d; --suave: #c8c8c8; }
+}
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 14px/20px "Segoe UI Variable", "Segoe UI", sans-serif;
+  cursor: default; user-select: none;
+}
+[hidden] { display: none !important; }
+fluent-button { font-weight: 400; min-width: 96px; }
+.nota { font-size: 12px; line-height: 16px; color: var(--suave); }
+
+/* Asistentes: instalar, desinstalar y actualizar. */
+.asistente { height: 100%; display: flex; flex-direction: column; }
+.cuerpo { flex: 1; min-height: 0; display: flex; gap: 24px; padding: 16px 24px 0; }
+.cuerpo > div { flex: 1; min-width: 0; }
+.cuerpo > img { width: 88px; height: 88px; flex: none; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0 0 4px; }
+.cuerpo p { margin: 12px 0 0; }
+.cuerpo p.version { margin: 0; }
+.avance { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.pie { flex: none; height: 80px; padding: 0 24px; display: flex; align-items: center; gap: 8px; }
+.pie .hueco { flex: 1; }
+.opcion { display: flex; align-items: center; gap: 8px; }
+.novedades {
+  margin-top: 12px; padding: 12px 16px; max-height: 172px; overflow-y: auto;
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 4px;
+}
+.novedades ul { margin: 6px 0 0; padding-left: 18px; }
+.novedades strong { font-weight: 600; }
+/* Aviso con el aspecto de los de precaución de Windows 11. */
+.advertencia {
+  display: flex; gap: 12px; margin-top: 16px; padding: 10px 14px; border-radius: 4px;
+  background: #fff4ce; border: 1px solid #f0dfa8;
+}
+.advertencia svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.advertencia path { fill: #9d5d00; stroke: #9d5d00; stroke-width: 1.2; stroke-linejoin: round; }
+.advertencia path + path { fill: none; stroke: #fff; stroke-linecap: round; }
+.advertencia strong { font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  .advertencia { background: #433519; border-color: #5a4a25; }
+  .advertencia path { fill: #fce100; stroke: #fce100; }
+  .advertencia path + path { stroke: #433519; }
+}
+.detalle { overflow-wrap: anywhere; max-height: 100px; overflow-y: auto; user-select: text; }
+
+/* Configuración. */
+main { padding: 4px 24px 24px; }
+h2 { font-size: 14px; line-height: 20px; font-weight: 600; margin: 16px 0 8px; }
+.fila {
+  display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; margin-bottom: 4px;
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 4px;
+}
+/* Una fila que lleva a otro lugar. */
+button.fila { width: 100%; min-height: 48px; color: inherit; font: inherit; text-align: left; }
+button.fila:hover { background: color-mix(in srgb, var(--tarjeta), var(--texto) 4%); }
+button.fila:focus-visible { outline: 2px solid var(--texto); outline-offset: -1px; }
+button.fila::after { content: "\E76C"; font: 12px "Segoe Fluent Icons", "Segoe MDL2 Assets"; color: var(--suave); }
+.fila > .texto { flex: 1; min-width: 0; }
+.ruta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+fluent-dropdown { width: 236px; min-width: 0; }
+.bajo { margin: 8px 0 0; }
+.aviso {
+  position: fixed; left: 24px; right: 24px; bottom: 16px; padding: 12px 16px; border-radius: 4px;
+  background: #fde7e9; color: #1b1b1b; border: 1px solid #f1bbbc;
+}
+@media (prefers-color-scheme: dark) { .aviso { background: #442726; color: #fff; border-color: #5f3533; } }
+
+/* Acerca de TramiteSGD. */
+p { margin: 0 0 12px; }
+.cabecera { display: flex; gap: 20px; padding-top: 12px; }
+.cabecera > img { width: 72px; height: 72px; flex: none; }
+.cabecera > div { flex: 1; min-width: 0; }
+.cabecera h1 { margin: 0; }
+.cabecera p { margin: 0 0 4px; }
+.cabecera .nota { margin: 0 0 8px; }
+h2.grande { font-size: 20px; line-height: 28px; }
+.resumen { margin: 0; padding-left: 18px; }
+.resumen li { margin: 0 0 6px; }
+.resumen li:last-child { margin: 0; }
+#componentes { margin-top: 12px; }
+#componentes .fila { content-visibility: auto; contain-intrinsic-size: auto 62px; }
+#buscar { width: 100%; max-width: none; }
+.detalle_licencia { height: 100%; display: flex; flex-direction: column; }
+.detalle_licencia header { flex: none; padding: 12px 24px; border-bottom: 1px solid var(--borde); }
+.detalle_licencia header h2 { font-size: 20px; line-height: 28px; margin: 8px 0 4px; }
+.detalle_licencia header p { margin: 0 0 4px; }
+.texto_licencia {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 16px 24px 24px; outline: none;
+  user-select: text; cursor: text; white-space: pre-line; overflow-wrap: anywhere;
+}

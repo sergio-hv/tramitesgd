@@ -2,8 +2,8 @@
 # la publica en Releases.
 #
 #   - macOS universal (Apple Silicon e Intel): .dmg
-#   - Windows x64 y ARM: -setup.exe
-#   - Linux x64 y ARM: .deb, .rpm y .AppImage
+#   - Windows x64 y ARM: .exe
+#   - Linux x64 y ARM: .deb, .rpm, .pkg.tar.zst (Arch) y .AppImage
 #   - Android (teléfonos ARM de 64 bits): .apk
 #   - iOS (salvo que se desmarque “Incluir iOS”): .ipa sin firmar
 #
@@ -31,6 +31,14 @@ permissions:
   contents: read
 
 jobs:
+  licencias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Comprobar que LICENCIAS.md está al día
+        run: python3 herramientas/licencias.py --comprobar
+
   escritorio:
     strategy:
       fail-fast: false
@@ -62,11 +70,16 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
+            squashfs-tools adwaita-icon-theme xvfb xauth x11-xserver-utils dbus xdotool \
+            dpkg-dev rpm libarchive-tools zstd
       - name: Pruebas del núcleo
         # Las pruebas no pueden ejecutarse en el destino ARM de Windows (se compila en x64).
         if: matrix.destino != 'aarch64-pc-windows-msvc'
         run: cargo test -p tramitedoc-nucleo
+      - name: Pruebas del instalador de Windows
+        if: matrix.destino == 'x86_64-pc-windows-msvc'
+        run: cargo test -p tramitesgd-instalacion
       - name: Instalar tauri-cli
         run: cargo install tauri-cli --version "^2" --locked
       - name: Firma de Apple (solo si existen los secretos)
@@ -92,17 +105,96 @@ jobs:
           fi
       - name: Compilar
         working-directory: app
-        run: cargo tauri build --target ${{ matrix.destino }}
+        shell: bash
+        # En Linux, sin WebKitGTK: ninguna ventana lo usa. Si se borra sin-webkit.sh, se
+        # compila con él y todo lo demás sigue igual.
+        run: |
+          compilar=(cargo tauri build --target ${{ matrix.destino }})
+          if [ "$RUNNER_OS" = Linux ]; then
+            compilar+=(--bundles deb,appimage)
+            if [ -f linux/sin-webkit.sh ]; then compilar=(linux/sin-webkit.sh "${compilar[@]}"); fi
+          fi
+          "${compilar[@]}"
+      - name: Comprobar que el programa se abre
+        if: runner.os == 'Linux'
+        run: xvfb-run -a dbus-run-session app/linux/probar-arranque.sh "$PWD/target/${{ matrix.destino }}/release/tramitesgd"
+      - name: Comprobar la variante de las tiendas (sin actualizador)
+        if: startsWith(matrix.destino, 'x86_64') || runner.os == 'macOS'
+        shell: bash
+        run: |
+          case "${{ matrix.destino }}" in universal-*) destino=aarch64-apple-darwin ;; *) destino=${{ matrix.destino }} ;; esac
+          cargo check -p tramitesgd --no-default-features --target "$destino"
+      - name: Crear los paquetes de Linux
+        if: runner.os == 'Linux'
+        run: |
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          case "${{ matrix.destino }}" in aarch64-*) equipo=ARM64 ;; *) equipo=x64 ;; esac
+          paquetes=target/${{ matrix.destino }}/release/bundle
+          app/linux/paquetes.sh "$paquetes"/deb/*.deb salida
+          app/linux/appimage-universal.sh "$paquetes"/appimage/*.AppImage
+          cp "$paquetes"/appimage/*.AppImage "salida/TramiteSGD-${version}-Linux-universal-${equipo}.AppImage"
+      - name: Probar los paquetes en otras distribuciones
+        # Solo informa: una descarga de contenedor que falla no debe impedir la compilación.
+        if: matrix.destino == 'x86_64-unknown-linux-gnu'
+        continue-on-error: true
+        run: |
+          r=0
+          app/linux/probar-paquetes.sh salida || r=1
+          xvfb-run -a dbus-run-session app/linux/probar-appimage.sh salida/*.AppImage || r=1
+          exit $r
+      - uses: actions/setup-python@v6
+        if: runner.os == 'macOS'
+        with:
+          python-version: "3.13"
+      - name: Crear el disco de instalación de macOS
+        if: runner.os == 'macOS'
+        run: |
+          python3 -m pip install dmgbuild==2.0.0
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          app/macos/crear-dmg.sh \
+            target/${{ matrix.destino }}/release/bundle/macos/TramiteSGD.app \
+            "salida/TramiteSGD-${version}-macOS.dmg"
+      - name: Crear el instalador de Windows
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          case "${{ matrix.destino }}" in aarch64-*) equipo=ARM64 ;; *) equipo=x64 ;; esac
+          export TRAMITESGD_EXE="$(cygpath -m "$PWD")/target/${{ matrix.destino }}/release/tramitesgd.exe"
+          (cd instalador && cargo tauri build --no-bundle --target ${{ matrix.destino }})
+          mkdir -p salida
+          cp "target/${{ matrix.destino }}/release/tramitesgd-instalador.exe" "salida/TramiteSGD-${version}-Windows-${equipo}.exe"
+      - name: Firmar para el actualizador (solo si existe el secreto)
+        # Cada aplicación instalada comprueba esta firma antes de actualizarse. No es la
+        # firma de Apple ni la de Windows.
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.ACTUALIZADOR_CLAVE }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.ACTUALIZADOR_CONTRASENA }}
+        shell: bash
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::warning::Sin clave del actualizador: esta compilación no servirá para actualizar las aplicaciones instaladas."
+            exit 0
+          fi
+          mkdir -p salida firmas
+          if [ "$RUNNER_OS" = macOS ]; then
+            version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+            COPYFILE_DISABLE=1 tar czf "salida/TramiteSGD-${version}-actualizacion-macOS.app.tar.gz" \
+              -C "target/${{ matrix.destino }}/release/bundle/macos" TramiteSGD.app
+          fi
+          shopt -s nullglob
+          for f in salida/*.exe salida/*.tar.gz salida/*.deb salida/*.rpm salida/*.zst salida/*.AppImage; do
+            cargo tauri signer sign "$f"
+            mv "$f.sig" firmas/
+          done
+          ls firmas
       - uses: actions/upload-artifact@v6
         with:
           name: TramiteSGD-${{ matrix.destino }}
           if-no-files-found: error
           path: |
-            target/${{ matrix.destino }}/release/bundle/dmg/*.dmg
-            target/${{ matrix.destino }}/release/bundle/nsis/*.exe
-            target/${{ matrix.destino }}/release/bundle/deb/*.deb
-            target/${{ matrix.destino }}/release/bundle/rpm/*.rpm
-            target/${{ matrix.destino }}/release/bundle/appimage/*.AppImage
+            salida/*
+            firmas/*.sig
 
   android:
     runs-on: ubuntu-latest
@@ -143,12 +235,14 @@ jobs:
             echo "::warning::Sin clave propia de Android: el APK se firma con una clave de depuración temporal y no podrá instalarse encima de otras versiones."
           fi
       - name: Compilar APK
-        run: gradle -p android assembleRelease
+        run: gradle -p android assembleGithubRelease compileTiendaReleaseJavaWithJavac
       - name: Nombrar APK
         run: |
+          unzip -l android/app/build/outputs/apk/github/release/app-github-release.apk | grep -q "assets/LICENCIAS.md" \
+            || { echo "::error::Faltan las licencias en el APK."; exit 1; }
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           mkdir -p salida
-          cp android/app/build/outputs/apk/release/app-release.apk "salida/TramiteSGD_${version}_android.apk"
+          cp android/app/build/outputs/apk/github/release/app-github-release.apk "salida/TramiteSGD-${version}-Android.apk"
       - name: Borrar la clave
         if: always()
         run: rm -f "$RUNNER_TEMP/firma-android.jks"
@@ -183,13 +277,13 @@ jobs:
             echo "::error::La aplicación de iOS salió firmada; debe publicarse sin firmar."
             exit 1
           fi
-          for f in TramiteSGD Info.plist vista/sgd-comun.js vista/sgd-estructura.css vista/sgd-ios.css vista/sgd-movil.js; do
+          for f in TramiteSGD Info.plist vista/sgd-comun.js vista/sgd-estructura.css vista/sgd-ios.css vista/sgd-movil.js LICENCIAS.md; do
             [ -s "$app/$f" ] || { echo "::error::Falta $f en la aplicación de iOS."; exit 1; }
           done
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           mkdir -p "$RUNNER_TEMP/ipa/Payload" salida
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
-          destino="$PWD/salida/TramiteSGD_${version}_ios_sin-firmar.ipa"
+          destino="$PWD/salida/TramiteSGD-${version}-iOS-sin-firmar.ipa"
           (cd "$RUNNER_TEMP/ipa" && zip -qry "$destino" Payload)
       - uses: actions/upload-artifact@v6
         with:
@@ -201,19 +295,71 @@ jobs:
     # Si se desmarcó iOS, se publica sin él; si se incluyó y falla, no se publica.
     if: >-
       ${{ !cancelled() && inputs.publicar
+      && needs.licencias.result == 'success'
       && needs.escritorio.result == 'success'
       && needs.android.result == 'success'
       && (needs.ios.result == 'success' || needs.ios.result == 'skipped') }}
-    needs: [escritorio, android, ios]
+    needs: [licencias, escritorio, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # Para las constancias de origen.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
           path: artefactos
           merge-multiple: true
+      - name: Reunir y comprobar los instaladores
+        env:
+          IOS: ${{ inputs.ios }}
+        run: |
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          # Llegan en subcarpetas (deb/, rpm/…): se juntan en una sola.
+          # Aparte, lo que solo usa el actualizador: las firmas y la copia para macOS.
+          mkdir -p instaladores firmas
+          find artefactos -type f -name '*.sig' -exec mv {} firmas/ \;
+          find artefactos -type f -name '*.tar.gz' -exec mv {} firmas/ \;
+          find artefactos -type f -exec cp {} instaladores/ \;
+          if [ "$IOS" = "true" ] && [ ! -f "instaladores/TramiteSGD-${version}-iOS-sin-firmar.ipa" ]; then
+            echo "::error::Falta el instalador de iOS. No se publica nada."
+            exit 1
+          fi
+          # Falla si falta o sobra alguno.
+          python3 herramientas/descargas.py instaladores "$version" > descargas.md
+          # Ninguno puede estar vacío o a medias: el más pequeño pasa de 1 MB.
+          pequenos=$(find instaladores -type f -size -1024k)
+          if [ -n "$pequenos" ]; then
+            echo "::error::Instaladores incompletos: $pequenos"
+            exit 1
+          fi
+          echo "Están los $(ls instaladores | wc -l) instaladores."
+      - name: Notas de la versión
+        # La sección de esta versión en CAMBIOS.md, con cada párrafo y cada viñeta en una sola
+        # línea: en Releases, GitHub muestra los saltos de línea.
+        run: |
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          awk -v v="## $version" '$0 == v { dentro = 1; next } /^## / { dentro = 0 } dentro' CAMBIOS.md |
+            awk '/^$/ || /^#/ || /^- / { if (l) print l; l = "" }
+                 /^$/ || /^#/ { print; next }
+                 { sub(/^ +/, ""); l = l ? l " " $0 : $0 }
+                 END { if (l) print l }' > notas.md
+      - name: Lista para el actualizador
+        run: |
+          if [ -z "$(ls firmas)" ]; then
+            echo "::warning::Sin firmas del actualizador: las aplicaciones instaladas no se enterarán de esta versión."
+            exit 0
+          fi
+          mv firmas/*.tar.gz instaladores/
+          python3 herramientas/actualizaciones.py instaladores firmas notas.md
+      - name: Constancias de origen
+        # Demuestran que cada archivo se compiló aquí, a partir de este código.
+        # Se comprueban con: gh attestation verify <archivo> --repo sergio-hv/tramitesgd
+        uses: actions/attest@v4
+        with:
+          subject-path: instaladores/*
       - name: Crear la versión
         env:
           GH_TOKEN: ${{ github.token }}
@@ -224,20 +370,15 @@ jobs:
             echo "::error::La versión $etiqueta ya existe. Suba el número de versión en app/tauri.conf.json antes de publicar."
             exit 1
           fi
-          # Los instaladores de escritorio llegan en subcarpetas (dmg/, nsis/, deb/…):
-          # se suben todos los archivos, estén donde estén.
-          mapfile -t archivos < <(find artefactos -type f | sort)
-          printf '%s\n' "${archivos[@]}"
-          # Las notas son la sección de esta versión en CAMBIOS.md; si no está, las
-          # genera GitHub a partir del historial.
-          awk -v v="## $version" '$0 == v { dentro = 1; next } /^## / { dentro = 0 } dentro' CAMBIOS.md > notas.md
+          # Si CAMBIOS.md no tiene la sección, las notas las genera GitHub.
           if grep -q '[^[:space:]]' notas.md; then
-            notas=(--notes-file notas.md)
+            notas=()
           else
             echo "::warning::CAMBIOS.md no tiene la sección “## $version”: las notas las genera GitHub."
             notas=(--generate-notes)
           fi
-          gh release create "$etiqueta" "${archivos[@]}" \
+          gh release create "$etiqueta" instaladores/* \
             --target "$GITHUB_SHA" \
             --title "TramiteSGD $version" \
+            --notes-file <(cat descargas.md notas.md) \
             "${notas[@]}"

@@ -41,6 +41,12 @@
             android:label="@string/configuracion"
             android:parentActivityName=".ActividadPrincipal" />
 
+        <activity
+            android:name=".ActividadLicencias"
+            android:exported="false"
+            android:label="@string/acerca"
+            android:parentActivityName=".ActividadConfiguracion" />
+
         <service
             android:name=".ServicioConexion"
             android:exported="false"

@@ -9,7 +9,8 @@
     <string name="nota_adaptada">Ajusta el SGD, hecho para computadoras, al tamaño de la pantalla. Solo cambia la presentación, no los datos.</string>
     <string name="seccion_sgd">SGD</string>
     <string name="seccion_apariencia">Apariencia</string>
-    <string name="seccion_ayuda">Ayuda e información</string>
+    <string name="seccion_ayuda">Ayuda</string>
+    <string name="seccion_informacion">Información</string>
     <string name="seccion_desarrollo">Desarrollo</string>
     <string name="auditoria">Auditoría de diseño</string>
     <string name="configuracion">Configuración</string>
@@ -25,7 +26,24 @@
     <string name="sin_direccion">Sin indicar</string>
     <string name="registro">Compartir registro de hoy</string>
     <string name="sin_registro">Todavía no hay registro de hoy.</string>
+    <string name="carpeta_documentos">Carpeta de documentos</string>
+    <!-- El título de ProveedorDocumentos en la aplicación Archivos. -->
+    <string name="ubicacion_documentos">Archivos › TramiteSGD</string>
+    <string name="codigo_fuente">Código fuente</string>
+    <string name="seccion_actualizaciones">Actualizaciones</string>
+    <string name="buscar_actualizaciones">Buscar actualizaciones una vez al día</string>
+    <string name="buscar_ahora">Buscar ahora</string>
+    <string name="buscando">Buscando…</string>
     <string name="acerca">Acerca de TramiteSGD</string>
+    <string name="licencia">Licencia</string>
+    <string name="en_resumen">En resumen</string>
+    <string name="textos_completos">Textos completos</string>
+    <string name="componentes_terceros">Componentes de terceros (%1$d)</string>
+    <string name="buscar_componente">Componente o licencia</string>
+    <string name="sin_coincidencias">Ningún componente coincide con la búsqueda.</string>
+    <string name="abrir_sitio">Abrir el sitio del componente</string>
+    <string name="texto_licencia">Texto de la licencia</string>
+    <string name="texto_licencia_n">Texto de la licencia %1$d</string>
     <string name="documentos">Documentos</string>
     <string name="volver">Volver</string>
     <string name="sin_documentos">Aún no hay documentos. Los que abra o genere desde el SGD aparecerán aquí y en la aplicación Archivos, en “TramiteSGD”.</string>

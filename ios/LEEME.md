@@ -44,9 +44,10 @@ grandes.
   sin grabar; no cierra la sesión.
 - **Configuración:** “Vista adaptada a la pantalla” (activada por omisión); **Tema**: el
   del sistema (por omisión), claro u oscuro; **Dirección del SGD** (al
-  guardarla se abre la página de inicio, aunque sea la misma); compartir el
-  registro de hoy; y “Acerca de”. Los cambios se aplican al momento y el
-  tema cambia sin recargar el SGD.
+  guardarla se abre la página de inicio, aunque sea la misma); la carpeta de
+  documentos; compartir el registro de hoy; y “Acerca de TramiteSGD”, con la versión, la
+  licencia y los componentes de terceros. Los cambios se aplican al momento y el tema cambia
+  sin recargar el SGD.
 - **Vista adaptada:** la misma estructura y el mismo programa que en Android
   (`android/app/src/main/assets/`: `sgd-estructura.css` y `sgd-movil.js`), con el
   tema de iOS (`sgd-ios.css`): colores del sistema, SF Pro, medidas de iOS (letra de
@@ -134,14 +135,14 @@ cambia.
 ### Paquete sin firmar (`.ipa`)
 
 El flujo de GitHub (`.github/workflows/compilar.yml`) genera un `.ipa` sin firmar, salvo
-que se desmarque **“Incluir iOS”** al ejecutarlo. No usa ninguna cuenta de Apple: lo firma quien lo
-instala (ver [INSTALAR.md](../INSTALAR.md)). No publique un `.ipa` exportado desde Xcode
+que se desmarque **“Incluir iOS”** al ejecutarlo. No usa ninguna cuenta de Apple: lo firma
+quien lo instala (ver [INSTALAR.md](../INSTALAR.md)). No publique un `.ipa` exportado desde Xcode
 con su cuenta: solo se instala en sus dispositivos e incluye sus identificadores.
 
 ### Versión
 
 La versión es la del proyecto (`app/tauri.conf.json`), la misma del escritorio y de
-Android, y el número de compilación se calcula igual que en Android (0.1.0 → 100).
+Android, y el número de compilación se calcula igual que en Android (0.2.0 → 200).
 Si no coinciden con los del proyecto de Xcode (**General → Identity**), la compilación
 se detiene e indica los valores que hay que poner.
 

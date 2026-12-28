@@ -4,7 +4,6 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -19,7 +18,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButtonToggleGroup;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -30,8 +28,9 @@ import java.util.Locale;
 
 /**
  * Configuración: dirección del SGD, vista adaptada, tema (sistema, claro u oscuro),
- * estilo del modo oscuro, registro de hoy, “Acerca de” y, en compilaciones de
- * depuración, la auditoría de diseño. Solo guarda lo elegido: la pantalla principal lo
+ * estilo del modo oscuro, actualizaciones (solo en la versión de GitHub), registro de hoy,
+ * carpeta de documentos, “Acerca de” y, en compilaciones de depuración, la auditoría
+ * de diseño. Solo guarda lo elegido: la pantalla principal lo
  * aplica al volver (ActividadPrincipal.onResume). El tema no recarga el SGD, para no
  * perder lo que se esté escribiendo.
  */
@@ -60,8 +59,10 @@ public final class ActividadConfiguracion extends AppCompatActivity {
 
         prepararSgd();
         prepararApariencia();
+        prepararActualizaciones();
         findViewById(R.id.fila_registro).setOnClickListener(v -> compartirRegistro());
-        findViewById(R.id.fila_acerca).setOnClickListener(v -> mostrarAcerca());
+        findViewById(R.id.fila_licencias).setOnClickListener(
+                v -> startActivity(new Intent(this, ActividadLicencias.class)));
 
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             findViewById(R.id.desarrollo).setVisibility(View.VISIBLE);
@@ -137,7 +138,21 @@ public final class ActividadConfiguracion extends AppCompatActivity {
         });
     }
 
-    // ------------------------------------------------------------------ ayuda e información
+    // ------------------------------------------------------------------ actualizaciones
+
+    private void prepararActualizaciones() {
+        if (!Actualizador.DISPONIBLE) return;
+        findViewById(R.id.actualizaciones).setVisibility(View.VISIBLE);
+        interruptor(R.id.opcion_buscar, Actualizador.PREF_BUSCAR, true);
+        TextView resultado = findViewById(R.id.resultado_busqueda);
+        resultado.setText(Actualizador.ultimaBusqueda(this));
+        findViewById(R.id.fila_buscar_ahora).setOnClickListener(v -> {
+            resultado.setText(R.string.buscando);
+            Actualizador.buscarAhora(this, resultado::setText);
+        });
+    }
+
+    // ------------------------------------------------------------------ ayuda
 
     private File registroDeHoy() {
         String nombre = "log_" + new SimpleDateFormat("dd_MM_yyyy", Locale.ROOT).format(new Date()) + ".txt";
@@ -157,26 +172,5 @@ public final class ActividadConfiguracion extends AppCompatActivity {
         enviar.setClipData(ClipData.newRawUri(registro.getName(), uri));
         enviar.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(enviar, "Compartir registro"));
-    }
-
-    private void mostrarAcerca() {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.acerca)
-                .setMessage("Versión " + versionApp() + "\n\nCliente del Sistema de Gestión Documental.\n\n"
-                        + "Documentos: " + Archivos.documentos(this).getAbsolutePath()
-                        + "\n\n© 2026 Sergio Haro Velasquez. Software libre bajo la licencia "
-                        + "GPL-3.0 o posterior. Proyecto independiente, sin relación con la ONPE "
-                        + "ni con las entidades que usan el SGD.")
-                .setPositiveButton("Aceptar", null)
-                .show();
-    }
-
-    private String versionApp() {
-        try {
-            return getPackageManager()
-                    .getPackageInfo(getPackageName(), PackageManager.PackageInfoFlags.of(0)).versionName;
-        } catch (Exception e) {
-            return "?";
-        }
     }
 }

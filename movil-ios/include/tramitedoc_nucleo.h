@@ -35,6 +35,11 @@ void td_detener_todo(void);
 /// Número de sesiones activas con el SGD.
 int32_t td_sesiones_activas(void);
 
+/// Las licencias (LICENCIAS.md) preparadas para mostrarlas, en JSON. `md` puede ser nulo si no
+/// se pudo leer. El resultado se devuelve con td_liberar_texto; puede ser nulo.
+char *td_licencias(const char *md, const char *version);
+void td_liberar_texto(char *texto);
+
 #ifdef __cplusplus
 }
 #endif

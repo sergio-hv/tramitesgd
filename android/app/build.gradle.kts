@@ -39,6 +39,19 @@ android {
         }
     }
 
+    // La misma aplicación para dos canales. La de GitHub busca y descarga sus versiones
+    // nuevas (src/github); en las tiendas lo hace la tienda (src/tienda).
+    flavorDimensions += "canal"
+    productFlavors {
+        create("github") {
+            dimension = "canal"
+            isDefault = true
+        }
+        create("tienda") {
+            dimension = "canal"
+        }
+    }
+
     // Clave de firma propia. Se toma de variables de entorno
     // (GitHub) o de ~/.gradle/gradle.properties (equipo local). Si no está, la versión
     // de producción se firma con la clave de depuración de Android Studio.
@@ -77,6 +90,7 @@ android {
 androidComponents {
     onVariants { variante ->
         variante.sources.jniLibs?.addStaticSourceDirectory("build/rustJniLibs")
+        variante.sources.assets?.addStaticSourceDirectory("build/licencias")
     }
 }
 
@@ -115,7 +129,7 @@ fun carpetaNdk(): File {
     }
     return masReciente ?: throw GradleException(
         "Falta el NDK de Android. En Android Studio: Settings → Languages & Frameworks → " +
-            "Android SDK → pestaña SDK Tools → marca “NDK (Side by side)” → Apply."
+            "Android SDK → pestaña SDK Tools → marque “NDK (Side by side)” → Apply."
     )
 }
 
@@ -143,6 +157,12 @@ val compilarRust = tasks.register<Exec>("compilarRust") {
     }
 }
 
+/** Las licencias (la GPL y las de terceros), que se ven en Configuración. */
+val copiarLicencias = tasks.register<Copy>("copiarLicencias") {
+    from(raizRust.resolve("LICENCIAS.md"))
+    into(layout.buildDirectory.dir("licencias"))
+}
+
 tasks.named("preBuild") {
-    dependsOn(compilarRust)
+    dependsOn(compilarRust, copiarLicencias)
 }

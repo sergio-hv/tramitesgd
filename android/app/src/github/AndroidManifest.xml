@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Para abrir el instalador de Android con la versión nueva. Android siempre pide la
+         confirmación del usuario. Las versiones de las tiendas no llevan este permiso. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

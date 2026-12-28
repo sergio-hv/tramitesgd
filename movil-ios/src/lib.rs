@@ -175,7 +175,9 @@ pub extern "C" fn td_atender_enlace(
                 registrar!("Sesión terminada con error: {e}");
             }
             if let Some(estado) = ESTADO.get() {
-                estado.sesiones.lock().unwrap().remove(&clave2);
+                // Solo si sigue siendo esta: al recargar la página, otra pudo tomar su lugar.
+                let esta = tokio::task::try_id();
+                estado.sesiones.lock().unwrap().retain(|c, h| *c != clave2 || Some(h.id()) != esta);
             }
             notificar_estado(&oyente);
         });
@@ -208,9 +210,45 @@ pub extern "C" fn td_sesiones_activas() -> i32 {
     catch_unwind(|| ESTADO.get().map(activas).unwrap_or(0)).unwrap_or(0)
 }
 
+/// Las licencias (`LICENCIAS.md`) preparadas para mostrarlas, en JSON: véase
+/// `nucleo/src/licencias.rs`. Hay que devolver el texto con `td_liberar_texto`.
+#[no_mangle]
+pub extern "C" fn td_licencias(md: *const c_char, version: *const c_char) -> *mut c_char {
+    catch_unwind(|| {
+        let version = texto(version).unwrap_or_default();
+        let l = match texto(md) {
+            Some(md) => nucleo::licencias::leer(&md, "iOS", &version),
+            None => nucleo::licencias::no_encontradas(&version),
+        };
+        nucleo::licencias::json(&l).and_then(|j| CString::new(j).ok()).map_or(std::ptr::null_mut(), CString::into_raw)
+    })
+    .unwrap_or(std::ptr::null_mut())
+}
+
+/// Libera un texto que entregó este puente.
+///
+/// # Safety
+/// `p` tiene que ser nulo o venir de este puente, y no volver a usarse.
+#[no_mangle]
+pub unsafe extern "C" fn td_liberar_texto(p: *mut c_char) {
+    if !p.is_null() {
+        drop(unsafe { CString::from_raw(p) });
+    }
+}
+
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn licencias_en_json() {
+        let md = CString::new(include_str!("../../LICENCIAS.md")).unwrap();
+        for (p, espera) in [(md.as_ptr(), "\"componentes\":[{"), (std::ptr::null(), "No se pudieron leer")] {
+            let r = td_licencias(p, c"0.0.1".as_ptr());
+            assert!(unsafe { CStr::from_ptr(r) }.to_str().unwrap().contains(espera));
+            unsafe { td_liberar_texto(r) };
+        }
+    }
 
     #[test]
     fn enlace_no_valido_se_rechaza() {

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Configuración de TramiteSGD</title>
+  <link rel="stylesheet" href="comun.css">
+  <script src="fluent.js" defer></script>
+  <script src="ajustes.js" defer></script>
+</head>
+<body>
+  <main>
+    <h2>General</h2>
+    <div class="fila">
+      <div class="texto" id="t_inicio">Abrir al iniciar sesión<div class="nota">TramiteSGD se abre igualmente cuando el SGD lo necesita.</div></div>
+      <fluent-switch id="abrir_al_iniciar" aria-labelledby="t_inicio"></fluent-switch>
+    </div>
+    <div class="fila">
+      <div class="texto" id="t_avisar">Avisar cuando algo falla<div class="nota">Muestra una notificación si no se pudo descargar, subir o conectar.</div></div>
+      <fluent-switch id="notificar_errores" aria-labelledby="t_avisar"></fluent-switch>
+    </div>
+
+    <h2>Documentos</h2>
+    <div class="fila">
+      <div class="texto">Carpeta de documentos<div class="nota ruta" id="carpeta"></div></div>
+      <fluent-button id="mostrar_carpeta">Mostrar</fluent-button>
+      <fluent-button id="elegir_carpeta">Cambiar…</fluent-button>
+    </div>
+    <div class="fila" id="fila_predeterminada" hidden>
+      <div class="texto nota">Está usando una carpeta elegida por usted.</div>
+      <fluent-button id="carpeta_predeterminada">Usar la predeterminada</fluent-button>
+    </div>
+    <div class="fila">
+      <div class="texto" id="t_firmar">Al pulsar “Firmar” en el SGD<div class="nota">El SGD genera el PDF y TramiteSGD lo descarga.</div></div>
+      <fluent-dropdown type="dropdown" id="al_firmar" aria-labelledby="t_firmar">
+        <fluent-listbox>
+          <fluent-option value="abrir">Descargar el PDF y abrirlo</fluent-option>
+          <fluent-option value="nada">Solo descargar el PDF</fluent-option>
+          <fluent-option value="comando" disabled>Usar el firmador configurado</fluent-option>
+        </fluent-listbox>
+      </fluent-dropdown>
+    </div>
+
+    <h2>Servidores del SGD</h2>
+    <div class="fila">
+      <div class="texto" id="t_preguntar">Preguntar antes de conectar con un servidor nuevo<div class="nota">Si lo desactiva, solo se usarán los servidores de esta lista.</div></div>
+      <fluent-switch id="confirmar_servidores_nuevos" aria-labelledby="t_preguntar"></fluent-switch>
+    </div>
+    <div id="servidores"></div>
+    <p class="nota bajo">Si quita un servidor, TramiteSGD volverá a preguntar la próxima vez que se conecte.</p>
+
+    <div id="actualizaciones" hidden>
+      <h2>Actualizaciones</h2>
+      <div class="fila">
+        <div class="texto" id="t_buscar">Buscar actualizaciones automáticamente<div class="nota">Al iniciar TramiteSGD y una vez al día.</div></div>
+        <fluent-switch id="buscar_actualizaciones" aria-labelledby="t_buscar"></fluent-switch>
+      </div>
+      <div class="fila">
+        <div class="texto"><span id="version_actual"></span><div class="nota" id="resultado" role="status"></div></div>
+        <fluent-button id="buscar_ahora">Buscar ahora</fluent-button>
+      </div>
+    </div>
+  </main>
+  <div class="aviso" id="aviso" role="alert" hidden></div>
+</body>
+</html>

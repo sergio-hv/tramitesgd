@@ -35,14 +35,18 @@ compilarla.
   el del sistema (por omisión), claro u oscuro; y **Modo oscuro**: el gris oscuro de
   Material o negro puro, que ahorra batería en pantallas OLED. También están ahí la
   dirección del SGD (al guardarla se abre la página de inicio, aunque sea la misma),
-  compartir el registro de hoy y “Acerca de”. El color de acento es siempre el del
-  fondo de pantalla. Los cambios se aplican al volver al SGD y el tema
-  cambia sin recargar el SGD, así que no se pierde lo que se esté escribiendo.
+  compartir el registro de hoy, la ubicación de la carpeta de documentos y “Acerca de
+  TramiteSGD”, con la versión, la licencia y los componentes de terceros. El color de
+  acento es siempre el del fondo de pantalla. Los cambios se aplican al volver al SGD y el
+  tema cambia sin recargarlo, así que no se pierde lo que se esté escribiendo.
+- **Actualizaciones:** busca versiones nuevas en GitHub una vez al día y pregunta antes de
+  descargarlas e instalarlas (`Actualizador.java`). Se puede desactivar en
+  **Configuración**. Solo la tiene la variante `github`; ver “Variantes”.
 - **Vista adaptada:** el SGD está hecho para computadoras. En pantallas de menos
   de 1024 px de ancho, la aplicación le añade estilos propios solo en el servidor
   configurado, al inicio de cada página (así no se ve el SGD sin adaptar): quita los
-  anchos fijos y, en teléfonos, muestra los formularios en una columna, las listas como tarjetas
-  y las ventanas a pantalla completa. Solo cambia la presentación, no los datos. Al
+  anchos fijos y, en teléfonos, muestra los formularios en una columna, las listas como
+  tarjetas y las ventanas a pantalla completa. Solo cambia la presentación, no los datos. Al
   desactivarla, el SGD se ve igual que en una computadora. Está en `assets/`:
   `sgd-estructura.css` (cómo se ordena el contenido; común con iOS),
   `sgd-material.css` (el tema: colores, tipografía, tamaños, espacios e íconos de
@@ -130,12 +134,20 @@ Estas instrucciones son para una Mac.
 La primera compilación tarda más, porque compila el núcleo en Rust. Las siguientes
 solo lo recompilan si cambia.
 
+### Variantes
+
+- `github`: la que se publica en Releases. Se actualiza a sí misma.
+- `tienda`: para Google Play y otras tiendas, que se encargan de actualizarla. No busca
+  versiones nuevas ni pide permiso para instalar aplicaciones.
+
+Lo que las distingue está en `app/src/github` y `app/src/tienda`; el resto es común.
+
 ### Generar un APK
 
-**Build → Select Build Variant…** → `release`, y luego **Build → Generate App
+**Build → Select Build Variant…** → `githubRelease`, y luego **Build → Generate App
 Bundles or APKs → Generate APKs**. El archivo queda en
-`app/build/outputs/apk/release/app-release.apk`. Para instalarlo, siga los pasos de
-Android en [INSTALAR.md](../INSTALAR.md).
+`app/build/outputs/apk/github/release/app-github-release.apk`. Para instalarlo, siga los
+pasos de Android en [INSTALAR.md](../INSTALAR.md).
 
 Ese APK se firma con una clave propia si `~/.gradle/gradle.properties` define
 `ANDROID_ALMACEN_CLAVES`, `ANDROID_CLAVE_ALMACEN` y `ANDROID_ALIAS_CLAVE`; si no, con

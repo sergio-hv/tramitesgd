@@ -1,0 +1,16 @@
+[package]
+name = "tramitesgd-instalador"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Instalador de TramiteSGD para Windows"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+flate2 = "1"
+
+[target.'cfg(windows)'.dependencies]
+tauri = { version = "2", features = ["custom-protocol"] }
+tramitesgd-instalacion = { path = "../instalacion", features = ["ventanas"] }
+flate2 = "1"
+serde_json = "1"

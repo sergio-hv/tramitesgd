@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Actualizar TramiteSGD</title>
+  <link rel="stylesheet" href="comun.css">
+  <script src="fluent.js" defer></script>
+  <script src="asistente.js" defer></script>
+  <script src="actualizar.js" defer></script>
+</head>
+<body>
+  <section class="asistente" data-paso="nueva" aria-labelledby="t1" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t1">Hay una versión nueva</h1>
+        <p class="nota version" id="versiones"></p>
+        <div class="novedades" id="novedades"><strong>Novedades</strong><ul></ul></div>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" data-principal data-orden="descargar">Instalar ahora</fluent-button>
+      <fluent-button data-esc data-orden="mas_tarde">Recordar más tarde</fluent-button>
+      <fluent-button data-orden="ignorar">Ignorar esta versión</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="descarga" aria-labelledby="t2" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t2">Descargando la actualización</h1>
+        <p class="nota version" data-version></p>
+        <div class="avance">
+          <fluent-progress-bar id="barra" value="0" max="100" aria-labelledby="t2"></fluent-progress-bar>
+          <div class="nota" id="porcentaje"></div>
+        </div>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button data-esc data-orden="cancelar_descarga">Cancelar</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="lista" aria-labelledby="t3" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t3">La actualización está lista</h1>
+        <p>TramiteSGD se cerrará y volverá a abrirse en unos segundos. La conexión con el SGD se interrumpirá.</p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" data-principal data-orden="instalar">Actualizar</fluent-button>
+      <fluent-button data-esc data-orden="mas_tarde">Más tarde</fluent-button>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="instalando" aria-labelledby="t4" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t4">Instalando la actualización</h1>
+        <p class="nota version" data-version></p>
+        <div class="avance"><fluent-progress-bar aria-labelledby="t4"></fluent-progress-bar></div>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+    </div>
+  </section>
+
+  <section class="asistente" data-paso="fallo" aria-labelledby="t5" hidden>
+    <div class="cuerpo">
+      <div>
+        <h1 id="t5">No se pudo actualizar</h1>
+        <p class="detalle" id="fallo" role="alert"></p>
+      </div>
+      <img src="tramitesgd.png" alt="">
+    </div>
+    <div class="pie">
+      <span class="hueco"></span>
+      <fluent-button appearance="primary" data-principal data-esc data-orden="mas_tarde">Cerrar</fluent-button>
+    </div>
+  </section>
+</body>
+</html>

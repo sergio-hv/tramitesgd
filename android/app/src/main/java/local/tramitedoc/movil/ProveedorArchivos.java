@@ -17,16 +17,23 @@ import java.util.List;
 /**
  * Entrega archivos de TramiteSGD a otras aplicaciones mediante direcciones
  * content://<identificador de la aplicación>.archivos/docs/... (documentos) y .../logs/... (registros).
- * Solo sirve archivos dentro de esas dos carpetas. Con permiso de escritura, la otra
+ * Solo sirve archivos dentro de esas carpetas y, solo para leer, la actualización
+ * descargada (.../actualizacion/...). Con permiso de escritura, la otra
  * aplicación (por ejemplo, Word) puede guardar los cambios en el mismo archivo.
  */
 public final class ProveedorArchivos extends ContentProvider {
 
     private static final String RAIZ_DOCS = "docs";
     private static final String RAIZ_LOGS = "logs";
+    private static final String RAIZ_ACTUALIZACION = "actualizacion";
 
     static String autoridad(Context c) {
         return c.getPackageName() + ".archivos";
+    }
+
+    /** Donde se descarga una versión nueva. Es caché: Android puede borrarla cuando quiera. */
+    static File actualizaciones(Context c) {
+        return new File(c.getCacheDir(), "actualizacion");
     }
 
     /** Dirección content:// de un archivo de la aplicación, o null si está fuera de sus carpetas. */
@@ -34,6 +41,7 @@ public final class ProveedorArchivos extends ContentProvider {
         String[][] raices = {
             {RAIZ_DOCS, Archivos.documentos(c).getAbsolutePath()},
             {RAIZ_LOGS, Archivos.registros(c).getAbsolutePath()},
+            {RAIZ_ACTUALIZACION, actualizaciones(c).getAbsolutePath()},
         };
         String ruta;
         try {
@@ -68,6 +76,8 @@ public final class ProveedorArchivos extends ContentProvider {
             base = Archivos.documentos(c);
         } else if (RAIZ_LOGS.equals(partes.get(0))) {
             base = Archivos.registros(c);
+        } else if (RAIZ_ACTUALIZACION.equals(partes.get(0))) {
+            base = actualizaciones(c);
         } else {
             throw new FileNotFoundException(uri.toString());
         }
@@ -92,6 +102,9 @@ public final class ProveedorArchivos extends ContentProvider {
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String modo) throws FileNotFoundException {
         File f = resolver(uri);
+        if (RAIZ_ACTUALIZACION.equals(uri.getPathSegments().get(0)) && !"r".equals(modo)) {
+            throw new FileNotFoundException("solo lectura");
+        }
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.parseMode(modo));
     }
 
@@ -117,6 +130,9 @@ public final class ProveedorArchivos extends ContentProvider {
     @Override
     public String getType(Uri uri) {
         List<String> partes = uri.getPathSegments();
+        if (!partes.isEmpty() && RAIZ_ACTUALIZACION.equals(partes.get(0))) {
+            return "application/vnd.android.package-archive";
+        }
         return partes.isEmpty() ? null : Archivos.tipoMime(partes.get(partes.size() - 1));
     }
 
