@@ -1,5 +1,5 @@
-# Compila TramiteSGD para todos los sistemas y, si se marca “Publicar como versión”,
-# la publica en Releases.
+# Compila TramiteSGD para todos los sistemas, prueba los paquetes y, si se marca “Publicar como
+# versión” y todas las pruebas salen bien, la publica en Releases.
 #
 #   - macOS universal (Apple Silicon e Intel): .dmg
 #   - Windows x64 y ARM: .exe
@@ -71,15 +71,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
-            squashfs-tools adwaita-icon-theme xvfb xauth x11-xserver-utils dbus xdotool \
+            squashfs-tools adwaita-icon-theme \
             dpkg-dev rpm libarchive-tools zstd
-      - name: Pruebas del núcleo
-        # Las pruebas no pueden ejecutarse en el destino ARM de Windows (se compila en x64).
-        if: matrix.destino != 'aarch64-pc-windows-msvc'
-        run: cargo test -p tramitedoc-nucleo
-      - name: Pruebas del instalador de Windows
-        if: matrix.destino == 'x86_64-pc-windows-msvc'
-        run: cargo test -p tramitesgd-instalacion
       - name: Instalar tauri-cli
         run: cargo install tauri-cli --version "^2" --locked
       - name: Firma de Apple (solo si existen los secretos)
@@ -115,15 +108,6 @@ jobs:
             if [ -f linux/sin-webkit.sh ]; then compilar=(linux/sin-webkit.sh "${compilar[@]}"); fi
           fi
           "${compilar[@]}"
-      - name: Comprobar que el programa se abre
-        if: runner.os == 'Linux'
-        run: xvfb-run -a dbus-run-session app/linux/probar-arranque.sh "$PWD/target/${{ matrix.destino }}/release/tramitesgd"
-      - name: Comprobar la variante de las tiendas (sin actualizador)
-        if: startsWith(matrix.destino, 'x86_64') || runner.os == 'macOS'
-        shell: bash
-        run: |
-          case "${{ matrix.destino }}" in universal-*) destino=aarch64-apple-darwin ;; *) destino=${{ matrix.destino }} ;; esac
-          cargo check -p tramitesgd --no-default-features --target "$destino"
       - name: Crear los paquetes de Linux
         if: runner.os == 'Linux'
         run: |
@@ -133,15 +117,6 @@ jobs:
           app/linux/paquetes.sh "$paquetes"/deb/*.deb salida
           app/linux/appimage-universal.sh "$paquetes"/appimage/*.AppImage
           cp "$paquetes"/appimage/*.AppImage "salida/TramiteSGD-${version}-Linux-universal-${equipo}.AppImage"
-      - name: Probar los paquetes en otras distribuciones
-        # Solo informa: una descarga de contenedor que falla no debe impedir la compilación.
-        if: runner.os == 'Linux'
-        continue-on-error: true
-        run: |
-          r=0
-          app/linux/probar-paquetes.sh salida || r=1
-          xvfb-run -a app/linux/probar-appimage.sh salida/*.AppImage || r=1
-          exit $r
       - uses: actions/setup-python@v6
         if: runner.os == 'macOS'
         with:
@@ -238,8 +213,6 @@ jobs:
         run: gradle -p android assembleGithubRelease compileTiendaReleaseJavaWithJavac
       - name: Nombrar APK
         run: |
-          unzip -l android/app/build/outputs/apk/github/release/app-github-release.apk | grep -q "assets/LICENCIAS.md" \
-            || { echo "::error::Faltan las licencias en el APK."; exit 1; }
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           mkdir -p salida
           cp android/app/build/outputs/apk/github/release/app-github-release.apk "salida/TramiteSGD-${version}-Android.apk"
@@ -271,15 +244,6 @@ jobs:
       - name: Empaquetar el .ipa
         run: |
           app="$RUNNER_TEMP/ios/productos/Release-iphoneos/TramiteSGD.app"
-          # No debe llevar la firma ni el perfil de nadie (el perfil incluye los
-          # identificadores de los dispositivos registrados).
-          if [ -e "$app/embedded.mobileprovision" ] || [ -e "$app/_CodeSignature" ]; then
-            echo "::error::La aplicación de iOS salió firmada; debe publicarse sin firmar."
-            exit 1
-          fi
-          for f in TramiteSGD Info.plist vista/sgd-comun.js vista/sgd-estructura.css vista/sgd-ios.css vista/sgd-movil.js LICENCIAS.md; do
-            [ -s "$app/$f" ] || { echo "::error::Falta $f en la aplicación de iOS."; exit 1; }
-          done
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           mkdir -p "$RUNNER_TEMP/ipa/Payload" salida
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
@@ -291,9 +255,41 @@ jobs:
           if-no-files-found: error
           path: salida/*.ipa
 
-  # Las comprobaciones que siguen usan los paquetes ya hechos, en equipos limpios. Solo
-  # informan: si una falla, la versión puede publicarse igual. La única que lo impide es
-  # “firmas”, porque sin ellas las aplicaciones instaladas no se actualizarían.
+  # Pruebas. Cada una va en su propia tarea y todas deben terminar bien para publicar: si
+  # una falla, se cancela o no llega a ejecutarse, no se publica nada. Las que siguen a la
+  # compilación usan los paquetes ya hechos, en equipos limpios.
+  codigo:
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [ubuntu-22.04, ubuntu-22.04-arm, windows-latest, windows-11-arm, macos-latest]
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Dependencias de Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - name: Núcleo
+        run: cargo test -p tramitedoc-nucleo
+      - name: Puente con la aplicación de iPhone
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        run: cargo test -p tramitedoc-ios
+      - name: Instalador de Windows
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        run: cargo test -p tramitesgd-instalacion
+      - name: Aplicación
+        # En Windows, las pruebas de un programa de Tauri no arrancan: les falta su manifiesto.
+        # Ahí se comprueba instalada, en probar-escritorio.
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        run: cargo test -p tramitesgd
+      - name: Variante de las tiendas (sin actualizador)
+        if: ${{ !cancelled() }}
+        run: cargo check -p tramitesgd --no-default-features
+
   firmas:
     if: ${{ !cancelled() }}
     needs: escritorio
@@ -348,7 +344,45 @@ jobs:
         with:
           name: Capturas-${{ matrix.sistema }}
           if-no-files-found: ignore
+          overwrite: true
           path: capturas
+
+  probar-linux:
+    if: ${{ !cancelled() }}
+    needs: escritorio
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sistema: ubuntu-24.04
+            destino: x86_64-unknown-linux-gnu
+          - sistema: ubuntu-24.04-arm
+            destino: aarch64-unknown-linux-gnu
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: TramiteSGD-${{ matrix.destino }}
+          path: paquete
+      - name: Herramientas
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool
+      - name: Instalar el .deb y abrir el programa
+        run: |
+          sudo apt-get install -y -q "$(readlink -f "$(find paquete -name '*.deb')")"
+          xvfb-run -a dbus-run-session app/linux/probar-arranque.sh /usr/bin/tramitesgd
+      - name: Instalar los paquetes en varias distribuciones
+        if: ${{ !cancelled() }}
+        run: app/linux/probar-paquetes.sh "$(dirname "$(find paquete -name '*.deb')")"
+      - name: Abrir la AppImage en varias distribuciones
+        if: ${{ !cancelled() }}
+        run: |
+          imagen=$(find paquete -name '*.AppImage')
+          chmod +x "$imagen"
+          xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" app/linux/probar-appimage.sh "$imagen"
 
   probar-android:
     needs: android
@@ -378,6 +412,7 @@ jobs:
         with:
           name: Capturas-android
           if-no-files-found: ignore
+          overwrite: true
           path: capturas
 
   probar-ios:
@@ -390,6 +425,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios-sim
+      - uses: actions/download-artifact@v7
+        with:
+          name: TramiteSGD-ios
+          path: paquete
+      - name: Comprobar el contenido del .ipa
+        run: ios/herramientas/comprobar-ipa.sh paquete/*.ipa
       - name: Compilar para el simulador
         run: |
           xcodebuild build \
@@ -404,18 +445,23 @@ jobs:
         with:
           name: Capturas-ios
           if-no-files-found: ignore
+          overwrite: true
           path: capturas
 
   publicar:
-    # Si se desmarcó iOS, se publica sin él; si se incluyó y falla, no se publica.
+    # Si se desmarcó iOS, se publica sin él; si se incluyó, también debe pasar su prueba.
     if: >-
       ${{ !cancelled() && inputs.publicar
       && needs.licencias.result == 'success'
+      && needs.codigo.result == 'success'
       && needs.escritorio.result == 'success'
       && needs.firmas.result == 'success'
+      && needs.probar-escritorio.result == 'success'
+      && needs.probar-linux.result == 'success'
       && needs.android.result == 'success'
-      && (needs.ios.result == 'success' || needs.ios.result == 'skipped') }}
-    needs: [licencias, escritorio, firmas, android, ios]
+      && needs.probar-android.result == 'success'
+      && (!inputs.ios || (needs.ios.result == 'success' && needs.probar-ios.result == 'success')) }}
+    needs: [licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -500,3 +546,28 @@ jobs:
             --title "TramiteSGD $version" \
             --notes-file <(cat descargas.md notas.md) \
             "${notas[@]}"
+
+  # Todos los registros en un solo archivo descargable, con un resumen. Se ejecuta siempre:
+  # se publique o no, y también si algo falla o se cancela.
+  registros:
+    if: ${{ always() }}
+    needs: [licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios, publicar]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reunir los registros
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          herramientas/registros.sh "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" registros
+          { echo '```'; cat registros/resumen.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Registros
+          overwrite: true
+          path: registros

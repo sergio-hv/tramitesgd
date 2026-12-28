@@ -2,6 +2,7 @@
 """Crea latest.json, la lista que consultan las aplicaciones instaladas para actualizarse.
 
     python3 herramientas/actualizaciones.py <instaladores> <firmas> <notas.md>
+    python3 herramientas/actualizaciones.py --archivos    (nombres de los que llevan firma)
 
 Lo usa compilar.yml al publicar. Escribe <instaladores>/latest.json. Falla si falta la
 firma de algún archivo o si se hizo con una clave distinta de la pública de
@@ -65,8 +66,11 @@ def crear(instaladores, firmas, notas, conf):
 
 
 if __name__ == "__main__":
-    instaladores, firmas, notas = map(pathlib.Path, sys.argv[1:4])
     conf = json.loads((RAIZ / "app/tauri.conf.json").read_text("utf-8"))
+    if sys.argv[1:] == ["--archivos"]:
+        print("\n".join(sorted(set(archivos(conf["version"]).values()))))
+        sys.exit()
+    instaladores, firmas, notas = map(pathlib.Path, sys.argv[1:4])
     lista = crear(instaladores, firmas, notas.read_text("utf-8").strip(), conf)
     (instaladores / "latest.json").write_text(json.dumps(lista, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(f"latest.json: versión {lista['version']}, {len(lista['platforms'])} destinos.")

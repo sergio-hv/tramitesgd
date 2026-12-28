@@ -1,14 +1,14 @@
 #!/bin/bash
 # Instala TramiteSGD desde el DMG, lo abre y lo cierra.
 #
-#     app/macos/probar-dmg.sh <TramiteSGD.dmg> <carpeta para las capturas> [actualización .app.tar.gz]
+#     app/macos/probar-dmg.sh <TramiteSGD.dmg> <carpeta para las capturas> <actualización .app.tar.gz>
 #
 # Copia la aplicación en /Applications: está pensado para las máquinas de GitHub.
 set -uo pipefail
 
 DMG=$1
 CAPTURAS=$2
-ACTUALIZACION=${3:-}
+ACTUALIZACION=$3
 CONF="$(cd "$(dirname "$0")/.." && pwd)/tauri.conf.json"
 APP=/Applications/TramiteSGD.app
 TEMPORAL=$(mktemp -d)
@@ -75,12 +75,10 @@ comprobar "es la versión $VERSION" igual "$(dato CFBundleShortVersionString "$A
 comprobar "sirve para Apple e Intel" dos_procesadores "$APP/Contents/MacOS/$PROGRAMA"
 
 # La copia que descarga el actualizador debe ser la misma aplicación.
-if [ -n "$ACTUALIZACION" ]; then
-  mkdir "$TEMPORAL/actualizacion"
-  comprobar "se abre la copia del actualizador" tar xzf "$ACTUALIZACION" -C "$TEMPORAL/actualizacion"
-  comprobar "su firma es válida" codesign --verify --deep --strict --verbose=2 "$TEMPORAL/actualizacion/TramiteSGD.app"
-  comprobar "es la misma aplicación" diff -r "$TEMPORAL/actualizacion/TramiteSGD.app" "$APP"
-fi
+mkdir "$TEMPORAL/actualizacion"
+comprobar "se abre la copia del actualizador" tar xzf "$ACTUALIZACION" -C "$TEMPORAL/actualizacion"
+comprobar "su firma es válida" codesign --verify --deep --strict --verbose=2 "$TEMPORAL/actualizacion/TramiteSGD.app"
+comprobar "es la misma aplicación" diff -r "$TEMPORAL/actualizacion/TramiteSGD.app" "$APP"
 
 # ---- abrir y cerrar
 comprobar "se prepara la comprobación de ventanas" swiftc -o "$TEMPORAL/ventana" "$TEMPORAL/ventana.swift"

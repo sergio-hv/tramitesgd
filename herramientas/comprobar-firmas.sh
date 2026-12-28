@@ -1,5 +1,5 @@
 #!/bin/bash
-# Comprueba que cada archivo del actualizador tiene su firma y que corresponde a la clave
+# Comprueba que están todos los archivos del actualizador y que su firma corresponde a la clave
 # pública de app/tauri.conf.json: con otra, las aplicaciones instaladas no se actualizarían.
 #
 #     herramientas/comprobar-firmas.sh <carpeta con los paquetes y sus firmas>
@@ -12,10 +12,6 @@ RAIZ=$(cd "$(dirname "$0")/.." && pwd)
 TEMPORAL=$(mktemp -d)
 trap 'rm -rf "$TEMPORAL"' EXIT
 
-if [ -z "$(find "$CARPETA" -name '*.sig' -print -quit)" ]; then
-  echo "::warning::Sin firmas del actualizador: no hay nada que comprobar."
-  exit 0
-fi
 # Tauri guarda la clave y las firmas de minisign codificadas en base64.
 python3 -c 'import base64, json, sys
 sys.stdout.buffer.write(base64.b64decode(json.load(open(sys.argv[1]))["plugins"]["updater"]["pubkey"]))' \
@@ -23,21 +19,25 @@ sys.stdout.buffer.write(base64.b64decode(json.load(open(sys.argv[1]))["plugins"]
 
 fallas=0
 total=0
-while IFS= read -r -d '' archivo; do
+while IFS= read -r nombre; do
   total=$((total + 1))
-  nombre=$(basename "$archivo")
-  firma=$(find "$CARPETA" -name "$nombre.sig" -print -quit)
-  if [ -n "$firma" ] && base64 -d < "$firma" > "$TEMPORAL/firma" \
+  archivo=$(find "$CARPETA" -type f -name "$nombre" -print -quit)
+  firma=$(find "$CARPETA" -type f -name "$nombre.sig" -print -quit)
+  if [ -z "$archivo" ]; then
+    echo "FALLA  falta $nombre"
+  elif [ -z "$firma" ]; then
+    echo "FALLA  $nombre no está firmado"
+  elif base64 -d < "$firma" > "$TEMPORAL/firma" \
      && minisign -V -q -p "$TEMPORAL/clave.pub" -x "$TEMPORAL/firma" -m "$archivo"; then
     echo "bien   $nombre"
+    continue
   else
-    echo "FALLA  $nombre"
-    fallas=$((fallas + 1))
+    echo "FALLA  la firma de $nombre no es válida"
   fi
-done < <(find "$CARPETA" -type f \( -name '*.exe' -o -name '*.tar.gz' -o -name '*.deb' -o -name '*.rpm' \
-  -o -name '*.zst' -o -name '*.AppImage' \) -print0 | sort -z)
+  fallas=$((fallas + 1))
+done < <(python3 "$RAIZ/herramientas/actualizaciones.py" --archivos)
 if [ "$total" -eq 0 ] || [ "$fallas" -gt 0 ]; then
-  echo "::error::$fallas de $total firmas del actualizador no son válidas."
+  echo "::error::Actualizador: $fallas de $total archivos faltan o no tienen una firma válida."
   exit 1
 fi
-echo "Las $total firmas corresponden a la clave pública."
+echo "Están los $total archivos y sus firmas corresponden a la clave pública."

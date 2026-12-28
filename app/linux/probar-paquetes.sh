@@ -9,9 +9,18 @@ set -uo pipefail
 
 CARPETA=$(readlink -f "$1")
 fallas=0
+# Descarga la imagen; reintenta, porque el servidor a veces no responde.
+descargar() {
+  for _ in 1 2 3; do
+    docker pull -q "$1" >/dev/null && return 0
+    sleep 15
+  done
+  return 1
+}
 probar() { # imagen, paquete, orden de instalación
   local archivo
   archivo=$(basename "$CARPETA"/*"$2")
+  descargar "$1"
   if docker run --rm -v "$CARPETA:/p:ro" "$1" sh -c "$3 /p/$archivo && ! ldd /usr/bin/tramitesgd | grep 'not found'" > salida-prueba.txt 2>&1; then
     echo "bien   $1"
   else

@@ -58,5 +58,5 @@ fn ventanas_de_macos() {
     let recursos = xcrun(&["clang", "-print-resource-dir"]);
     let apoyo = Path::new(&recursos).join("lib/darwin/libclang_rt.osx.a");
     assert!(apoyo.exists(), "no se encontró {}", apoyo.display());
-    println!("cargo:rustc-link-arg-bins={}", apoyo.display());
+    println!("cargo:rustc-link-arg={}", apoyo.display());
 }

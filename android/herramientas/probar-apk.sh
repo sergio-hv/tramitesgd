@@ -25,6 +25,9 @@ fallo() {
   exit 1
 }
 
+contenido=$(unzip -l "$APK")
+grep -q "assets/LICENCIAS.md" <<<"$contenido" || fallo "faltan las licencias en el APK"
+echo "bien   incluye las licencias"
 adb logcat -c
 # -g: concede los permisos, para que ningún aviso del sistema tape la aplicación.
 adb install -g "$APK" || fallo "no se instala"
