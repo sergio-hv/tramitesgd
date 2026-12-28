@@ -135,12 +135,12 @@ jobs:
           cp "$paquetes"/appimage/*.AppImage "salida/TramiteSGD-${version}-Linux-universal-${equipo}.AppImage"
       - name: Probar los paquetes en otras distribuciones
         # Solo informa: una descarga de contenedor que falla no debe impedir la compilación.
-        if: matrix.destino == 'x86_64-unknown-linux-gnu'
+        if: runner.os == 'Linux'
         continue-on-error: true
         run: |
           r=0
           app/linux/probar-paquetes.sh salida || r=1
-          xvfb-run -a dbus-run-session app/linux/probar-appimage.sh salida/*.AppImage || r=1
+          xvfb-run -a app/linux/probar-appimage.sh salida/*.AppImage || r=1
           exit $r
       - uses: actions/setup-python@v6
         if: runner.os == 'macOS'

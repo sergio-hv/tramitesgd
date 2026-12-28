@@ -2,15 +2,23 @@
 # Abre la AppImage en varias distribuciones, dentro de contenedores, y comprueba que
 # muestra su ventana.
 #
-#     dbus-run-session xvfb-run app/linux/probar-appimage.sh <TramiteSGD_….AppImage>
+#     xvfb-run app/linux/probar-appimage.sh <TramiteSGD_….AppImage>
 #
 # Necesita Docker, Xvfb, D-Bus y xdotool.
 set -uo pipefail
 
 IMAGEN=$(readlink -f "$1")
-DISTRIBUCIONES="rockylinux:8 rockylinux:9 debian:11 ubuntu:20.04 fedora:latest archlinux:latest alpine:latest"
-BUS=$(sed 's/^unix:path=//; s/,.*//' <<<"$DBUS_SESSION_BUS_ADDRESS")
+DISTRIBUCIONES="rockylinux:8 rockylinux:9 debian:11 ubuntu:20.04 fedora:latest alpine:latest"
+# Arch solo publica su imagen para x64.
+[ "$(uname -m)" = x86_64 ] && DISTRIBUCIONES+=" archlinux:latest"
 fallas=0
+
+# Bus de sesión propio, en un archivo que los contenedores puedan montar: el de
+# `dbus-run-session` puede ser una dirección abstracta, que no se ve desde un contenedor.
+BUS=$(mktemp -d)/bus
+PID_BUS=$(dbus-daemon --session --fork --print-pid --address="unix:path=$BUS") || exit 1
+trap 'kill "$PID_BUS"' EXIT
+export DBUS_SESSION_BUS_ADDRESS="unix:path=$BUS"
 xhost +local: >/dev/null 2>&1 || true
 
 for d in $DISTRIBUCIONES; do

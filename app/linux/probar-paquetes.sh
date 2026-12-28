@@ -26,5 +26,8 @@ for d in ubuntu:22.04 ubuntu:24.04 debian:12 debian:13; do
 done
 probar fedora:latest .rpm "dnf install -y"
 probar opensuse/tumbleweed:latest .rpm "zypper --non-interactive --no-gpg-checks install"
-probar archlinux:latest .pkg.tar.zst "pacman -Sy && pacman -U --noconfirm"
+# Arch solo publica su imagen para x64.
+if [ "$(uname -m)" = x86_64 ]; then
+  probar archlinux:latest .pkg.tar.zst "pacman -Sy && pacman -U --noconfirm"
+fi
 exit $((fallas > 0))
