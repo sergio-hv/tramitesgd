@@ -30,6 +30,12 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
+# Cada tarea guarda su registro (Registro-…) aunque falle, y su paso “Comprobar el resultado”
+# solo la da por buena si terminaron todos los pasos esenciales. registros los reúne todos.
 jobs:
   licencias:
     runs-on: ubuntu-latest
@@ -37,7 +43,19 @@ jobs:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
       - name: Comprobar que LICENCIAS.md está al día
-        run: python3 herramientas/licencias.py --comprobar
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar que LICENCIAS.md está al día"
+          python3 herramientas/licencias.py --comprobar
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Comprobar que LICENCIAS.md está al día"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-licencias-intento-${{ github.run_attempt }}
+          path: registro
 
   escritorio:
     strategy:
@@ -69,12 +87,15 @@ jobs:
       - name: Dependencias de Linux
         if: runner.os == 'Linux'
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Dependencias de Linux"
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
             squashfs-tools adwaita-icon-theme \
             dpkg-dev rpm libarchive-tools zstd
       - name: Instalar tauri-cli
-        run: cargo install tauri-cli --version "^2" --locked
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar tauri-cli"
+          cargo install tauri-cli --version "^2" --locked
       - name: Firma de Apple (solo si existen los secretos)
         if: runner.os == 'macOS'
         env:
@@ -84,8 +105,8 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        shell: bash
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Firma de Apple (solo si existen los secretos)"
           # Solo se pasan a la compilación si están todos; si falta uno, se firma ad hoc.
           if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_CERTIFICATE_PASSWORD" ] && [ -n "$APPLE_SIGNING_IDENTITY" ] \
              && [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
@@ -98,10 +119,10 @@ jobs:
           fi
       - name: Compilar
         working-directory: app
-        shell: bash
         # En Linux, sin WebKitGTK: ninguna ventana lo usa. Si se borra sin-webkit.sh, se
         # compila con él y todo lo demás sigue igual.
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Compilar"
           compilar=(cargo tauri build --target ${{ matrix.destino }})
           if [ "$RUNNER_OS" = Linux ]; then
             compilar+=(--bundles deb,appimage)
@@ -111,6 +132,7 @@ jobs:
       - name: Crear los paquetes de Linux
         if: runner.os == 'Linux'
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear los paquetes de Linux"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           case "${{ matrix.destino }}" in aarch64-*) equipo=ARM64 ;; *) equipo=x64 ;; esac
           paquetes=target/${{ matrix.destino }}/release/bundle
@@ -124,15 +146,20 @@ jobs:
       - name: Crear el disco de instalación de macOS
         if: runner.os == 'macOS'
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear el disco de instalación de macOS"
           python3 -m pip install dmgbuild==2.0.0
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           app/macos/crear-dmg.sh \
             target/${{ matrix.destino }}/release/bundle/macos/TramiteSGD.app \
             "salida/TramiteSGD-${version}-macOS.dmg"
+          # La copia que descarga el actualizador. Se publica junto a los instaladores: el
+          # nombre avisa de que no es uno de ellos.
+          COPYFILE_DISABLE=1 tar czf "salida/NO-INSTALAR-solo-para-el-actualizador-macOS-${version}.tar.gz" \
+            -C "target/${{ matrix.destino }}/release/bundle/macos" TramiteSGD.app
       - name: Crear el instalador de Windows
         if: runner.os == 'Windows'
-        shell: bash
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear el instalador de Windows"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           case "${{ matrix.destino }}" in aarch64-*) equipo=ARM64 ;; *) equipo=x64 ;; esac
           export TRAMITESGD_EXE="$(cygpath -m "$PWD")/target/${{ matrix.destino }}/release/tramitesgd.exe"
@@ -145,24 +172,23 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.ACTUALIZADOR_CLAVE }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.ACTUALIZADOR_CONTRASENA }}
-        shell: bash
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Firmar para el actualizador (solo si existe el secreto)"
           if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
             echo "::warning::Sin clave del actualizador: esta compilación no servirá para actualizar las aplicaciones instaladas."
             exit 0
           fi
-          mkdir -p salida firmas
-          if [ "$RUNNER_OS" = macOS ]; then
-            version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
-            COPYFILE_DISABLE=1 tar czf "salida/TramiteSGD-${version}-actualizacion-macOS.app.tar.gz" \
-              -C "target/${{ matrix.destino }}/release/bundle/macos" TramiteSGD.app
-          fi
+          mkdir -p firmas
           shopt -s nullglob
           for f in salida/*.exe salida/*.tar.gz salida/*.deb salida/*.rpm salida/*.zst salida/*.AppImage; do
             cargo tauri signer sign "$f"
             mv "$f.sig" firmas/
           done
           ls firmas
+      - name: Comprobar los archivos
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
+          herramientas/comprobar-archivos.sh ${{ matrix.destino }}
       - uses: actions/upload-artifact@v6
         with:
           name: TramiteSGD-${{ matrix.destino }}
@@ -170,6 +196,24 @@ jobs:
           path: |
             salida/*
             firmas/*.sig
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          case "$RUNNER_OS" in
+            macOS) paquete="Crear el disco de instalación de macOS" ;;
+            Windows) paquete="Crear el instalador de Windows" ;;
+            *) paquete="Crear los paquetes de Linux" ;;
+          esac
+          herramientas/exito.sh "Compilar" \
+            "$paquete" \
+            "Firmar para el actualizador (solo si existe el secreto)" \
+            "Comprobar los archivos"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-escritorio-${{ matrix.destino }}-intento-${{ github.run_attempt }}
+          path: registro
 
   android:
     runs-on: ubuntu-latest
@@ -183,7 +227,9 @@ jobs:
         with:
           targets: aarch64-linux-android
       - name: Instalar cargo-ndk
-        run: cargo install cargo-ndk --locked
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar cargo-ndk"
+          cargo install cargo-ndk --locked
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "9.9.4"
@@ -197,6 +243,7 @@ jobs:
           ALIAS_CLAVE: ${{ secrets.ANDROID_ALIAS_CLAVE }}
           CLAVE_ALIAS: ${{ secrets.ANDROID_CLAVE_ALIAS }}
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Clave de firma (solo si existen los secretos)"
           if [ -n "$ALMACEN_BASE64" ] && [ -n "$CLAVE_ALMACEN" ] && [ -n "$ALIAS_CLAVE" ]; then
             echo "$ALMACEN_BASE64" | base64 --decode > "$RUNNER_TEMP/firma-android.jks"
             {
@@ -210,20 +257,41 @@ jobs:
             echo "::warning::Sin clave propia de Android: el APK se firma con una clave de depuración temporal y no podrá instalarse encima de otras versiones."
           fi
       - name: Compilar APK
-        run: gradle -p android assembleGithubRelease compileTiendaReleaseJavaWithJavac
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Compilar APK"
+          gradle -p android assembleGithubRelease compileTiendaReleaseJavaWithJavac
       - name: Nombrar APK
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Nombrar APK"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           mkdir -p salida
           cp android/app/build/outputs/apk/github/release/app-github-release.apk "salida/TramiteSGD-${version}-Android.apk"
       - name: Borrar la clave
         if: always()
-        run: rm -f "$RUNNER_TEMP/firma-android.jks"
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Borrar la clave"
+          rm -f "$RUNNER_TEMP/firma-android.jks"
+      - name: Comprobar los archivos
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
+          herramientas/comprobar-archivos.sh android
       - uses: actions/upload-artifact@v6
         with:
           name: TramiteSGD-android
           if-no-files-found: error
           path: salida/*.apk
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Compilar APK" \
+            "Nombrar APK" \
+            "Comprobar los archivos"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-android-intento-${{ github.run_attempt }}
+          path: registro
 
   ios:
     if: inputs.ios
@@ -235,6 +303,7 @@ jobs:
           targets: aarch64-apple-ios
       - name: Compilar sin firmar
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Compilar sin firmar"
           xcodebuild -version
           xcodebuild build \
             -project ios/TramiteSGD.xcodeproj -target TramiteSGD \
@@ -243,17 +312,34 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
       - name: Empaquetar el .ipa
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Empaquetar el .ipa"
           app="$RUNNER_TEMP/ios/productos/Release-iphoneos/TramiteSGD.app"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           mkdir -p "$RUNNER_TEMP/ipa/Payload" salida
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
           destino="$PWD/salida/TramiteSGD-${version}-iOS-sin-firmar.ipa"
           (cd "$RUNNER_TEMP/ipa" && zip -qry "$destino" Payload)
+      - name: Comprobar los archivos
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
+          herramientas/comprobar-archivos.sh ios
       - uses: actions/upload-artifact@v6
         with:
           name: TramiteSGD-ios
           if-no-files-found: error
           path: salida/*.ipa
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Compilar sin firmar" \
+            "Empaquetar el .ipa" \
+            "Comprobar los archivos"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-ios-intento-${{ github.run_attempt }}
+          path: registro
 
   # Pruebas. Cada una va en su propia tarea y todas deben terminar bien para publicar: si
   # una falla, se cancela o no llega a ejecutarse, no se publica nada. Las que siguen a la
@@ -271,24 +357,49 @@ jobs:
       - name: Dependencias de Linux
         if: runner.os == 'Linux'
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Dependencias de Linux"
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
       - name: Núcleo
-        run: cargo test -p tramitedoc-nucleo
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Núcleo"
+          herramientas/pruebas-rust.sh tramitedoc-nucleo
       - name: Puente con la aplicación de iPhone
         if: ${{ !cancelled() && runner.os != 'Windows' }}
-        run: cargo test -p tramitedoc-ios
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Puente con la aplicación de iPhone"
+          herramientas/pruebas-rust.sh tramitedoc-ios
       - name: Instalador de Windows
         if: ${{ !cancelled() && runner.os == 'Windows' }}
-        run: cargo test -p tramitesgd-instalacion
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalador de Windows"
+          herramientas/pruebas-rust.sh tramitesgd-instalacion
       - name: Aplicación
         # En Windows, las pruebas de un programa de Tauri no arrancan: les falta su manifiesto.
         # Ahí se comprueba instalada, en probar-escritorio.
         if: ${{ !cancelled() && runner.os != 'Windows' }}
-        run: cargo test -p tramitesgd
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Aplicación"
+          herramientas/pruebas-rust.sh tramitesgd
       - name: Variante de las tiendas (sin actualizador)
         if: ${{ !cancelled() }}
-        run: cargo check -p tramitesgd --no-default-features
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Variante de las tiendas (sin actualizador)"
+          cargo check -p tramitesgd --no-default-features
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          case "$RUNNER_OS" in
+            Windows) propias=("Instalador de Windows") ;;
+            *) propias=("Puente con la aplicación de iPhone" "Aplicación") ;;
+          esac
+          herramientas/exito.sh "Núcleo" "${propias[@]}" "Variante de las tiendas (sin actualizador)"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-codigo-${{ matrix.sistema }}-intento-${{ github.run_attempt }}
+          path: registro
 
   firmas:
     if: ${{ !cancelled() }}
@@ -303,9 +414,20 @@ jobs:
           pattern: TramiteSGD-*
       - name: Comprobar las firmas del actualizador
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar las firmas del actualizador"
           sudo apt-get update -q
           sudo apt-get install -y -q minisign
           herramientas/comprobar-firmas.sh artefactos
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Comprobar las firmas del actualizador"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-firmas-intento-${{ github.run_attempt }}
+          path: registro
 
   probar-escritorio:
     if: ${{ !cancelled() }}
@@ -332,13 +454,15 @@ jobs:
           path: paquete
       - name: Instalar, abrir, actualizar y desinstalar
         if: runner.os == 'Windows'
-        shell: pwsh
-        run: app/windows/probar-instalador.ps1 (Get-ChildItem paquete -Recurse -Filter *.exe).FullName capturas
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar, abrir, actualizar y desinstalar"
+          pwsh app/windows/probar-instalador.ps1 "$(cygpath -aw "$(find paquete -name '*.exe')")" capturas
       - name: Instalar, abrir y cerrar
         if: runner.os == 'macOS'
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar, abrir y cerrar"
           app/macos/probar-dmg.sh "$(find paquete -name '*.dmg')" capturas \
-            "$(find paquete -name '*.app.tar.gz')"
+            "$(find paquete -name '*.tar.gz')"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -346,6 +470,19 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
           path: capturas
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          case "$RUNNER_OS" in
+            Windows) herramientas/exito.sh "Instalar, abrir, actualizar y desinstalar" ;;
+            *) herramientas/exito.sh "Instalar, abrir y cerrar" ;;
+          esac
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-probar-escritorio-${{ matrix.sistema }}-intento-${{ github.run_attempt }}
+          path: registro
 
   probar-linux:
     if: ${{ !cancelled() }}
@@ -368,21 +505,38 @@ jobs:
           path: paquete
       - name: Herramientas
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Herramientas"
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool
       - name: Instalar el .deb y abrir el programa
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar el .deb y abrir el programa"
           sudo apt-get install -y -q "$(readlink -f "$(find paquete -name '*.deb')")"
           xvfb-run -a dbus-run-session app/linux/probar-arranque.sh /usr/bin/tramitesgd
       - name: Instalar los paquetes en varias distribuciones
         if: ${{ !cancelled() }}
-        run: app/linux/probar-paquetes.sh "$(dirname "$(find paquete -name '*.deb')")"
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar los paquetes en varias distribuciones"
+          app/linux/probar-paquetes.sh "$(dirname "$(find paquete -name '*.deb')")"
       - name: Abrir la AppImage en varias distribuciones
         if: ${{ !cancelled() }}
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Abrir la AppImage en varias distribuciones"
           imagen=$(find paquete -name '*.AppImage')
           chmod +x "$imagen"
           xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" app/linux/probar-appimage.sh "$imagen"
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Instalar el .deb y abrir el programa" \
+            "Instalar los paquetes en varias distribuciones" \
+            "Abrir la AppImage en varias distribuciones"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-probar-linux-${{ matrix.sistema }}-intento-${{ github.run_attempt }}
+          path: registro
 
   probar-android:
     needs: android
@@ -396,6 +550,7 @@ jobs:
           path: paquete
       - name: Permitir la aceleración del emulador
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Permitir la aceleración del emulador"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -406,7 +561,7 @@ jobs:
           # Las imágenes de Google traducen el código ARM, el único que lleva el APK.
           target: google_apis
           arch: x86_64
-          script: android/herramientas/probar-apk.sh paquete/*.apk capturas
+          script: herramientas/registro.sh "Instalar y abrir en un emulador" android/herramientas/probar-apk.sh paquete/*.apk capturas
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -414,6 +569,16 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
           path: capturas
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Instalar y abrir en un emulador"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-probar-android-intento-${{ github.run_attempt }}
+          path: registro
 
   probar-ios:
     # El .ipa solo funciona en un iPhone: para el simulador se compila aparte.
@@ -430,16 +595,21 @@ jobs:
           name: TramiteSGD-ios
           path: paquete
       - name: Comprobar el contenido del .ipa
-        run: ios/herramientas/comprobar-ipa.sh paquete/*.ipa
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar el contenido del .ipa"
+          ios/herramientas/comprobar-ipa.sh paquete/*.ipa
       - name: Compilar para el simulador
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Compilar para el simulador"
           xcodebuild build \
             -project ios/TramiteSGD.xcodeproj -target TramiteSGD \
             -configuration Release -sdk iphonesimulator ARCHS=arm64 \
             SYMROOT="$RUNNER_TEMP/ios/productos" OBJROOT="$RUNNER_TEMP/ios/intermedios" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
       - name: Instalar y abrir en un simulador
-        run: ios/herramientas/probar-simulador.sh "$RUNNER_TEMP/ios/productos/Release-iphonesimulator/TramiteSGD.app" capturas
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar y abrir en un simulador"
+          ios/herramientas/probar-simulador.sh "$RUNNER_TEMP/ios/productos/Release-iphonesimulator/TramiteSGD.app" capturas
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -447,6 +617,18 @@ jobs:
           if-no-files-found: ignore
           overwrite: true
           path: capturas
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Comprobar el contenido del .ipa" \
+            "Compilar para el simulador" \
+            "Instalar y abrir en un simulador"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-probar-ios-intento-${{ github.run_attempt }}
+          path: registro
 
   publicar:
     # Si se desmarcó iOS, se publica sin él; si se incluyó, también debe pasar su prueba.
@@ -480,6 +662,7 @@ jobs:
         env:
           IOS: ${{ inputs.ios }}
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Reunir y comprobar los instaladores"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           # Llegan en subcarpetas (deb/, rpm/…): se juntan en una sola.
           # Aparte, lo que solo usa el actualizador: las firmas y la copia para macOS.
@@ -504,6 +687,7 @@ jobs:
         # La sección de esta versión en CAMBIOS.md, con cada párrafo y cada viñeta en una sola
         # línea: en Releases, GitHub muestra los saltos de línea.
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Notas de la versión"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           awk -v v="## $version" '$0 == v { dentro = 1; next } /^## / { dentro = 0 } dentro' CAMBIOS.md |
             awk '/^$/ || /^#/ || /^- / { if (l) print l; l = "" }
@@ -512,6 +696,7 @@ jobs:
                  END { if (l) print l }' > notas.md
       - name: Lista para el actualizador
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Lista para el actualizador"
           if [ -z "$(ls firmas)" ]; then
             echo "::warning::Sin firmas del actualizador: las aplicaciones instaladas no se enterarán de esta versión."
             exit 0
@@ -528,6 +713,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear la versión"
           version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           etiqueta="v${version}"
           if gh release view "$etiqueta" >/dev/null 2>&1; then
@@ -546,9 +732,22 @@ jobs:
             --title "TramiteSGD $version" \
             --notes-file <(cat descargas.md notas.md) \
             "${notas[@]}"
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Reunir y comprobar los instaladores" \
+            "Notas de la versión" \
+            "Lista para el actualizador" \
+            "Crear la versión"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Registro-publicar-intento-${{ github.run_attempt }}
+          path: registro
 
-  # Todos los registros en un solo archivo descargable, con un resumen. Se ejecuta siempre:
-  # se publique o no, y también si algo falla o se cancela.
+  # Los registros de todas las tareas y de todos los intentos en un solo archivo, con un
+  # resumen. Se ejecuta siempre: se publique o no, y también si algo falla o se cancela.
   registros:
     if: ${{ always() }}
     needs: [licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios, publicar]
@@ -564,10 +763,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Reunir los registros"
           herramientas/registros.sh "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" registros
           { echo '```'; cat registros/resumen.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
         with:
-          name: Registros
-          overwrite: true
+          name: Registros-intento-${{ github.run_attempt }}
           path: registros

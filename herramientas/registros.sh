@@ -1,6 +1,7 @@
 #!/bin/bash
-# Reúne los registros de todas las tareas de una ejecución de GitHub Actions: uno por tarea,
-# sin las marcas de hora ni los colores, y un resumen con los resultados y los avisos.
+# Reúne los registros de todas las tareas de una ejecución de GitHub Actions, con todos sus
+# intentos: un archivo por tarea, sin las marcas de hora ni los colores, y un resumen con los
+# resultados y los avisos.
 #
 #     herramientas/registros.sh <usuario/repositorio> <número de la ejecución> <carpeta>
 #
@@ -12,7 +13,7 @@ EJECUCION=$2
 CARPETA=$3
 mkdir -p "$CARPETA"
 
-gh api --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?per_page=100" --jq '.jobs[]' > "$CARPETA/tareas.jsonl"
+gh api --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all&per_page=100" --jq '.jobs[]' > "$CARPETA/tareas.jsonl"
 python3 - "$CARPETA" > "$CARPETA/lista.txt" <<'P'
 import json, pathlib, re, sys
 NOMBRES = {"success": "bien", "failure": "FALLA", "cancelled": "CANCELADA", "skipped": "omitida",
@@ -24,14 +25,18 @@ while texto[i:].strip():
     i += len(texto[i:]) - len(texto[i:].lstrip())
     tarea, i = decodificador.raw_decode(texto, i)
     tareas.append(tarea)
-resumen = []
+tareas.sort(key=lambda t: t.get("run_attempt") or 1)
+resumen, intento = [], None
 for t in tareas:
+    if (t.get("run_attempt") or 1) != intento:
+        intento = t.get("run_attempt") or 1
+        resumen.append(f"\nIntento {intento}")
     resumen.append(f"{NOMBRES.get(t['conclusion'], t['conclusion']):15}{t['name']}")
     for paso in t.get("steps") or []:
         if paso["conclusion"] not in ("success", "skipped", None):
             resumen.append(f"{'':15}  - {NOMBRES.get(paso['conclusion'], paso['conclusion'])}: {paso['name']}")
     if t["status"] == "completed" and t["conclusion"] != "skipped":
-        print(t["id"], re.sub(r"[^\w.-]+", "-", t["name"]).strip("-"))
+        print(t["id"], f"{intento}-" + re.sub(r"[^\w.-]+", "-", t["name"]).strip("-"))
 (carpeta / "resumen.txt").write_text("\n".join(resumen) + "\n", "utf-8")
 P
 

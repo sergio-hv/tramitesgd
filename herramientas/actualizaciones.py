@@ -21,8 +21,8 @@ SITIO = "https://github.com/sergio-hv/tramitesgd/releases/download"
 def archivos(v):
     """Destino del actualizador -> archivo publicado."""
     return {
-        "darwin-aarch64": f"TramiteSGD-{v}-actualizacion-macOS.app.tar.gz",
-        "darwin-x86_64": f"TramiteSGD-{v}-actualizacion-macOS.app.tar.gz",
+        "darwin-aarch64": f"NO-INSTALAR-solo-para-el-actualizador-macOS-{v}.tar.gz",
+        "darwin-x86_64": f"NO-INSTALAR-solo-para-el-actualizador-macOS-{v}.tar.gz",
         "windows-x86_64": f"TramiteSGD-{v}-Windows-x64.exe",
         "windows-aarch64": f"TramiteSGD-{v}-Windows-ARM64.exe",
         "linux-x86_64-deb": f"TramiteSGD-{v}-Linux-Debian-Ubuntu-x64.deb",

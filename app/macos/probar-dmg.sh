@@ -1,7 +1,7 @@
 #!/bin/bash
 # Instala TramiteSGD desde el DMG, lo abre y lo cierra.
 #
-#     app/macos/probar-dmg.sh <TramiteSGD.dmg> <carpeta para las capturas> <actualización .app.tar.gz>
+#     app/macos/probar-dmg.sh <TramiteSGD.dmg> <carpeta para las capturas> <copia para el actualizador .tar.gz>
 #
 # Copia la aplicación en /Applications: está pensado para las máquinas de GitHub.
 set -uo pipefail
