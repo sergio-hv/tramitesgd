@@ -1,0 +1,98 @@
+# Instala TramiteSGD, lo abre, lo actualiza estando abierto y lo desinstala.
+#
+#     pwsh app/windows/probar-instalador.ps1 <instalador.exe> <carpeta para las capturas>
+#
+# Modifica el equipo donde se ejecuta: está pensado para las máquinas de GitHub.
+param([Parameter(Mandatory)][string]$Instalador, [Parameter(Mandatory)][string]$Capturas)
+$ErrorActionPreference = 'Stop'
+
+$conf = Get-Content "$PSScriptRoot/../tauri.conf.json" -Raw | ConvertFrom-Json
+$carpeta = "$env:LOCALAPPDATA\Programs\TramiteSGD"
+$exe = "$carpeta\tramitesgd.exe"
+$menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\TramiteSGD.lnk"
+$registro = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\TramiteSGD'
+$protocolo = 'HKCU:\Software\Classes\tramitedoc\shell\open\command'
+$datos = "$env:APPDATA\TramiteSGD", "$env:LOCALAPPDATA\$($conf.identifier)", "$env:APPDATA\$($conf.identifier)"
+$script:fallas = 0
+
+function Comprobar([string]$que, [bool]$bien) {
+    if ($bien) { Write-Host "bien   $que" } else { Write-Host "FALLA  $que"; $script:fallas++ }
+}
+
+# Espera hasta que se cumpla la condición; devuelve si se cumplió.
+function Esperar([int]$segundos, [scriptblock]$condicion) {
+    for ($i = 0; $i -lt $segundos * 2; $i++) {
+        if (& $condicion) { return $true }
+        Start-Sleep -Milliseconds 500
+    }
+    return $false
+}
+
+# Sin -Wait: esperaría también a los programas que deja abiertos.
+function Ejecutar([string]$programa, [string[]]$argumentos) {
+    $p = Start-Process $programa -ArgumentList $argumentos -PassThru
+    $null = $p.Handle # sin esto, ExitCode queda vacío
+    if (-not $p.WaitForExit(120000)) { $p.Kill(); return 'no terminó' }
+    return $p.ExitCode
+}
+
+function Abiertos { @(Get-Process tramitesgd -ErrorAction SilentlyContinue) }
+
+function Capturar([string]$nombre) {
+    try {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        $r = [System.Windows.Forms.SystemInformation]::VirtualScreen
+        $b = [System.Drawing.Bitmap]::new($r.Width, $r.Height)
+        [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size)
+        $null = New-Item -ItemType Directory -Force $Capturas
+        $b.Save("$((Resolve-Path $Capturas).Path)\$nombre.png")
+    } catch { Write-Host "Sin captura: $_" }
+}
+
+# ---- instalar
+$codigo = Ejecutar $Instalador '/S'
+Comprobar "se instala (código $codigo)" ($codigo -eq 0)
+Comprobar 'copia el programa' (Test-Path $exe)
+if (-not (Test-Path $exe)) { exit 1 }
+Comprobar 'copia las licencias' (Test-Path "$carpeta\LICENCIAS.md")
+Comprobar 'crea el acceso del menú Inicio' (Test-Path $menu)
+$r = Get-ItemProperty $registro -ErrorAction SilentlyContinue
+Comprobar "aparece en Aplicaciones con la versión $($conf.version)" ($r.DisplayVersion -eq $conf.version)
+$orden = (Get-Item $protocolo -ErrorAction SilentlyContinue)?.GetValue('')
+Comprobar 'registra los enlaces del SGD' ($orden -eq "`"$exe`" `"%1`"")
+
+# Procesador del programa, en la cabecera del ejecutable.
+$b = [IO.File]::ReadAllBytes($exe)
+$maquina = [BitConverter]::ToUInt16($b, [BitConverter]::ToInt32($b, 0x3C) + 4)
+$esperada = if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'Arm64') { 0xAA64 } else { 0x8664 }
+Comprobar 'es para el procesador de este equipo' ($maquina -eq $esperada)
+
+# ---- abrir
+$null = Start-Process $exe -ArgumentList '--ajustes'
+$ventana = Esperar 60 { (Abiertos).MainWindowTitle -contains 'Configuración de TramiteSGD' }
+Comprobar 'abre la ventana de Configuración' $ventana
+Start-Sleep 5
+Capturar 'configuracion'
+Comprobar 'sigue abierto' ((Abiertos).Count -gt 0)
+
+# ---- actualizar con el programa abierto, como lo hace el actualizador
+$antes = (Abiertos).Id
+$codigo = Ejecutar $Instalador '/S', '/UPDATE', '/R'
+Comprobar "se actualiza estando abierto (código $codigo)" ($codigo -eq 0)
+$reabierto = Esperar 30 { @(Abiertos | Where-Object Id -NotIn $antes).Count -gt 0 }
+Comprobar 'se vuelve a abrir después de actualizar' $reabierto
+Comprobar 'cierra el programa anterior' (@(Abiertos | Where-Object Id -In $antes).Count -eq 0)
+
+# ---- desinstalar, también con el programa abierto
+$r = Get-ItemProperty $registro -ErrorAction SilentlyContinue
+Comprobar 'registra cómo desinstalarse' ($r.QuietUninstallString -eq "`"$exe`" --desinstalar --silencio")
+$codigo = Ejecutar $exe '--desinstalar', '--silencio'
+Comprobar "se desinstala (código $codigo)" ($codigo -eq 0)
+Comprobar 'cierra el programa' (Esperar 10 { (Abiertos).Count -eq 0 })
+foreach ($resto in @($carpeta, $menu, $registro, 'HKCU:\Software\Classes\tramitedoc') + $datos) {
+    Comprobar "no deja $resto" (-not (Test-Path $resto))
+}
+$temporales = Esperar 40 { -not (Test-Path "$env:TEMP\TramiteSGD-*") }
+Comprobar 'no deja carpetas temporales' $temporales
+
+if ($script:fallas) { Write-Host "::error::Fallaron $($script:fallas) comprobaciones en Windows."; exit 1 }

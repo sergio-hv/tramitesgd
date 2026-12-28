@@ -1,0 +1,108 @@
+#!/bin/bash
+# Instala TramiteSGD desde el DMG, lo abre y lo cierra.
+#
+#     app/macos/probar-dmg.sh <TramiteSGD.dmg> <carpeta para las capturas> [actualización .app.tar.gz]
+#
+# Copia la aplicación en /Applications: está pensado para las máquinas de GitHub.
+set -uo pipefail
+
+DMG=$1
+CAPTURAS=$2
+ACTUALIZACION=${3:-}
+CONF="$(cd "$(dirname "$0")/.." && pwd)/tauri.conf.json"
+APP=/Applications/TramiteSGD.app
+TEMPORAL=$(mktemp -d)
+fallas=0
+
+comprobar() { # descripción, orden…
+  local que=$1
+  shift
+  if "$@" >"$TEMPORAL/salida.txt" 2>&1; then
+    echo "bien   $que"
+  else
+    echo "FALLA  $que"
+    tail -20 "$TEMPORAL/salida.txt"
+    fallas=$((fallas + 1))
+  fi
+}
+dato() { plutil -extract "$1" raw -o - "$2"; }
+esperar() { # segundos, orden…
+  local n=$1
+  shift
+  for _ in $(seq "$n"); do
+    "$@" && return 0
+    sleep 1
+  done
+  return 1
+}
+dos_procesadores() { [ "$(lipo -archs "$1" | tr ' ' '\n' | sort | xargs)" = "arm64 x86_64" ]; }
+igual() { [ "$1" = "$2" ] || { echo "“$1” no es “$2”"; return 1; }; }
+abierto() { pgrep -xq "$PROGRAMA"; }
+cerrado() { ! abierto; }
+
+# Ventana normal de la aplicación visible en pantalla. No lee su título ni su contenido:
+# para eso haría falta el permiso de grabar la pantalla.
+cat > "$TEMPORAL/ventana.swift" <<'S'
+import CoreGraphics
+import Foundation
+let id = Int32(CommandLine.arguments[1])!
+let lista = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+let hay = lista.contains { v in
+    let marco = v[kCGWindowBounds as String] as? [String: Double] ?? [:]
+    return (v[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == id
+        && (v[kCGWindowLayer as String] as? NSNumber)?.intValue == 0
+        && (marco["Height"] ?? 0) > 200
+}
+exit(hay ? 0 : 1)
+S
+ventana() {
+  local id
+  id=$(pgrep -x "$PROGRAMA" | head -1)
+  [ -n "$id" ] && "$TEMPORAL/ventana" "$id"
+}
+
+# ---- instalar
+comprobar "se abre el disco" hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$TEMPORAL/disco"
+comprobar "tiene el acceso a Aplicaciones" test -L "$TEMPORAL/disco/Aplicaciones"
+rm -rf "$APP"
+comprobar "se copia a Aplicaciones" ditto "$TEMPORAL/disco/TramiteSGD.app" "$APP"
+hdiutil detach "$TEMPORAL/disco" >/dev/null 2>&1
+[ -d "$APP" ] || exit 1
+PROGRAMA=$(dato CFBundleExecutable "$APP/Contents/Info.plist")
+VERSION=$(dato version "$CONF")
+comprobar "la firma es válida" codesign --verify --deep --strict --verbose=2 "$APP"
+comprobar "es la versión $VERSION" igual "$(dato CFBundleShortVersionString "$APP/Contents/Info.plist")" "$VERSION"
+comprobar "sirve para Apple e Intel" dos_procesadores "$APP/Contents/MacOS/$PROGRAMA"
+
+# La copia que descarga el actualizador debe ser la misma aplicación.
+if [ -n "$ACTUALIZACION" ]; then
+  mkdir "$TEMPORAL/actualizacion"
+  comprobar "se abre la copia del actualizador" tar xzf "$ACTUALIZACION" -C "$TEMPORAL/actualizacion"
+  comprobar "su firma es válida" codesign --verify --deep --strict --verbose=2 "$TEMPORAL/actualizacion/TramiteSGD.app"
+  comprobar "es la misma aplicación" diff -r "$TEMPORAL/actualizacion/TramiteSGD.app" "$APP"
+fi
+
+# ---- abrir y cerrar
+comprobar "se prepara la comprobación de ventanas" swiftc -o "$TEMPORAL/ventana" "$TEMPORAL/ventana.swift"
+comprobar "se abre" open "$APP" --args --ajustes
+comprobar "muestra una ventana" esperar 60 ventana
+sleep 5
+mkdir -p "$CAPTURAS"
+screencapture -x "$CAPTURAS/configuracion.png" || true
+comprobar "sigue abierto" abierto
+"$APP/Contents/MacOS/$PROGRAMA" --salir >/dev/null 2>&1 &
+comprobar "se cierra" esperar 15 cerrado
+
+# Si se cerró por un error, el sistema dejó un informe.
+for f in "$HOME/Library/Logs/DiagnosticReports/$PROGRAMA"*; do
+  [ -e "$f" ] || continue
+  echo "FALLA  informe de error: $(basename "$f")"
+  head -c 6000 "$f"
+  fallas=$((fallas + 1))
+done
+pkill -x "$PROGRAMA"
+rm -rf "$TEMPORAL"
+if [ "$fallas" -gt 0 ]; then
+  echo "::error::Fallaron $fallas comprobaciones en macOS."
+  exit 1
+fi

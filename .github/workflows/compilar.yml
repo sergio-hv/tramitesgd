@@ -291,15 +291,131 @@ jobs:
           if-no-files-found: error
           path: salida/*.ipa
 
+  # Las comprobaciones que siguen usan los paquetes ya hechos, en equipos limpios. Solo
+  # informan: si una falla, la versión puede publicarse igual. La única que lo impide es
+  # “firmas”, porque sin ellas las aplicaciones instaladas no se actualizarían.
+  firmas:
+    if: ${{ !cancelled() }}
+    needs: escritorio
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          path: artefactos
+          pattern: TramiteSGD-*
+      - name: Comprobar las firmas del actualizador
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q minisign
+          herramientas/comprobar-firmas.sh artefactos
+
+  probar-escritorio:
+    if: ${{ !cancelled() }}
+    needs: escritorio
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sistema: windows-latest
+            destino: x86_64-pc-windows-msvc
+          - sistema: windows-11-arm
+            destino: aarch64-pc-windows-msvc
+          - sistema: macos-latest
+            destino: universal-apple-darwin
+          - sistema: macos-15-intel
+            destino: universal-apple-darwin
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: TramiteSGD-${{ matrix.destino }}
+          path: paquete
+      - name: Instalar, abrir, actualizar y desinstalar
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: app/windows/probar-instalador.ps1 (Get-ChildItem paquete -Recurse -Filter *.exe).FullName capturas
+      - name: Instalar, abrir y cerrar
+        if: runner.os == 'macOS'
+        run: |
+          app/macos/probar-dmg.sh "$(find paquete -name '*.dmg')" capturas \
+            "$(find paquete -name '*.app.tar.gz')"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Capturas-${{ matrix.sistema }}
+          if-no-files-found: ignore
+          path: capturas
+
+  probar-android:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: TramiteSGD-android
+          path: paquete
+      - name: Permitir la aceleración del emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Instalar y abrir en un emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          # Las imágenes de Google traducen el código ARM, el único que lleva el APK.
+          target: google_apis
+          arch: x86_64
+          script: android/herramientas/probar-apk.sh paquete/*.apk capturas
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Capturas-android
+          if-no-files-found: ignore
+          path: capturas
+
+  probar-ios:
+    # El .ipa solo funciona en un iPhone: para el simulador se compila aparte.
+    needs: ios
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim
+      - name: Compilar para el simulador
+        run: |
+          xcodebuild build \
+            -project ios/TramiteSGD.xcodeproj -target TramiteSGD \
+            -configuration Release -sdk iphonesimulator ARCHS=arm64 \
+            SYMROOT="$RUNNER_TEMP/ios/productos" OBJROOT="$RUNNER_TEMP/ios/intermedios" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Instalar y abrir en un simulador
+        run: ios/herramientas/probar-simulador.sh "$RUNNER_TEMP/ios/productos/Release-iphonesimulator/TramiteSGD.app" capturas
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Capturas-ios
+          if-no-files-found: ignore
+          path: capturas
+
   publicar:
     # Si se desmarcó iOS, se publica sin él; si se incluyó y falla, no se publica.
     if: >-
       ${{ !cancelled() && inputs.publicar
       && needs.licencias.result == 'success'
       && needs.escritorio.result == 'success'
+      && needs.firmas.result == 'success'
       && needs.android.result == 'success'
       && (needs.ios.result == 'success' || needs.ios.result == 'skipped') }}
-    needs: [licencias, escritorio, android, ios]
+    needs: [licencias, escritorio, firmas, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -311,6 +427,8 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           path: artefactos
+          # Sin las capturas de las comprobaciones.
+          pattern: TramiteSGD-*
           merge-multiple: true
       - name: Reunir y comprobar los instaladores
         env:
