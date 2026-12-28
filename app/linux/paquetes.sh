@@ -84,6 +84,8 @@ URL: $SITIO
 Packager: $AUTOR
 AutoProv: no
 Requires: libayatana-appindicator3.so.1()(64bit)
+# En openSUSE, GTK no lo exige y las ventanas quedarían sin sus íconos.
+Requires: adwaita-icon-theme
 %description
 $RESUMEN
 %install

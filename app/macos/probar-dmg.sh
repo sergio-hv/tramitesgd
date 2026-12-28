@@ -78,6 +78,14 @@ comprobar "la firma es válida" codesign --verify --deep --strict --verbose=2 "$
 comprobar "es la versión $VERSION" igual "$(dato CFBundleShortVersionString "$APP/Contents/Info.plist")" "$VERSION"
 comprobar "sirve para Apple e Intel" dos_procesadores "$APP/Contents/MacOS/$PROGRAMA"
 
+# macOS 11 no trae la biblioteca de concurrencia de Swift. El sistema no avisa si falta: el
+# programa se cierra al usarla.
+sin_concurrencia() {
+  local simbolos
+  simbolos=$(nm -mu "$1") && [ -n "$simbolos" ] && ! grep "from libswift_Concurrency" <<<"$simbolos"
+}
+comprobar "no necesita bibliotecas que macOS 11 no tiene" sin_concurrencia "$APP/Contents/MacOS/$PROGRAMA"
+
 # La copia que descarga el actualizador debe ser la misma aplicación.
 mkdir "$TEMPORAL/actualizacion"
 comprobar "se abre la copia del actualizador" tar xzf "$ACTUALIZACION" -C "$TEMPORAL/actualizacion"

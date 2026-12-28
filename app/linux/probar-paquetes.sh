@@ -30,7 +30,8 @@ for d in ubuntu:22.04 ubuntu:24.04 debian:12 debian:13; do
   probar "$d" .deb "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y"
 done
 probar fedora:latest .rpm "dnf install -y"
-probar opensuse/tumbleweed:latest .rpm "zypper --non-interactive --no-gpg-checks install"
+# El contenedor no trae ningún tipo de letra; cualquier escritorio sí.
+probar opensuse/tumbleweed:latest .rpm "zypper --non-interactive --no-gpg-checks install dejavu-fonts"
 # Arch solo publica su imagen para x64.
 if [ "$(uname -m)" = x86_64 ]; then
   probar archlinux:latest .pkg.tar.zst "pacman -Sy && pacman -U --noconfirm"

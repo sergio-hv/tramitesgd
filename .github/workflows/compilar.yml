@@ -90,7 +90,7 @@ jobs:
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Dependencias de Linux"
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
-            squashfs-tools adwaita-icon-theme \
+            squashfs-tools adwaita-icon-theme shared-mime-info \
             dpkg-dev rpm libarchive-tools zstd
       - name: Instalar tauri-cli
         run: |
@@ -508,7 +508,7 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Herramientas"
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool imagemagick
+          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool imagemagick fonts-dejavu-core
       - name: Instalar el .deb y abrir el programa
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar el .deb y abrir el programa"

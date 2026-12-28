@@ -200,6 +200,12 @@ final class ModeloAjustes: ObservableObject {
     @Published var datos = DatosAjustes()
     @Published var error: String?
 
+    /// No se crea dentro de la vista: ahí Swift le añadiría una comprobación que necesita la
+    /// biblioteca de concurrencia, y macOS 11 no la trae.
+    var hayError: Binding<Bool> {
+        Binding(get: { self.error != nil }, set: { if !$0 { self.error = nil } })
+    }
+
     /// Cambia el valor en pantalla y lo guarda. Si no se puede guardar, Rust devuelve el anterior.
     func enlace<V>(_ campo: WritableKeyPath<DatosAjustes, V>, _ clave: String) -> Binding<V> {
         Binding(
@@ -219,7 +225,7 @@ private struct VistaAjustes: View {
         formulario
             .frame(width: 560)
             .frame(minHeight: 400, idealHeight: 620, maxHeight: .infinity)
-            .alert(isPresented: Binding(get: { modelo.error != nil }, set: { if !$0 { modelo.error = nil } })) {
+            .alert(isPresented: modelo.hayError) {
                 Alert(title: Text("No se pudo guardar el cambio"), message: Text(modelo.error ?? ""),
                       dismissButton: .default(Text("Aceptar")))
             }

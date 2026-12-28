@@ -161,8 +161,21 @@ fn pintar_principal(v: &VentanaPrincipal) {
     }
 }
 
+/// Un ícono del escritorio. No todos tienen los mismos: se usa el primero que exista.
 fn icono(nombre: &str) -> gtk::Image {
-    gtk::Image::from_icon_name(Some(nombre), gtk::IconSize::Button)
+    let nombres: &[&str] = match nombre {
+        // GNOME 48 quitó emblem-system.
+        "emblem-system-symbolic" => {
+            &["emblem-system-symbolic", "applications-system-symbolic", "preferences-system-symbolic", "open-menu-symbolic"]
+        }
+        "software-update-available-symbolic" => {
+            &["software-update-available-symbolic", "view-refresh-symbolic", "emblem-synchronizing-symbolic"]
+        }
+        "document-edit-symbolic" => &["document-edit-symbolic", "text-editor-symbolic", "text-x-generic-symbolic"],
+        "help-about-symbolic" => &["help-about-symbolic", "dialog-information-symbolic"],
+        otro => &[otro],
+    };
+    gtk::Image::from_gicon(&gtk::gio::ThemedIcon::from_names(nombres), gtk::IconSize::Button)
 }
 
 /// El ícono de la aplicación, en grande.

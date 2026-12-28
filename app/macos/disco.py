@@ -7,7 +7,8 @@ alto = int(defines["alto"])  # noqa: F821
 format = "UDZO"
 files = [(app, "TramiteSGD.app")]
 symlinks = {"Aplicaciones": "/Applications"}
-hide_extensions = ["TramiteSGD.app"]
+# Sin hide_extensions: anota un dato en la aplicación que invalida su firma. macOS ya oculta
+# “.app” por su cuenta.
 
 background = fondo
 default_view = "icon-view"

@@ -53,7 +53,7 @@ if [ -n "$fuera" ]; then echo "Se tomarían del equipo:" "$fuera" >&2; exit 1; f
 
 # ---- Íconos de las ventanas: el equipo puede no tener los de GNOME.
 ORIGEN=/usr/share/icons/Adwaita
-ICONOS="folder emblem-system software-update-available view-list document-edit help-about go-next
+ICONOS="folder emblem-system software-update-available view-list document-edit help-about go-next go-previous
   window-close window-minimize window-maximize window-restore pan-down object-select dialog-information
   dialog-error dialog-warning dialog-question image-missing process-working"
 mkdir -p "$D/usr/share/icons/Adwaita"
@@ -63,6 +63,11 @@ for i in $ICONOS; do
     -exec cp -L --parents {} "$D/usr/share/icons/Adwaita/" \;)
 done
 
+# ---- Tipos de archivo: sin esta lista, GTK no reconoce sus propias imágenes y se cierra. Los
+# escritorios la traen, pero no todos los equipos.
+mkdir -p "$D/usr/share/mime"
+cp -L /usr/share/mime/mime.cache "$D/usr/share/mime/"
+
 # ---- Avisos de copyright de lo que se agregó (los demás ya los puso Tauri).
 for b in "$L"/*.so*; do
   p=$(dpkg-query -S "*/$(basename "$b")" 2>/dev/null | head -1 | cut -d: -f1 || true)
@@ -70,6 +75,10 @@ for b in "$L"/*.so*; do
     mkdir -p "$D/usr/share/doc/$p"
     cp -L "/usr/share/doc/$p/copyright" "$D/usr/share/doc/$p/"
   fi
+done
+for p in adwaita-icon-theme shared-mime-info; do
+  mkdir -p "$D/usr/share/doc/$p"
+  cp -L "/usr/share/doc/$p/copyright" "$D/usr/share/doc/$p/"
 done
 
 # ---- Arranque.

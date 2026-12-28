@@ -53,6 +53,9 @@ fn ventanas_de_macos() {
     if let Some(usr) = Path::new(&swiftc).parent().and_then(Path::parent) {
         println!("cargo:rustc-link-search=native={}", usr.join("lib/swift/macosx").display());
     }
+    // Dónde están las bibliotecas de Swift que macOS busca con “@rpath”: sin esto no las
+    // encuentra, y el programa se cierra al llamar a una de sus funciones.
+    println!("cargo:rustc-link-arg=-Wl,-rpath,/usr/lib/swift");
     // Funciones de apoyo de clang: SwiftUI consulta con ellas la versión del sistema. Rust trae
     // las suyas, pero la optimización final (LTO) las descarta porque solo las usa Swift.
     let recursos = xcrun(&["clang", "-print-resource-dir"]);

@@ -1796,7 +1796,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/dtolnay/semver>
 - Textos: [10](#texto-10), [3](#texto-3)
 
-### serde 1.0.229
+### serde 1.0.230
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
@@ -1810,7 +1810,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/dtolnay/serde-untagged>
 - Textos: [10](#texto-10), [3](#texto-3)
 
-### serde_core 1.0.229
+### serde_core 1.0.230
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
