@@ -440,7 +440,8 @@ jobs:
             destino: x86_64-pc-windows-msvc
           - sistema: windows-11-arm
             destino: aarch64-pc-windows-msvc
-          - sistema: macos-latest
+          # Una versión reciente en Apple y una anterior en Intel.
+          - sistema: macos-26
             destino: universal-apple-darwin
           - sistema: macos-15-intel
             destino: universal-apple-darwin
@@ -507,7 +508,7 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Herramientas"
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool
+          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool imagemagick
       - name: Instalar el .deb y abrir el programa
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar el .deb y abrir el programa"
@@ -517,14 +518,22 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar los paquetes en varias distribuciones"
-          app/linux/probar-paquetes.sh "$(dirname "$(find paquete -name '*.deb')")"
+          xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" \
+            app/linux/probar-paquetes.sh "$(dirname "$(find paquete -name '*.deb')")" capturas
       - name: Abrir la AppImage en varias distribuciones
         if: ${{ !cancelled() }}
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Abrir la AppImage en varias distribuciones"
           imagen=$(find paquete -name '*.AppImage')
           chmod +x "$imagen"
-          xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" app/linux/probar-appimage.sh "$imagen"
+          xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" app/linux/probar-appimage.sh "$imagen" capturas
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Capturas-${{ matrix.sistema }}
+          if-no-files-found: ignore
+          overwrite: true
+          path: capturas
       - name: Comprobar el resultado
         if: always()
         run: |
@@ -561,6 +570,7 @@ jobs:
           # Las imágenes de Google traducen el código ARM, el único que lleva el APK.
           target: google_apis
           arch: x86_64
+          profile: pixel_6
           script: herramientas/registro.sh "Instalar y abrir en un emulador" android/herramientas/probar-apk.sh paquete/*.apk capturas
       - uses: actions/upload-artifact@v6
         if: always()
@@ -746,8 +756,8 @@ jobs:
           name: Registro-publicar-intento-${{ github.run_attempt }}
           path: registro
 
-  # Los registros de todas las tareas y de todos los intentos en un solo archivo, con un
-  # resumen. Se ejecuta siempre: se publique o no, y también si algo falla o se cancela.
+  # El registro completo de cada tarea, de todos los intentos, en un solo archivo. Se ejecuta
+  # siempre: se publique o no, y también si algo falla o se cancela.
   registros:
     if: ${{ always() }}
     needs: [licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios, publicar]
@@ -765,8 +775,14 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Reunir los registros"
           herramientas/registros.sh "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" registros
-          { echo '```'; cat registros/resumen.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Además, los que guardó cada tarea: sirven aunque los de arriba no se puedan leer.
+      - uses: actions/download-artifact@v7
+        if: always()
+        with:
+          path: registros/guardados-por-cada-tarea
+          pattern: Registro-*
       - uses: actions/upload-artifact@v6
+        if: always()
         with:
           name: Registros-intento-${{ github.run_attempt }}
           path: registros

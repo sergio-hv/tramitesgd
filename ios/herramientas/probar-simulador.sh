@@ -1,6 +1,6 @@
 #!/bin/bash
-# Instala la aplicación en un simulador de iPhone, la inicia y comprueba que sigue
-# funcionando.
+# Instala la aplicación en un simulador de iPhone, la inicia y comprueba que pide la
+# dirección del SGD.
 #
 #     ios/herramientas/probar-simulador.sh <TramiteSGD.app para el simulador> <carpeta para las capturas>
 set -euo pipefail
@@ -25,19 +25,31 @@ print(max(elegidos)[3])')
 
 xcrun simctl bootstatus "$simulador" -b
 trap 'xcrun simctl shutdown "$simulador" || true' EXIT
+# Sin la presentación del teclado, que tapa la pantalla la primera vez.
+for d in com.apple.Preferences com.apple.keyboard.preferences; do
+  xcrun simctl spawn "$simulador" defaults write "$d" DidShowContinuousPathIntroduction -bool true || true
+done
 # En los Mac con procesador de Apple, también el simulador exige una firma.
 codesign --force --sign - "$APP"
 xcrun simctl install "$simulador" "$APP"
 echo "bien   se instala"
 proceso=$(xcrun simctl launch "$simulador" "$ID" | awk '{ print $NF }')
 sleep 20
-xcrun simctl io "$simulador" screenshot "$CAPTURAS/inicio.png" || true
+xcrun simctl io "$simulador" screenshot "$CAPTURAS/inicio.png"
 # Las aplicaciones del simulador son procesos de la Mac.
 if ! kill -0 "$proceso" 2>/dev/null; then
   echo "FALLA  se cerró al abrirla"
   sleep 5
-  find "$HOME/Library/Logs/DiagnosticReports" -name 'TramiteSGD*' -exec head -c 6000 {} \; || true
+  find "$HOME/Library/Logs/DiagnosticReports" -name 'TramiteSGD*' -exec cat {} \; || true
   echo "::error::iOS: la aplicación se cerró al abrirla."
   exit 1
 fi
-echo "bien   se abre y sigue funcionando"
+# Un proceso abierto puede no mostrar nada: se lee el texto de la captura.
+texto=$(swift "$(dirname "$0")/leer-imagen.swift" "$CAPTURAS/inicio.png")
+echo "Texto en pantalla:"
+echo "$texto"
+if ! grep -q "del SGD" <<<"$texto"; then
+  echo "::error::iOS: la aplicación no pide la dirección del SGD."
+  exit 1
+fi
+echo "bien   se abre, pide la dirección del SGD y sigue funcionando"

@@ -1,57 +1,45 @@
 #!/bin/bash
-# Reúne los registros de todas las tareas de una ejecución de GitHub Actions, con todos sus
-# intentos: un archivo por tarea, sin las marcas de hora ni los colores, y un resumen con los
-# resultados y los avisos.
+# Descarga el registro completo de cada tarea de una ejecución de GitHub Actions, con todos
+# sus intentos, tal como lo guarda GitHub: un archivo por tarea.
 #
 #     herramientas/registros.sh <usuario/repositorio> <número de la ejecución> <carpeta>
 #
-# Necesita gh, con permiso para leer las ejecuciones (GH_TOKEN).
+# Necesita gh y permiso para leer las ejecuciones (GH_TOKEN). Falla si no pudo leer alguno.
 set -euo pipefail
 
 REPOSITORIO=$1
 EJECUCION=$2
 CARPETA=$3
+API="https://api.github.com/repos/$REPOSITORIO/actions"
+TEMPORAL=$(mktemp -d)
+trap 'rm -rf "$TEMPORAL"' EXIT
 mkdir -p "$CARPETA"
 
-gh api --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all&per_page=100" --jq '.jobs[]' > "$CARPETA/tareas.jsonl"
-python3 - "$CARPETA" > "$CARPETA/lista.txt" <<'P'
-import json, pathlib, re, sys
-NOMBRES = {"success": "bien", "failure": "FALLA", "cancelled": "CANCELADA", "skipped": "omitida",
-           "timed_out": "TIEMPO AGOTADO", None: "en curso"}
-carpeta = pathlib.Path(sys.argv[1])
-texto = (carpeta / "tareas.jsonl").read_text("utf-8")
-decodificador, tareas, i = json.JSONDecoder(), [], 0
-while texto[i:].strip():
-    i += len(texto[i:]) - len(texto[i:].lstrip())
-    tarea, i = decodificador.raw_decode(texto, i)
-    tareas.append(tarea)
-tareas.sort(key=lambda t: t.get("run_attempt") or 1)
-resumen, intento = [], None
-for t in tareas:
-    if (t.get("run_attempt") or 1) != intento:
-        intento = t.get("run_attempt") or 1
-        resumen.append(f"\nIntento {intento}")
-    resumen.append(f"{NOMBRES.get(t['conclusion'], t['conclusion']):15}{t['name']}")
-    for paso in t.get("steps") or []:
-        if paso["conclusion"] not in ("success", "skipped", None):
-            resumen.append(f"{'':15}  - {NOMBRES.get(paso['conclusion'], paso['conclusion'])}: {paso['name']}")
-    if t["status"] == "completed" and t["conclusion"] != "skipped":
-        print(t["id"], f"{intento}-" + re.sub(r"[^\w.-]+", "-", t["name"]).strip("-"))
-(carpeta / "resumen.txt").write_text("\n".join(resumen) + "\n", "utf-8")
-P
+# Una línea por tarea terminada: identificador, número de pasos y nombre de archivo.
+gh api --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all&per_page=100" \
+  --jq '.jobs[] | select(.status == "completed" and .conclusion != "skipped")
+        | [.id, (.steps | length), "intento-\(.run_attempt)-\(.conclusion)-" + (.name | gsub("[^A-Za-z0-9_.-]+"; "-") | sub("-$"; ""))]
+        | @tsv' > "$TEMPORAL/tareas"
 
-printf '\nAvisos y errores\n' >> "$CARPETA/resumen.txt"
-while read -r id nombre; do
-  # Aquí anota GitHub por qué canceló una tarea que no llegó a empezar, que no tiene registro.
-  gh api --paginate "repos/$REPOSITORIO/check-runs/$id/annotations" \
-    --jq ".[] | \"$nombre: \(.message)\"" >> "$CARPETA/resumen.txt" 2>/dev/null \
-    || echo "$nombre: no se pudieron leer sus avisos" >> "$CARPETA/resumen.txt"
-  if gh api "repos/$REPOSITORIO/actions/jobs/$id/logs" > "$CARPETA/original" 2>/dev/null; then
-    sed -E 's/^\xEF\xBB\xBF//; s/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z //; s/\x1b\[[0-9;]*[A-Za-z]//g; s/\r$//' \
-      "$CARPETA/original" > "$CARPETA/$nombre.txt"
+faltan=0
+while IFS=$'\t' read -r id pasos nombre; do
+  # GitHub responde con otra dirección, a la que no se debe enviar la credencial: curl la
+  # quita. El registro puede tardar unos segundos en estar disponible.
+  if curl -sSfL --retry 5 --retry-all-errors --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" \
+      -o "$TEMPORAL/registro" "$API/jobs/$id/logs" 2> "$TEMPORAL/error"; then
+    mv "$TEMPORAL/registro" "$CARPETA/$nombre.txt"
+    echo "bien   $nombre ($(wc -l < "$CARPETA/$nombre.txt") líneas)"
+  elif [ "$pasos" -eq 0 ]; then
+    # No llegó a empezar: lo único que hay es el motivo que anotó GitHub.
+    gh api "repos/$REPOSITORIO/check-runs/$id/annotations" --jq '.[].message' > "$CARPETA/$nombre.txt" || true
+    echo "bien   $nombre (no llegó a empezar)"
   else
-    echo "$nombre: no tiene registro (no llegó a empezar)" >> "$CARPETA/resumen.txt"
+    echo "FALLA  $nombre: $(tail -1 "$TEMPORAL/error")"
+    faltan=$((faltan + 1))
   fi
-done < "$CARPETA/lista.txt"
-rm -f "$CARPETA/original" "$CARPETA/tareas.jsonl" "$CARPETA/lista.txt"
-cat "$CARPETA/resumen.txt"
+done < "$TEMPORAL/tareas"
+
+if [ ! -s "$TEMPORAL/tareas" ] || [ "$faltan" -gt 0 ]; then
+  echo "::error::No se pudieron descargar $faltan registros."
+  exit 1
+fi

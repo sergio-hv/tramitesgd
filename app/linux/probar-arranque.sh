@@ -14,15 +14,21 @@ for _ in $(seq 30); do
   if xdotool search --onlyvisible --name '^Configuración de TramiteSGD$' >/dev/null 2>&1; then
     sleep 2
     if kill -0 "$programa" 2>/dev/null; then
+      echo "bien   el programa se abre"
       "$1" --salir
-      echo "El programa se abre."
-      exit 0
+      for _ in $(seq 10); do
+        kill -0 "$programa" 2>/dev/null || { echo "bien   el programa se cierra"; exit 0; }
+        sleep 1
+      done
+      echo "FALLA  el programa no se cierra" >&2
+      kill "$programa"
+      exit 1
     fi
   fi
   kill -0 "$programa" 2>/dev/null || break
   sleep 1
 done
-echo "El programa no se abre:" >&2
+echo "FALLA  el programa no se abre:" >&2
 cat "$HOME/salida.txt" >&2
 kill "$programa" 2>/dev/null
 exit 1

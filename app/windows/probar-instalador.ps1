@@ -38,14 +38,53 @@ function Ejecutar([string]$programa, [string[]]$argumentos) {
 
 function Abiertos { @(Get-Process tramitesgd -ErrorAction SilentlyContinue) }
 
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -Namespace Pruebas -Name Ventanas -MemberDefinition @'
+[StructLayout(LayoutKind.Sequential)] public struct Marco { public int Izquierda, Arriba, Derecha, Abajo; }
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr ventana, out uint proceso);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr ventana);
+[DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr ventana, out Marco marco);
+[DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr ventana, IntPtr destino, uint opciones);
+'@
+
+# Cierra la bienvenida que Windows muestra en el primer inicio de sesión: ocupa toda la
+# pantalla y tapa las demás ventanas.
+function CerrarBienvenida {
+    for ($i = 0; $i -lt 5; $i++) {
+        [uint32]$id = 0
+        $null = [Pruebas.Ventanas]::GetWindowThreadProcessId([Pruebas.Ventanas]::GetForegroundWindow(), [ref]$id)
+        $p = Get-Process -Id $id -ErrorAction SilentlyContinue
+        Write-Host "Ventana activa: $($p.ProcessName) “$($p.MainWindowTitle)”"
+        if ($p.ProcessName -notmatch '^(WWAHost|CloudExperienceHost.*|WebExperienceHost.*|UserOOBEBroker|ApplicationFrameHost)$') { return }
+        Get-Process WWAHost, CloudExperienceHost*, WebExperienceHost*, UserOOBEBroker -ErrorAction SilentlyContinue |
+            Stop-Process -Force -ErrorAction SilentlyContinue
+        Start-Sleep 2
+    }
+}
+
+# Guarda la pantalla completa y, aparte, la ventana sola, aunque algo la tape.
 function Capturar([string]$nombre) {
     try {
-        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        $null = New-Item -ItemType Directory -Force $Capturas
+        $destino = (Resolve-Path $Capturas).Path
+        $ventana = @(Abiertos | Where-Object MainWindowHandle -NE 0)[0].MainWindowHandle
+        if ($ventana) {
+            $null = [Pruebas.Ventanas]::SetForegroundWindow($ventana)
+            Start-Sleep 2
+            $m = [Pruebas.Ventanas+Marco]::new()
+            $null = [Pruebas.Ventanas]::GetWindowRect($ventana, [ref]$m)
+            $b = [System.Drawing.Bitmap]::new($m.Derecha - $m.Izquierda, $m.Abajo - $m.Arriba)
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $dc = $g.GetHdc()
+            $null = [Pruebas.Ventanas]::PrintWindow($ventana, $dc, 2) # 2: incluye el contenido web
+            $g.ReleaseHdc($dc)
+            $b.Save("$destino\$nombre-ventana.png")
+        }
         $r = [System.Windows.Forms.SystemInformation]::VirtualScreen
         $b = [System.Drawing.Bitmap]::new($r.Width, $r.Height)
         [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size)
-        $null = New-Item -ItemType Directory -Force $Capturas
-        $b.Save("$((Resolve-Path $Capturas).Path)\$nombre.png")
+        $b.Save("$destino\$nombre.png")
     } catch { Write-Host "Sin captura: $_" }
 }
 
@@ -68,10 +107,12 @@ $esperada = if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq
 Comprobar 'es para el procesador de este equipo' ($maquina -eq $esperada)
 
 # ---- abrir
+CerrarBienvenida
 $null = Start-Process $exe -ArgumentList '--ajustes'
 $ventana = Esperar 60 { (Abiertos).MainWindowTitle -contains 'Configuración de TramiteSGD' }
 Comprobar 'abre la ventana de Configuración' $ventana
 Start-Sleep 5
+CerrarBienvenida
 Capturar 'configuracion'
 Comprobar 'sigue abierto' ((Abiertos).Count -gt 0)
 
@@ -83,6 +124,9 @@ $reabierto = Esperar 30 { @(Abiertos | Where-Object Id -NotIn $antes).Count -gt 
 Comprobar 'se vuelve a abrir después de actualizar' $reabierto
 Comprobar 'cierra el programa anterior' (@(Abiertos | Where-Object Id -In $antes).Count -eq 0)
 
+# El desinstalador lo borra: si algo falló, se muestra ahora.
+if ($script:fallas) { Get-ChildItem "$env:APPDATA\TramiteSGD" -Recurse -Filter *.log -ErrorAction SilentlyContinue | Get-Content }
+
 # ---- desinstalar, también con el programa abierto
 $r = Get-ItemProperty $registro -ErrorAction SilentlyContinue
 Comprobar 'registra cómo desinstalarse' ($r.QuietUninstallString -eq "`"$exe`" --desinstalar --silencio")
@@ -91,6 +135,7 @@ Comprobar "se desinstala (código $codigo)" ($codigo -eq 0)
 Comprobar 'cierra el programa' (Esperar 10 { (Abiertos).Count -eq 0 })
 foreach ($resto in @($carpeta, $menu, $registro, 'HKCU:\Software\Classes\tramitedoc') + $datos) {
     Comprobar "no deja $resto" (-not (Test-Path $resto))
+    if (Test-Path $resto) { Get-ChildItem $resto -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object FullName }
 }
 $temporales = Esperar 40 { -not (Test-Path "$env:TEMP\TramiteSGD-*") }
 Comprobar 'no deja carpetas temporales' $temporales

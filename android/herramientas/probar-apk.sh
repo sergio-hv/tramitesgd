@@ -1,6 +1,6 @@
 #!/bin/bash
 # Instala el APK en el emulador que está abierto, inicia la aplicación y comprueba que
-# sigue funcionando.
+# pide la dirección del SGD.
 #
 #     android/herramientas/probar-apk.sh <TramiteSGD.apk> <carpeta para las capturas>
 set -uo pipefail
@@ -20,7 +20,7 @@ esac
 
 fallo() {
   echo "FALLA  $1"
-  adb logcat -d -t 300 '*:E'
+  adb logcat -d
   echo "::error::Android: $1"
   exit 1
 }
@@ -43,5 +43,14 @@ proceso=$(adb shell pidof "$ID" | tr -d '\r')
 errores=$(adb logcat -d -s AndroidRuntime:E)
 if grep -q "Process: $ID" <<<"$errores"; then fallo "se cerró por un error"; fi
 visible=$(adb shell dumpsys activity activities | grep -i "resumedactivity")
-grep -q "$ID" <<<"$visible" || fallo "no está en pantalla"
-echo "bien   se abre y sigue funcionando"
+grep -q "$ID" <<<"$visible" || fallo "no está en pantalla: $visible"
+# La primera vez pide la dirección del SGD: si se lee en la pantalla, la aplicación se dibuja.
+texto=
+for _ in 1 2 3 4 5; do
+  adb shell uiautomator dump /sdcard/pantalla.xml >/dev/null 2>&1
+  texto=$(adb shell cat /sdcard/pantalla.xml 2>/dev/null)
+  grep -q "Dirección del SGD" <<<"$texto" && break
+  sleep 3
+done
+grep -q "Dirección del SGD" <<<"$texto" || { echo "$texto"; fallo "no pide la dirección del SGD"; }
+echo "bien   se abre, pide la dirección del SGD y sigue funcionando"

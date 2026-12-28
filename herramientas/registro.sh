@@ -29,7 +29,6 @@ if [ -z "${EN_REGISTRO:-}" ]; then
     while (my $linea = <STDIN>) {
       for my $s (@secretos) { $linea =~ s/\Q$s\E/***/g }
       print $linea;
-      $linea =~ s/\e\[[0-9;]*[A-Za-z]//g;
       print $archivo $linea;
     }' "$registro_carpeta/registro.txt"
   registro_codigo=${PIPESTATUS[0]}

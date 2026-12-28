@@ -21,7 +21,7 @@ comprobar() { # descripción, orden…
     echo "bien   $que"
   else
     echo "FALLA  $que"
-    tail -20 "$TEMPORAL/salida.txt"
+    cat "$TEMPORAL/salida.txt"
     fallas=$((fallas + 1))
   fi
 }
@@ -47,6 +47,10 @@ import CoreGraphics
 import Foundation
 let id = Int32(CommandLine.arguments[1])!
 let lista = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+// Todas las del programa, para el registro.
+for v in lista where (v[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == id {
+    print("Ventana: capa \(v[kCGWindowLayer as String] ?? "?"), marco \(v[kCGWindowBounds as String] ?? "?")")
+}
 let hay = lista.contains { v in
     let marco = v[kCGWindowBounds as String] as? [String: Double] ?? [:]
     return (v[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == id
@@ -91,11 +95,36 @@ comprobar "sigue abierto" abierto
 "$APP/Contents/MacOS/$PROGRAMA" --salir >/dev/null 2>&1 &
 comprobar "se cierra" esperar 15 cerrado
 
-# Si se cerró por un error, el sistema dejó un informe.
+if [ "$fallas" -gt 0 ]; then
+  # Sin este permiso, las capturas muestran el escritorio pero no las ventanas.
+  echo "======== Permiso para capturar ventanas"
+  swift -e 'import CoreGraphics; print(CGPreflightScreenCaptureAccess())'
+  echo "======== Al ejecutarlo directamente"
+  "$APP/Contents/MacOS/$PROGRAMA" --ajustes 2>&1 &
+  directo=$!
+  sleep 15
+  if kill -0 "$directo" 2>/dev/null; then
+    echo "Sigue abierto."
+    "$TEMPORAL/ventana" "$directo" || echo "Sin ventana."
+    screencapture -x "$CAPTURAS/ejecutado-directamente.png" || true
+    sample "$PROGRAMA" 2 -mayDie 2>/dev/null || true
+    kill "$directo"
+  else
+    wait "$directo"
+    echo "Se cerró con el código $?."
+  fi
+  echo "======== Registro del programa"
+  find "$HOME/Library/Application Support/TramiteSGD" -name '*.log' -exec cat {} \;
+  echo "======== Registro del sistema"
+  log show --last 5m --style compact --predicate "process == \"$PROGRAMA\""
+fi
+
+# Si se cerró por un error, el sistema deja un informe unos segundos después.
+[ "$fallas" -eq 0 ] || sleep 20
 for f in "$HOME/Library/Logs/DiagnosticReports/$PROGRAMA"*; do
   [ -e "$f" ] || continue
   echo "FALLA  informe de error: $(basename "$f")"
-  head -c 6000 "$f"
+  cat "$f"
   fallas=$((fallas + 1))
 done
 pkill -x "$PROGRAMA"

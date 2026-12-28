@@ -1,34 +1,30 @@
 #!/bin/bash
 # Instala los paquetes en contenedores de varias distribuciones y comprueba que se resuelven
-# las dependencias y que al programa no le falta ninguna biblioteca.
+# las dependencias, que no falta ninguna biblioteca y que el programa muestra su ventana.
 #
-#     app/linux/probar-paquetes.sh <carpeta con los paquetes>
-#
-# Necesita Docker.
+#     xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" \
+#       app/linux/probar-paquetes.sh <carpeta con los paquetes> <carpeta para las capturas>
 set -uo pipefail
+. "$(dirname "$0")/pantalla.sh"
 
 CARPETA=$(readlink -f "$1")
-fallas=0
-# Descarga la imagen; reintenta, porque el servidor a veces no responde.
-descargar() {
-  for _ in 1 2 3; do
-    docker pull -q "$1" >/dev/null && return 0
-    sleep 15
-  done
-  return 1
-}
-probar() { # imagen, paquete, orden de instalación
+pruebas=0
+
+probar() { # imagen, final del nombre del paquete, orden de instalación
   local archivo
+  pruebas=$((pruebas + 1))
   archivo=$(basename "$CARPETA"/*"$2")
-  descargar "$1"
-  if docker run --rm -v "$CARPETA:/p:ro" "$1" sh -c "$3 /p/$archivo && ! ldd /usr/bin/tramitesgd | grep 'not found'" > salida-prueba.txt 2>&1; then
-    echo "bien   $1"
+  if ! abrir_contenedor "$1" -v "$CARPETA:/p:ro"; then
+    resultado "Paquete $2 en $1: no se pudo crear el contenedor" 1
+  # ldd debe terminar bien: si el programa no está, tampoco dice “not found”.
+  elif ! docker exec tsgd sh -c "$3 '/p/$archivo' && b=\$(ldd /usr/bin/tramitesgd) && echo \"\$b\" && ! echo \"\$b\" | grep 'not found'" \
+      > "$CASA.txt" 2>&1; then
+    resultado "Paquete $2 en $1: no se instala o le falta una biblioteca" 1
+    cat "$CASA.txt"
   else
-    echo "FALLA  $1"
-    tail -20 salida-prueba.txt
-    fallas=$((fallas + 1))
+    probar_ventana "Paquete $2 en $1" tsgd /usr/bin/tramitesgd
   fi
-  rm -f salida-prueba.txt
+  cerrar_contenedor
 }
 for d in ubuntu:22.04 ubuntu:24.04 debian:12 debian:13; do
   probar "$d" .deb "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y"
@@ -39,4 +35,4 @@ probar opensuse/tumbleweed:latest .rpm "zypper --non-interactive --no-gpg-checks
 if [ "$(uname -m)" = x86_64 ]; then
   probar archlinux:latest .pkg.tar.zst "pacman -Sy && pacman -U --noconfirm"
 fi
-exit $((fallas > 0))
+terminar "$pruebas"
