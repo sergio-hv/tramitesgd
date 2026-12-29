@@ -3,9 +3,9 @@
 
 const invocar = (orden, args) => window.__TAURI__.core.invoke(orden, args);
 const $ = (id) => document.getElementById(id);
-/** Dónde estaba la lista y qué se eligió, para volver al mismo lugar. */
-let posicion = 0;
-let elegida;
+/** Las páginas por las que se llegó a la actual: cuál, dónde estaba y qué se eligió. */
+const anteriores = [];
+let actual = "principal";
 
 function crear(etiqueta, texto, clase = "") {
   const e = document.createElement(etiqueta);
@@ -14,54 +14,62 @@ function crear(etiqueta, texto, clase = "") {
   return e;
 }
 
+function ir(pagina) {
+  anteriores.push({ pagina: actual, posicion: document.scrollingElement.scrollTop, elegido: document.activeElement });
+  mostrar(pagina);
+  document.scrollingElement.scrollTop = 0;
+  (pagina === "detalle" ? $("texto") : $(pagina).querySelector(".volver")).focus();
+}
+
+function mostrar(pagina) {
+  $(actual).hidden = true;
+  $(pagina).hidden = false;
+  actual = pagina;
+}
+
+function volver() {
+  const { pagina, posicion, elegido } = anteriores.pop();
+  mostrar(pagina);
+  document.scrollingElement.scrollTop = posicion;
+  elegido?.focus({ preventScroll: true });
+}
+
 function fila(titulo, detalle, alElegir) {
   const b = crear("button", "", "fila");
   const t = crear("div", titulo, "texto");
   if (detalle) t.append(crear("div", detalle, "nota"));
   b.append(t);
-  b.addEventListener("click", () => {
-    posicion = document.scrollingElement.scrollTop;
-    elegida = b;
-    alElegir();
-  });
+  b.addEventListener("click", alElegir);
   return b;
 }
 
 function abrir(titulo, texto, c = {}) {
   $("titulo").textContent = titulo;
-  $("licencia").textContent = c.licencia ? "Licencia: " + c.licencia : "";
+  $("detalle_licencia").textContent = c.licencia ? "Licencia: " + c.licencia : "";
   $("autores").textContent = c.autores ? "Autores: " + c.autores : "";
   $("sitio").textContent = c.sitio || "";
-  for (const id of ["licencia", "autores", "sitio"]) $(id).hidden = !$(id).textContent;
+  for (const id of ["detalle_licencia", "autores", "sitio"]) $(id).hidden = !$(id).textContent;
   $("texto").textContent = texto;
-  $("lista").hidden = true;
-  $("detalle").hidden = false;
+  ir("detalle");
   $("texto").scrollTop = 0;
-  $("texto").focus();
-}
-
-function volver() {
-  $("detalle").hidden = true;
-  $("lista").hidden = false;
-  document.scrollingElement.scrollTop = posicion;
-  elegida?.focus({ preventScroll: true });
 }
 
 function pintar(d) {
   $("version").textContent = d.version;
-  $("codigo_fuente").textContent = d.codigo_fuente;
-  $("proyecto").append(...d.proyecto.map((p) => crear("p", p)));
+  $("codigo_fuente").dataset.direccion = d.codigo_fuente;
+  // De qué proyecto es, la licencia y, al final, los derechos de autor.
+  $("proyecto").append(...[...d.proyecto.slice(0, 1), d.licencia, ...d.proyecto.slice(1)].map((p) => crear("p", p)));
   $("inicio").append(...d.inicio.map((p) => crear("p", p)));
-  $("bloque_resumen").hidden = !d.componentes.length;
+  $("bloque_resumen").hidden = $("ir_componentes").hidden = !d.componentes.length;
   $("resumen").append(...d.resumen.map((p) => crear("li", p)));
   $("nota_resumen").textContent = d.nota_resumen;
   $("documentos").append(...d.documentos.map((x) => fila(x.titulo, "", () => abrir(x.titulo, x.texto))));
-  $("titulo_componentes").textContent = `Componentes de terceros (${d.componentes.length})`;
+  $("cuantos").textContent = $("titulo_componentes").textContent = `Componentes de terceros (${d.componentes.length})`;
   $("nota_componentes").textContent = d.nota_componentes;
   const filas = d.componentes.map((c) =>
     fila(c.nombre, c.licencia, () =>
       abrir(c.nombre, c.textos.map((i) => d.textos[i]).join("\n\n————————\n\n"), c)));
-  $("componentes").append(...filas);
+  $("lista_componentes").append(...filas);
   $("buscar").addEventListener("input", () => {
     const busca = $("buscar").value.trim().toLowerCase();
     let hay = 0;
@@ -74,17 +82,23 @@ function pintar(d) {
   });
 }
 
-$("volver").addEventListener("click", volver);
-for (const id of ["codigo_fuente", "sitio"]) {
-  $(id).addEventListener("click", (e) => {
-    e.preventDefault();
-    invocar("orden", { nombre: "abrir_sitio", args: { direccion: $(id).textContent } });
-  });
-}
-// Esc vuelve a la lista y, desde ella, cierra.
+for (const b of document.querySelectorAll(".volver")) b.addEventListener("click", volver);
+for (const id of ["licencia", "componentes"]) $("ir_" + id).addEventListener("click", () => ir(id));
+const abrirSitio = (direccion) => invocar("orden", { nombre: "abrir_sitio", args: { direccion } });
+$("codigo_fuente").addEventListener("click", () => abrirSitio($("codigo_fuente").dataset.direccion));
+$("sitio").addEventListener("click", (e) => {
+  e.preventDefault();
+  abrirSitio($("sitio").textContent);
+});
+// Esc vuelve a la página anterior y, desde la primera, cierra.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  if ($("detalle").hidden) window.__TAURI__.window.getCurrentWindow().close();
-  else volver();
+  if (anteriores.length) volver();
+  else window.__TAURI__.window.getCurrentWindow().close();
 });
-invocar("leer_licencias").then(pintar);
+invocar("leer_licencias").then(async (d) => {
+  pintar(d);
+  // La página principal se ve entera: la ventana toma su alto.
+  await document.fonts.ready;
+  invocar("orden", { nombre: "alto_licencias", args: { alto: Math.ceil($("principal").getBoundingClientRect().height) } });
+});

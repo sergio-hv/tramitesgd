@@ -11,6 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -38,13 +39,16 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * “Acerca de TramiteSGD”: la versión, el resumen, la GPL, el permiso adicional y los componentes de terceros con sus licencias.
+ * “Acerca de TramiteSGD” y las pantallas a las que lleva: la licencia y los componentes de terceros.
  * Los datos son los de nucleo/src/licencias.rs, que los saca de LICENCIAS.md.
  *
- * <p>La misma pantalla muestra la lista y, con DOCUMENTO o COMPONENTE, el texto de uno. Son
- * textos largos: se muestran como una lista de párrafos.
+ * <p>Con PAGINA muestra una de las dos listas y, con DOCUMENTO o COMPONENTE, el texto de uno.
+ * Son textos largos: se muestran como una lista de párrafos.
  */
 public final class ActividadLicencias extends AppCompatActivity {
+    private static final String PAGINA = "pagina";
+    private static final int LICENCIA = 0;
+    private static final int COMPONENTES = 1;
     private static final String DOCUMENTO = "documento";
     private static final String COMPONENTE = "componente";
 
@@ -80,6 +84,7 @@ public final class ActividadLicencias extends AppCompatActivity {
             if (datos == null) {
                 datos = new JSONObject(Nucleo.licencias(leerArchivo(), version()));
             }
+            int pagina = getIntent().getIntExtra(PAGINA, -1);
             int documento = getIntent().getIntExtra(DOCUMENTO, -1);
             int componente = getIntent().getIntExtra(COMPONENTE, -1);
             if (documento >= 0) {
@@ -90,10 +95,16 @@ public final class ActividadLicencias extends AppCompatActivity {
                 JSONObject c = datos.getJSONArray("componentes").getJSONObject(componente);
                 barra.setTitle(c.getString("nombre"));
                 adaptador.mostrar(paginaComponente(c));
-            } else {
-                adaptador.mostrar(paginaPrincipal());
+            } else if (pagina == LICENCIA) {
+                barra.setTitle(R.string.licencia);
+                adaptador.mostrar(paginaLicencia());
+            } else if (pagina == COMPONENTES) {
+                barra.setTitle(R.string.componentes);
+                adaptador.mostrar(paginaComponentes());
                 adaptador.agregar(componentes(""));
                 adaptador.alBuscar = this::buscar;
+            } else {
+                adaptador.mostrar(paginaPrincipal());
             }
         } catch (JSONException | NullPointerException e) {
             adaptador.mostrar(parrafos(new ArrayList<>(), "No se pudieron leer las licencias."));
@@ -119,12 +130,26 @@ public final class ActividadLicencias extends AppCompatActivity {
     private List<Elemento> paginaPrincipal() throws JSONException {
         List<Elemento> l = new ArrayList<>();
         l.add(new Elemento(Elemento.CABECERA, datos.getString("version")));
+        // El primero dice de qué proyecto es; los demás, los derechos de autor, van al final.
         JSONArray proyecto = datos.getJSONArray("proyecto");
-        for (int i = 0; i < proyecto.length(); i++) {
-            l.add(new Elemento(Elemento.PARRAFO, proyecto.getString(i)));
+        if (proyecto.length() > 0) {
+            l.add(new Elemento(Elemento.CENTRADO, proyecto.getString(0)));
         }
-        l.add(sitio(R.string.codigo_fuente, datos.getString("codigo_fuente")));
-        l.add(new Elemento(Elemento.TITULO, getString(R.string.licencia)));
+        l.add(new Elemento(Elemento.CENTRADO, datos.getString("licencia")));
+        l.add(fila(getString(R.string.licencia), "", PAGINA, LICENCIA));
+        int cuantos = datos.getJSONArray("componentes").length();
+        if (cuantos > 0) {
+            l.add(fila(getString(R.string.componentes_terceros, cuantos), "", PAGINA, COMPONENTES));
+        }
+        l.add(sitio(Elemento.EXTERNA, R.string.codigo_fuente, datos.getString("codigo_fuente")));
+        for (int i = 1; i < proyecto.length(); i++) {
+            l.add(new Elemento(Elemento.CENTRADO, proyecto.getString(i)));
+        }
+        return l;
+    }
+
+    private List<Elemento> paginaLicencia() throws JSONException {
+        List<Elemento> l = new ArrayList<>();
         JSONArray inicio = datos.getJSONArray("inicio");
         for (int i = 0; i < inicio.length(); i++) {
             l.add(new Elemento(Elemento.PARRAFO, inicio.getString(i)));
@@ -144,12 +169,13 @@ public final class ActividadLicencias extends AppCompatActivity {
                 l.add(fila(documentos.getJSONObject(i).getString("titulo"), "", DOCUMENTO, i));
             }
         }
-        int cuantos = datos.getJSONArray("componentes").length();
-        if (cuantos > 0) {
-            l.add(new Elemento(Elemento.TITULO, getString(R.string.componentes_terceros, cuantos)));
-            l.add(new Elemento(Elemento.NOTA, datos.getString("nota_componentes")));
-            l.add(new Elemento(Elemento.BUSQUEDA, ""));
-        }
+        return l;
+    }
+
+    private List<Elemento> paginaComponentes() throws JSONException {
+        List<Elemento> l = new ArrayList<>();
+        l.add(new Elemento(Elemento.BUSQUEDA, ""));
+        l.add(new Elemento(Elemento.NOTA, datos.getString("nota_componentes")));
         return l;
     }
 
@@ -179,7 +205,7 @@ public final class ActividadLicencias extends AppCompatActivity {
         }
         String sitio = c.getString("sitio");
         if (sitio.startsWith("https://")) {
-            l.add(sitio(R.string.abrir_sitio, sitio));
+            l.add(sitio(Elemento.ENLACE, R.string.abrir_sitio, sitio));
         }
         JSONArray textos = c.getJSONArray("textos");
         for (int i = 0; i < textos.length(); i++) {
@@ -197,15 +223,15 @@ public final class ActividadLicencias extends AppCompatActivity {
         return l;
     }
 
-    /** Una dirección que se abre en el navegador, con el aspecto de un enlace. */
-    private Elemento sitio(int titulo, String direccion) {
-        Elemento e = new Elemento(Elemento.ENLACE, getString(titulo));
+    /** Una dirección que se abre en el navegador. Solo ENLACE la muestra. */
+    private Elemento sitio(int tipo, int titulo, String direccion) {
+        Elemento e = new Elemento(tipo, getString(titulo));
         e.detalle = direccion;
         e.alTocar = () -> {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(direccion)));
             } catch (ActivityNotFoundException sinNavegador) {
-                // No hay con qué abrirlo: la dirección queda a la vista.
+                Toast.makeText(this, direccion, Toast.LENGTH_LONG).show();
             }
         };
         return e;
@@ -243,6 +269,8 @@ public final class ActividadLicencias extends AppCompatActivity {
         static final int NOTA = R.layout.nota_licencia;
         static final int FILA = R.layout.fila_componente;
         static final int ENLACE = R.layout.fila_enlace;
+        static final int EXTERNA = R.layout.fila_externa;
+        static final int CENTRADO = R.layout.centrado_acerca;
         static final int CABECERA = R.layout.cabecera_acerca;
         static final int BUSQUEDA = R.layout.busqueda_componente;
 
@@ -330,6 +358,8 @@ public final class ActividadLicencias extends AppCompatActivity {
             if (fila.detalle != null) {
                 fila.detalle.setText(e.detalle);
                 fila.detalle.setVisibility(e.detalle.isEmpty() ? View.GONE : View.VISIBLE);
+            }
+            if (e.alTocar != null) {
                 fila.itemView.setOnClickListener(v -> e.alTocar.run());
             }
         }

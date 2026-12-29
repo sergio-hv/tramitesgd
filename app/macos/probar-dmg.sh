@@ -55,7 +55,7 @@ let hay = lista.contains { v in
     let marco = v[kCGWindowBounds as String] as? [String: Double] ?? [:]
     return (v[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == id
         && (v[kCGWindowLayer as String] as? NSNumber)?.intValue == 0
-        && (marco["Height"] ?? 0) > 200
+        && (marco["Height"] ?? 0) > 120
 }
 exit(hay ? 0 : 1)
 S
@@ -102,6 +102,16 @@ sleep 5
 mkdir -p "$CAPTURAS"
 screencapture -x "$CAPTURAS/configuracion.png" || true
 comprobar "sigue abierto" abierto
+# Una captura de cada pestaña: se abre en la última que se usó.
+for p in general documentos servidores actualizaciones; do
+  "$APP/Contents/MacOS/$PROGRAMA" --salir >/dev/null 2>&1
+  esperar 15 cerrado
+  defaults write "$(dato CFBundleIdentifier "$APP/Contents/Info.plist")" pestana_configuracion "$p"
+  open "$APP" --args --ajustes
+  comprobar "abre la pestaña $p" esperar 30 ventana
+  sleep 3
+  screencapture -x "$CAPTURAS/pestana-$p.png" || true
+done
 "$APP/Contents/MacOS/$PROGRAMA" --salir >/dev/null 2>&1 &
 comprobar "se cierra" esperar 15 cerrado
 

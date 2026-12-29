@@ -15,7 +15,8 @@ configuración.
 - Las ventanas se ajustan a las pantallas pequeñas o con el texto ampliado.
 - Al abrir TramiteSGD cuando ya está abierto, se muestra su configuración o, en Linux sin
   íconos en el panel, la ventana con sus opciones.
-- La ventana “Ajustes” ahora se llama “Configuración”, como en el resto del sistema.
+- La ventana “Ajustes” ahora se llama “Configuración”, como en el resto del sistema, y se
+  divide en pestañas: General, Documentos, Servidores y Actualizaciones.
 
 ### Windows y Linux
 

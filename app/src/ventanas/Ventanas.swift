@@ -2,7 +2,7 @@
 //
 // Se compila dentro del mismo ejecutable (build.rs) y se comunica con Rust (macos.rs) por
 // las funciones `tsgd_…`: recibe los datos como JSON y pide cambios con `pedir`. Todas se
-// llaman desde el hilo principal. No guarda nada por su cuenta.
+// llaman desde el hilo principal. Solo guarda por su cuenta la última pestaña abierta.
 import AppKit
 import SwiftUI
 
@@ -12,6 +12,7 @@ struct Busqueda: Decodable, Equatable {
     var disponible = false
     var automatica = true
     var buscando = false
+    var pedida = 0
     var resultado = ""
 }
 
@@ -52,6 +53,7 @@ struct DatosLicencias: Decodable {
     }
     let version: String
     let proyecto: [String]
+    let licencia: String
     let inicio: [String]
     let codigoFuente: String
     let notaResumen: String
@@ -93,6 +95,7 @@ public func tsgdAbrirAjustes(_ datos: UnsafePointer<CChar>) {
 public func tsgdRefrescarAjustes(_ datos: UnsafePointer<CChar>) {
     if let nuevos = leer(DatosAjustes.self, datos), nuevos != ModeloAjustes.unico.datos {
         ModeloAjustes.unico.datos = nuevos
+        VentanaAjustes.unica.actualizar()
     }
 }
 
@@ -130,45 +133,193 @@ private func traerAlFrente(_ ventana: NSWindow) {
     ventana.makeKeyAndOrderFront(nil)
 }
 
-/// El alto pedido, sin pasar de lo que cabe en la pantalla entre la barra de menús y el Dock.
-/// Lo que no entra se desplaza.
-private func altoQueCabe(_ alto: CGFloat) -> CGFloat {
+/// El alto pedido para el contenido, sin pasar de lo que cabe en la pantalla entre la barra de
+/// menús y el Dock. Lo que no entra se desplaza. `cromo`: el alto de la barra de título.
+private func altoQueCabe(_ alto: CGFloat, cromo: CGFloat = 28) -> CGFloat {
     guard let pantalla = NSScreen.main else { return alto }
-    // 28 puntos de la barra de título.
-    return min(alto, pantalla.visibleFrame.height - 28)
+    return min(alto, pantalla.visibleFrame.height - cromo)
 }
 
-private final class VentanaAjustes {
+/// Las secciones de Configuración.
+enum Pestana: String, CaseIterable {
+    case general, documentos, servidores, actualizaciones
+
+    var nombre: String {
+        switch self {
+        case .general: return "General"
+        case .documentos: return "Documentos"
+        case .servidores: return "Servidores"
+        case .actualizaciones: return "Actualizaciones"
+        }
+    }
+
+    var simbolo: String {
+        switch self {
+        case .general: return "gearshape"
+        case .documentos: return "folder"
+        case .servidores: return "server.rack"
+        case .actualizaciones: return "arrow.triangle.2.circlepath"
+        }
+    }
+
+    static func disponibles(_ datos: DatosAjustes) -> [Pestana] {
+        allCases.filter { $0 != .actualizaciones || datos.actualizaciones.disponible }
+    }
+
+    /// Alto de su contenido, en puntos.
+    func alto(_ datos: DatosAjustes) -> CGFloat {
+        let fila: CGFloat = 53
+        let bordes: CGFloat = 46
+        switch self {
+        case .general, .actualizaciones:
+            return bordes + 2 * fila
+        case .documentos:
+            return bordes + (datos.carpetaPersonalizada ? 3 : 2) * fila
+        case .servidores:
+            // Con más de cuatro, la lista se desplaza.
+            let servidores = min(max(datos.servidores.count + datos.servidoresFijos.count, 1), 4)
+            return bordes + CGFloat(1 + servidores) * fila + 30
+        }
+    }
+}
+
+/// Sigue las guías de Apple para la configuración: una barra con las secciones, el título de la
+/// que se ve, el alto que necesita cada una, sin botones de minimizar ni ampliar, y se abre en
+/// la última que se usó.
+private final class VentanaAjustes: NSObject, NSToolbarDelegate {
     static let unica = VentanaAjustes()
+    private static let clave = "pestana_configuracion"
 
-    private lazy var ventana: NSWindow = {
-        let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaAjustes()))
-        v.title = "Configuración de TramiteSGD"
-        v.styleMask = [.titled, .closable, .miniaturizable]
-        v.setContentSize(NSSize(width: 560, height: altoQueCabe(620)))
+    private var ventana: NSWindow?
+    /// La última búsqueda pedida que ya se mostró.
+    private var pedida = 0
+
+    func abrir() {
+        if ventana == nil {
+            crear()
+            let ultima = UserDefaults.standard.string(forKey: Self.clave).flatMap(Pestana.init(rawValue:))
+            // Si se abre para buscar actualizaciones, ya está elegida esa.
+            elegir(ModeloAjustes.unico.pestana ?? ultima ?? .general)
+        }
+        if let v = ventana { traerAlFrente(v) }
+        // La barra puede no tener su alto definitivo hasta que se ve.
+        ajustarAlto()
+    }
+
+    /// Al cambiar los datos.
+    func actualizar() {
+        let busqueda = ModeloAjustes.unico.datos.actualizaciones
+        if busqueda.pedida != 0 && busqueda.pedida != pedida {
+            pedida = busqueda.pedida
+            elegir(.actualizaciones)
+        } else {
+            ajustarAlto()
+        }
+    }
+
+    private func crear() {
+        let vista = NSHostingController(rootView: VistaAjustes())
+        // El tamaño lo decide `ajustarAlto`, no el contenido.
+        if #available(macOS 13.0, *) { vista.sizingOptions = [] }
+        let v = VentanaConEscape(contentViewController: vista)
+        v.styleMask = [.titled, .closable]
         v.isReleasedWhenClosed = false
-        return v
-    }()
+        let barra = NSToolbar(identifier: "configuracion")
+        barra.delegate = self
+        barra.allowsUserCustomization = false
+        barra.displayMode = .iconAndLabel
+        v.toolbar = barra
+        v.toolbarStyle = .preference
+        v.setContentSize(NSSize(width: 560, height: 200))
+        ventana = v
+    }
 
-    func abrir() { traerAlFrente(ventana) }
+    private func elegir(_ pedida: Pestana) {
+        let modelo = ModeloAjustes.unico
+        let pestana = Pestana.disponibles(modelo.datos).contains(pedida) ? pedida : .general
+        modelo.pestana = pestana
+        UserDefaults.standard.set(pestana.rawValue, forKey: Self.clave)
+        guard let v = ventana else { return }
+        v.title = pestana.nombre
+        v.toolbar?.selectedItemIdentifier = NSToolbarItem.Identifier(pestana.rawValue)
+        ajustarAlto()
+    }
+
+    /// Da a la ventana el alto de la pestaña, sin mover su borde superior.
+    private func ajustarAlto() {
+        guard let v = ventana, let pestana = ModeloAjustes.unico.pestana else { return }
+        v.layoutIfNeeded()
+        let cromo = v.frame.height - v.contentLayoutRect.height
+        let alto = altoQueCabe(pestana.alto(ModeloAjustes.unico.datos), cromo: cromo) + cromo
+        guard abs(alto - v.frame.height) > 0.5 else { return }
+        let marco = NSRect(x: v.frame.minX, y: v.frame.maxY - alto, width: v.frame.width, height: alto)
+        v.setFrame(marco, display: true, animate: v.isVisible)
+    }
+
+    @objc private func pulsada(_ boton: NSToolbarItem) {
+        if let pestana = Pestana(rawValue: boton.itemIdentifier.rawValue) { elegir(pestana) }
+    }
+
+    private var identificadores: [NSToolbarItem.Identifier] {
+        Pestana.disponibles(ModeloAjustes.unico.datos).map { NSToolbarItem.Identifier($0.rawValue) }
+    }
+
+    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { identificadores }
+    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { identificadores }
+    func toolbarSelectableItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { identificadores }
+
+    func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier id: NSToolbarItem.Identifier,
+                 willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
+        guard let pestana = Pestana(rawValue: id.rawValue) else { return nil }
+        let boton = NSToolbarItem(itemIdentifier: id)
+        boton.label = pestana.nombre
+        boton.image = NSImage(systemSymbolName: pestana.simbolo, accessibilityDescription: nil)
+        boton.target = self
+        boton.action = #selector(pulsada(_:))
+        return boton
+    }
 }
 
+/// “Acerca de TramiteSGD” y las ventanas que abren sus botones.
 private final class VentanaLicencias {
     static let unica = VentanaLicencias()
 
     private var ventana: NSWindow?
+    private var paginas: [PaginaAcerca: NSWindow] = [:]
+    private var datos: DatosLicencias?
 
-    func abrir(_ datos: DatosLicencias) {
+    /// El alto es el de su contenido.
+    func abrir(_ nuevos: DatosLicencias) {
+        datos = nuevos
         let v = ventana ?? { () -> NSWindow in
-            let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaLicencias(datos: datos)))
+            let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaAcerca(datos: nuevos)))
             v.title = "Acerca de TramiteSGD"
-            v.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-            v.setContentSize(NSSize(width: 560, height: altoQueCabe(620)))
-            v.minSize = NSSize(width: 440, height: 360)
+            // Como en las demás aplicaciones, esta ventana no muestra su título.
+            v.titleVisibility = .hidden
+            v.titlebarAppearsTransparent = true
+            v.styleMask = [.titled, .closable]
             v.isReleasedWhenClosed = false
             return v
         }()
         ventana = v
+        traerAlFrente(v)
+    }
+
+    func abrir(_ pagina: PaginaAcerca) {
+        guard let datos = datos else { return }
+        let v = paginas[pagina] ?? { () -> NSWindow in
+            let vista = NSHostingController(rootView: VistaLicencias(datos: datos, pagina: pagina))
+            // El tamaño inicial es el de abajo, no el que calcula el contenido.
+            if #available(macOS 13.0, *) { vista.sizingOptions = [] }
+            let v = VentanaConEscape(contentViewController: vista)
+            v.title = pagina == .licencia ? "Licencia" : "Componentes de terceros (\(datos.componentes.count))"
+            v.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+            v.setContentSize(NSSize(width: 560, height: altoQueCabe(460)))
+            v.minSize = NSSize(width: 440, height: 300)
+            v.isReleasedWhenClosed = false
+            return v
+        }()
+        paginas[pagina] = v
         traerAlFrente(v)
     }
 }
@@ -206,6 +357,8 @@ private final class VentanaConEscape: NSWindow {
 final class ModeloAjustes: ObservableObject {
     static let unico = ModeloAjustes()
     @Published var datos = DatosAjustes()
+    /// La que se ve; `nil` hasta que se abre la ventana.
+    @Published var pestana: Pestana?
     @Published var error: String?
 
     /// No se crea dentro de la vista: ahí Swift le añadiría una comprobación que necesita la
@@ -232,7 +385,7 @@ private struct VistaAjustes: View {
     var body: some View {
         formulario
             .frame(width: 560)
-            .frame(minHeight: 400, idealHeight: 620, maxHeight: .infinity)
+            .frame(maxHeight: .infinity)
             .alert(isPresented: modelo.hayError) {
                 Alert(title: Text("No se pudo guardar el cambio"), message: Text(modelo.error ?? ""),
                       dismissButton: .default(Text("Aceptar")))
@@ -241,21 +394,33 @@ private struct VistaAjustes: View {
 
     @ViewBuilder private var formulario: some View {
         if #available(macOS 13.0, *) {
-            Form { secciones }.formStyle(.grouped)
+            Form { seccion }.formStyle(.grouped)
         } else {
-            ScrollView { Form { secciones }.padding(20) }
+            ScrollView { Form { seccion }.padding(20) }
         }
     }
 
-    @ViewBuilder private var secciones: some View {
-        Section(header: Text("General")) {
+    @ViewBuilder private var seccion: some View {
+        switch modelo.pestana ?? .general {
+        case .general: general
+        case .documentos: documentos
+        case .servidores: servidores
+        case .actualizaciones: actualizaciones
+        }
+    }
+
+    private var general: some View {
+        Section {
             Interruptor("Abrir al iniciar sesión", "TramiteSGD se abre igualmente cuando el SGD lo necesita.",
                         modelo.enlace(\.abrirAlIniciar, "abrir_al_iniciar"))
             Interruptor("Avisar cuando algo falla",
                         "Muestra una notificación si no se pudo descargar, subir o conectar.",
                         modelo.enlace(\.notificarErrores, "notificar_errores"))
         }
-        Section(header: Text("Documentos")) {
+    }
+
+    private var documentos: some View {
+        Section {
             Fila("Carpeta de documentos", datos.carpeta, esRuta: true) {
                 Button("Mostrar en Finder") { pedir("mostrar_carpeta") }
                 Button("Cambiar…") { pedir("elegir_carpeta") }
@@ -278,9 +443,13 @@ private struct VistaAjustes: View {
                 .fixedSize()
             }
         }
+    }
+
+    private var servidores: some View {
         Section(
-            header: Text("Servidores del SGD"),
             footer: Nota("Si quita un servidor, TramiteSGD volverá a preguntar la próxima vez que se conecte.")
+                // macOS 15 lo alinea a la derecha.
+                .frame(maxWidth: .infinity, alignment: .leading)
         ) {
             Interruptor("Preguntar antes de conectar con un servidor nuevo",
                         "Si lo desactiva, solo se usarán los servidores de esta lista.",
@@ -298,14 +467,15 @@ private struct VistaAjustes: View {
                 Nota("Todavía no ha aprobado ningún servidor.")
             }
         }
-        if datos.actualizaciones.disponible {
-            Section(header: Text("Actualizaciones")) {
-                Interruptor("Buscar actualizaciones automáticamente", "Al iniciar TramiteSGD y una vez al día.",
-                            modelo.enlace(\.actualizaciones.automatica, "buscar_actualizaciones"))
-                Fila("TramiteSGD \(datos.version)", datos.actualizaciones.resultado) {
-                    Button(datos.actualizaciones.buscando ? "Buscando…" : "Buscar ahora") { pedir("buscar_ahora") }
-                        .disabled(datos.actualizaciones.buscando)
-                }
+    }
+
+    private var actualizaciones: some View {
+        Section {
+            Interruptor("Buscar actualizaciones automáticamente", "Al iniciar TramiteSGD y una vez al día.",
+                        modelo.enlace(\.actualizaciones.automatica, "buscar_actualizaciones"))
+            Fila("TramiteSGD \(datos.version)", datos.actualizaciones.resultado) {
+                Button(datos.actualizaciones.buscando ? "Buscando…" : "Buscar ahora") { pedir("buscar_ahora") }
+                    .disabled(datos.actualizaciones.buscando)
             }
         }
     }
@@ -415,8 +585,46 @@ private struct PaginaLicencia {
     let texto: String
 }
 
+/// Las ventanas a las que lleva “Acerca de TramiteSGD”.
+enum PaginaAcerca {
+    case licencia, componentes
+}
+
+private struct VistaAcerca: View {
+    let datos: DatosLicencias
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable().frame(width: 96, height: 96).accessibility(hidden: true)
+            Text("TramiteSGD").font(.system(size: 20, weight: .bold)).padding(.top, 8)
+            Nota(datos.version)
+            // El primero dice de qué proyecto es; los demás, los derechos de autor, van al final.
+            ForEach(Array(datos.proyecto.prefix(1)) + [datos.licencia], id: \.self) { parrafo in
+                Text(parrafo).fixedSize(horizontal: false, vertical: true).padding(.top, 10)
+            }
+            HStack(spacing: 8) {
+                Button("Licencia…") { VentanaLicencias.unica.abrir(.licencia) }
+                if !datos.componentes.isEmpty {
+                    Button("Componentes…") { VentanaLicencias.unica.abrir(.componentes) }
+                }
+                Button("Código fuente") { pedir("abrir_sitio", ["direccion": datos.codigoFuente]) }
+            }
+            .padding(.vertical, 16)
+            ForEach(datos.proyecto.dropFirst(), id: \.self) { Nota($0) }
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 24)
+        .padding(.top, 4)
+        .padding(.bottom, 20)
+        .frame(width: 400)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
 private struct VistaLicencias: View {
     let datos: DatosLicencias
+    let pagina: PaginaAcerca
     @State private var abierta: PaginaLicencia?
     @State private var busca = ""
 
@@ -431,64 +639,50 @@ private struct VistaLicencias: View {
     var body: some View {
         // La lista se conserva debajo para volver a la misma posición.
         ZStack {
-            lista.opacity(abierta == nil ? 1 : 0).disabled(abierta != nil).accessibility(hidden: abierta != nil)
+            List {
+                if pagina == .licencia { licencia } else { componentes }
+            }
+            .opacity(abierta == nil ? 1 : 0).disabled(abierta != nil).accessibility(hidden: abierta != nil)
             if let pagina = abierta { detalle(pagina) }
         }
-        .frame(minWidth: 440, idealWidth: 560, maxWidth: .infinity, minHeight: 360, idealHeight: 620, maxHeight: .infinity)
+        .frame(minWidth: 440, idealWidth: 560, maxWidth: .infinity, minHeight: 270, idealHeight: 460, maxHeight: .infinity)
     }
 
-    private var lista: some View {
-        List {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .top, spacing: 16) {
-                    Image(nsImage: NSApp.applicationIconImage)
-                        .resizable().frame(width: 72, height: 72).accessibility(hidden: true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("TramiteSGD").font(.title)
-                        Text(datos.version).foregroundColor(.secondary)
-                        ForEach(datos.proyecto, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-                        HStack(spacing: 4) {
-                            Text("Código fuente:")
-                            EnlaceWeb(datos.codigoFuente)
-                        }
+    @ViewBuilder private var licencia: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(datos.inicio, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
+        }
+        .padding(.vertical, 4)
+        if !datos.resumen.isEmpty {
+            Section(header: Text("En resumen"), footer: Nota(datos.notaResumen)) {
+                ForEach(datos.resumen, id: \.self) { punto in
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text("•")
+                        Text(punto).fixedSize(horizontal: false, vertical: true)
                     }
-                }
-                Text("Licencia").font(.title2).padding(.top, 8)
-                ForEach(datos.inicio, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-            }
-            .padding(.vertical, 4)
-            if !datos.resumen.isEmpty {
-                Section(header: Text("En resumen"), footer: Nota(datos.notaResumen)) {
-                    ForEach(datos.resumen, id: \.self) { punto in
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text("•")
-                            Text(punto).fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                }
-            }
-            if !datos.documentos.isEmpty {
-                Section(header: Text("Textos completos")) {
-                    ForEach(datos.documentos, id: \.titulo) { d in
-                        FilaEnlace(d.titulo) { abierta = PaginaLicencia(titulo: d.titulo, texto: d.texto) }
-                    }
-                }
-            }
-            if !datos.componentes.isEmpty {
-                Section(header: Text("Componentes de terceros (\(datos.componentes.count))")) {
-                    Nota(datos.notaComponentes)
-                    TextField("Buscar un componente o una licencia", text: $busca)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                    ForEach(encontrados, id: \.nombre) { c in
-                        FilaEnlace(c.nombre, c.licencia) {
-                            let textos = c.textos.map { datos.textos[$0] }.joined(separator: "\n\n————————\n\n")
-                            abierta = PaginaLicencia(titulo: c.nombre, componente: c, texto: textos)
-                        }
-                    }
-                    if encontrados.isEmpty { Nota("Ningún componente coincide con la búsqueda.") }
                 }
             }
         }
+        if !datos.documentos.isEmpty {
+            Section(header: Text("Textos completos")) {
+                ForEach(datos.documentos, id: \.titulo) { d in
+                    FilaEnlace(d.titulo) { abierta = PaginaLicencia(titulo: d.titulo, texto: d.texto) }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var componentes: some View {
+        Nota(datos.notaComponentes)
+        TextField("Buscar un componente o una licencia", text: $busca)
+            .textFieldStyle(RoundedBorderTextFieldStyle())
+        ForEach(encontrados, id: \.nombre) { c in
+            FilaEnlace(c.nombre, c.licencia) {
+                let textos = c.textos.map { datos.textos[$0] }.joined(separator: "\n\n————————\n\n")
+                abierta = PaginaLicencia(titulo: c.nombre, componente: c, texto: textos)
+            }
+        }
+        if encontrados.isEmpty { Nota("Ningún componente coincide con la búsqueda.") }
     }
 
     private func detalle(_ pagina: PaginaLicencia) -> some View {

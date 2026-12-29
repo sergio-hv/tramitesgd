@@ -9,6 +9,8 @@ const INTERRUPTORES = ["abrir_al_iniciar", "notificar_errores", "confirmar_servi
 /** Mientras se pintan los valores, los cambios de los controles no son del usuario. */
 let pintando = false;
 let ocultarAviso;
+/** La última búsqueda pedida que ya se mostró. */
+let pedida = 0;
 
 function mostrarError(e) {
   $("aviso").textContent = "No se pudo guardar el cambio: " + e;
@@ -21,7 +23,10 @@ function pintar(a) {
   pintando = true;
   const b = a.actualizaciones;
   for (const id of INTERRUPTORES) $(id).checked = id === "buscar_actualizaciones" ? b.automatica : a[id];
-  $("actualizaciones").hidden = !b.disponible;
+  $("p_actualizaciones").hidden = !b.disponible;
+  // Al buscar desde el menú, el resultado sale en su pestaña.
+  if (b.pedida && b.pedida !== pedida) $("pestanas").activeid = "p_actualizaciones";
+  pedida = b.pedida || pedida;
   $("version_actual").textContent = "TramiteSGD " + a.version;
   $("resultado").textContent = b.resultado;
   $("buscar_ahora").textContent = b.buscando ? "Buscando…" : "Buscar ahora";

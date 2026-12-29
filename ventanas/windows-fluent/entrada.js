@@ -8,6 +8,8 @@ import "@fluentui/web-components/listbox.js";
 import "@fluentui/web-components/option.js";
 import "@fluentui/web-components/progress-bar.js";
 import "@fluentui/web-components/switch.js";
+import "@fluentui/web-components/tab.js";
+import "@fluentui/web-components/tablist.js";
 import "@fluentui/web-components/text-input.js";
 import { setTheme } from "@fluentui/web-components/theme/set-theme.js";
 import { webDarkTheme, webLightTheme } from "@fluentui/tokens";

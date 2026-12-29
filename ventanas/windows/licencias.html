@@ -8,17 +8,22 @@
   <script src="licencias.js" defer></script>
 </head>
 <body>
-  <main id="lista">
+  <main id="principal">
     <div class="cabecera">
       <img src="tramitesgd.png" alt="">
       <div>
         <h1>TramiteSGD</h1>
         <p class="nota" id="version"></p>
         <div id="proyecto"></div>
-        <p>Código fuente: <fluent-link href="#" id="codigo_fuente"></fluent-link></p>
       </div>
     </div>
-    <h2 class="grande">Licencia</h2>
+    <button class="fila" id="ir_licencia"><div class="texto">Licencia</div></button>
+    <button class="fila" id="ir_componentes" hidden><div class="texto" id="cuantos"></div></button>
+    <button class="fila externa" id="codigo_fuente"><div class="texto">Código fuente</div></button>
+  </main>
+
+  <main id="licencia" hidden>
+    <header class="subpagina"><button class="volver" aria-label="Volver"></button><h2>Licencia</h2></header>
     <div id="inicio"></div>
     <div id="bloque_resumen" hidden>
       <h2>En resumen</h2>
@@ -26,18 +31,21 @@
       <p class="nota bajo" id="nota_resumen"></p>
       <h2>Textos completos</h2>
       <div id="documentos"></div>
-      <h2 id="titulo_componentes"></h2>
-      <p class="nota" id="nota_componentes"></p>
-      <fluent-text-input type="search" id="buscar" placeholder="Buscar un componente o una licencia" aria-label="Buscar un componente o una licencia"></fluent-text-input>
-      <div id="componentes"></div>
-      <p class="nota bajo" id="nada" hidden>Ningún componente coincide con la búsqueda.</p>
     </div>
   </main>
+
+  <main id="componentes" hidden>
+    <header class="subpagina"><button class="volver" aria-label="Volver"></button><h2 id="titulo_componentes"></h2></header>
+    <p class="nota" id="nota_componentes"></p>
+    <fluent-text-input type="search" id="buscar" placeholder="Buscar un componente o una licencia" aria-label="Buscar un componente o una licencia"></fluent-text-input>
+    <div id="lista_componentes"></div>
+    <p class="nota bajo" id="nada" hidden>Ningún componente coincide con la búsqueda.</p>
+  </main>
+
   <div class="detalle_licencia" id="detalle" hidden>
     <header>
-      <fluent-button id="volver">Volver</fluent-button>
-      <h2 id="titulo"></h2>
-      <p id="licencia"></p>
+      <div class="subpagina"><button class="volver" aria-label="Volver"></button><h2 id="titulo"></h2></div>
+      <p id="detalle_licencia"></p>
       <p id="autores"></p>
       <fluent-link href="#" id="sitio"></fluent-link>
     </header>

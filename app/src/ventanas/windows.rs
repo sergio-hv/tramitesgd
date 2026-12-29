@@ -34,7 +34,7 @@ pub fn abrir_ajustes(app: &AppHandle) {
         return;
     }
     en_otro_hilo(app, |app| {
-        ventanas::abrir(app, AJUSTES, "ajustes.html", "Configuración de TramiteSGD", (620.0, 680.0), None).map(|_| ())
+        ventanas::abrir(app, AJUSTES, "ajustes.html", "Configuración de TramiteSGD", (620.0, 312.0), None).map(|_| ())
     });
 }
 
@@ -43,12 +43,16 @@ pub fn refrescar_ajustes(app: &AppHandle) {
     let _ = app.emit_to(AJUSTES, "ajustes", ajustes::leer(app));
 }
 
+/// Tamaño inicial de “Acerca de TramiteSGD”. La página pide luego el alto justo para verse
+/// entera, que depende de la letra y del tamaño del texto.
+const ACERCA_DE: (f64, f64) = (560.0, 414.0);
+
 pub fn abrir_licencias(app: &AppHandle) {
     if al_frente(app, LICENCIAS) {
         return;
     }
     en_otro_hilo(app, |app| {
-        ventanas::abrir(app, LICENCIAS, "licencias.html", "Acerca de TramiteSGD", (620.0, 680.0), None).map(|_| ())
+        ventanas::abrir(app, LICENCIAS, "licencias.html", "Acerca de TramiteSGD", ACERCA_DE, None).map(|_| ())
     });
 }
 
@@ -111,6 +115,13 @@ pub fn leer_actualizacion(app: AppHandle) -> Option<Paso> {
 #[tauri::command]
 pub async fn orden(app: AppHandle, nombre: String, args: Option<serde_json::Value>) -> Result<Ajustes, String> {
     tauri::async_runtime::spawn_blocking(move || {
+        if nombre == "alto_licencias" {
+            let alto = args.as_ref().and_then(|a| a["alto"].as_f64());
+            if let (Some(alto), Some(v)) = (alto, app.get_webview_window(LICENCIAS)) {
+                ventanas::fijar_tamano(&v, (ACERCA_DE.0, alto.clamp(200.0, 900.0)));
+            }
+            return Ok(ajustes::leer(&app));
+        }
         ajustes::ejecutar(&app, &nombre, &args.unwrap_or_default())?;
         Ok(ajustes::leer(&app))
     })

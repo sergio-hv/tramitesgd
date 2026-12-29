@@ -20,6 +20,10 @@ const ESTILO: &str = "
 .tsgd-punto { min-width: 10px; min-height: 10px; border-radius: 5px; background: alpha(@theme_fg_color, .35); }
 .tsgd-punto.conectado { background: #2a7de1; }
 .tsgd-enlace { padding: 0; }
+.tsgd-version {
+  padding: 3px 14px; border-radius: 14px; font-weight: bold;
+  color: mix(@theme_selected_bg_color, @theme_fg_color, .4); background: alpha(@theme_selected_bg_color, .15);
+}
 .tsgd-titulo { font-size: 160%; font-weight: bold; }
 .tsgd-subtitulo { font-size: 130%; font-weight: bold; }
 ";
@@ -36,7 +40,11 @@ struct VentanaPrincipal {
 
 struct VentanaAjustes {
     ventana: gtk::Window,
-    contenido: gtk::Box,
+    pila: gtk::Stack,
+    /// Una por pestaña, en el orden de `PESTANAS`.
+    paginas: Vec<gtk::Box>,
+    /// La última búsqueda pedida que ya se mostró.
+    pedida: Cell<u64>,
     error: gtk::InfoBar,
     texto_error: gtk::Label,
     /// Lo pintado, sin los interruptores: esos ya muestran lo que el usuario eligió.
@@ -187,11 +195,11 @@ fn icono(nombre: &str) -> gtk::Image {
 }
 
 /// El ícono de la aplicación, en grande.
-fn icono_aplicacion(ventana: &gtk::Window) -> Option<gtk::Image> {
+fn icono_aplicacion(ventana: &gtk::Window, lado: i32) -> Option<gtk::Image> {
     let escala = ventana.scale_factor();
     let s = gtk::gdk_pixbuf::Pixbuf::from_read(std::io::Cursor::new(include_bytes!("../../icons/128x128.png")))
         .ok()?
-        .scale_simple(64 * escala, 64 * escala, gtk::gdk_pixbuf::InterpType::Bilinear)?
+        .scale_simple(lado * escala, lado * escala, gtk::gdk_pixbuf::InterpType::Bilinear)?
         .create_surface(escala, None::<&gtk::gdk::Window>)?;
     let imagen = gtk::Image::from_surface(Some(&s));
     imagen.set_valign(gtk::Align::Start);
@@ -227,7 +235,7 @@ fn crear_principal(app: &AppHandle) -> VentanaPrincipal {
     todo.set_width_request(440);
 
     let arriba = gtk::Box::new(gtk::Orientation::Horizontal, 16);
-    if let Some(imagen) = icono_aplicacion(&ventana) {
+    if let Some(imagen) = icono_aplicacion(&ventana, 64) {
         arriba.add(&imagen);
     }
     let textos = gtk::Box::new(gtk::Orientation::Vertical, 4);
@@ -297,7 +305,7 @@ pub fn abrir_ajustes(app: &AppHandle) {
     en_principal(app, |app| {
         let abierta = AJUSTES.with(|a| a.borrow().clone());
         let v = abierta.unwrap_or_else(|| {
-            let v = Rc::new(crear_ajustes());
+            let v = Rc::new(crear_ajustes(ajustes::leer(app).actualizaciones.disponible));
             AJUSTES.with(|a| *a.borrow_mut() = Some(v.clone()));
             v
         });
@@ -326,8 +334,10 @@ pub fn mostrar_error(app: &AppHandle, texto: String) {
     });
 }
 
-fn crear_ajustes() -> VentanaAjustes {
-    let ventana = ventana("Configuración de TramiteSGD", 600, 690);
+const PESTANAS: [&str; 4] = ["General", "Documentos", "Servidores", "Actualizaciones"];
+
+fn crear_ajustes(con_actualizaciones: bool) -> VentanaAjustes {
+    let ventana = ventana("Configuración de TramiteSGD", 600, 218);
     let todo = gtk::Box::new(gtk::Orientation::Vertical, 0);
 
     let error = gtk::InfoBar::new();
@@ -339,15 +349,30 @@ fn crear_ajustes() -> VentanaAjustes {
     error.set_no_show_all(true);
     error.connect_response(|b, _| b.hide());
 
-    let (desplazable, contenido) = pagina();
+    // Las pestañas van en la barra de título, en lugar del nombre, como en GNOME.
+    let pila = gtk::Stack::new();
+    let paginas = PESTANAS[..if con_actualizaciones { 4 } else { 3 }]
+        .iter()
+        .map(|nombre| {
+            let (desplazable, contenido) = pagina();
+            pila.add_titled(&desplazable, nombre, nombre);
+            contenido
+        })
+        .collect();
+    let selector = gtk::StackSwitcher::new();
+    selector.set_stack(Some(&pila));
+    selector.show();
+    if let Some(barra) = ventana.titlebar().and_then(|b| b.downcast::<gtk::HeaderBar>().ok()) {
+        barra.set_custom_title(Some(&selector));
+    }
 
     todo.pack_start(&error, false, false, 0);
-    todo.pack_start(&desplazable, true, true, 0);
+    todo.pack_start(&pila, true, true, 0);
     ventana.add(&todo);
     todo.show_all();
     ventana.connect_destroy(|_| AJUSTES.with(|a| *a.borrow_mut() = None));
     cerrar_con_escape(&ventana, |v| v.close());
-    VentanaAjustes { ventana, contenido, error, texto_error, pintado: RefCell::default() }
+    VentanaAjustes { ventana, pila, paginas, pedida: Cell::new(0), error, texto_error, pintado: RefCell::default() }
 }
 
 fn cerrar_con_escape(v: &gtk::Window, accion: impl Fn(&gtk::Window) + 'static) {
@@ -362,12 +387,14 @@ fn cerrar_con_escape(v: &gtk::Window, accion: impl Fn(&gtk::Window) + 'static) {
 
 /// Un grupo con título cuyas filas están en una tarjeta.
 fn grupo(donde: &gtk::Box, titulo: &str) -> gtk::Box {
-    let t = etiqueta(titulo);
-    clase(&t, "tsgd-grupo");
-    t.set_margin_top(12);
+    if !titulo.is_empty() {
+        let t = etiqueta(titulo);
+        clase(&t, "tsgd-grupo");
+        t.set_margin_top(12);
+        donde.add(&t);
+    }
     let tarjeta = gtk::Box::new(gtk::Orientation::Vertical, 0);
     clase(&tarjeta, "tsgd-tarjeta");
-    donde.add(&t);
     donde.add(&tarjeta);
     tarjeta
 }
@@ -419,17 +446,19 @@ fn pedir(app: &AppHandle, orden: &'static str) -> impl Fn() + 'static {
 /// la posición al pulsar uno.
 fn pintar_ajustes(app: &AppHandle, v: &VentanaAjustes, a: &Ajustes, todo: bool) {
     let b = &a.actualizaciones;
+    if b.pedida != 0 && v.pedida.replace(b.pedida) != b.pedida {
+        v.pila.set_visible_child_name(PESTANAS[3]);
+    }
     let actual = json!([a.carpeta, a.al_firmar, a.servidores, a.servidores_fijos, b.buscando, b.resultado]).to_string();
     if v.pintado.replace(actual.clone()) == actual && !todo {
         return;
     }
-    let c = &v.contenido;
-    for hijo in c.children() {
+    for hijo in v.paginas.iter().flat_map(|c| c.children()) {
         // `destroy` y no `remove`: los controles guardan una copia de la aplicación.
         unsafe { hijo.destroy() };
     }
 
-    let g = grupo(c, "General");
+    let g = grupo(&v.paginas[0], "");
     let t = "Abrir al iniciar sesión";
     fila(&g, t, "TramiteSGD se abre igualmente cuando el SGD lo necesita.",
         &[&interruptor(app, "abrir_al_iniciar", t, a.abrir_al_iniciar)]);
@@ -437,7 +466,7 @@ fn pintar_ajustes(app: &AppHandle, v: &VentanaAjustes, a: &Ajustes, todo: bool) 
     fila(&g, t, "Muestra una notificación si no se pudo descargar, subir o conectar.",
         &[&interruptor(app, "notificar_errores", t, a.notificar_errores)]);
 
-    let g = grupo(c, "Documentos");
+    let g = grupo(&v.paginas[1], "");
     let ruta = fila(&g, "Carpeta de documentos", &a.carpeta, &[
         boton("Mostrar", pedir(app, "mostrar_carpeta")).upcast_ref(),
         boton("Cambiar…", pedir(app, "elegir_carpeta")).upcast_ref(),
@@ -465,7 +494,7 @@ fn pintar_ajustes(app: &AppHandle, v: &VentanaAjustes, a: &Ajustes, todo: bool) 
     });
     fila(&g, "Al pulsar “Firmar” en el SGD", "El SGD genera el PDF y TramiteSGD lo descarga.", &[lista.upcast_ref()]);
 
-    let g = grupo(c, "Servidores del SGD");
+    let g = grupo(&v.paginas[2], "");
     let t = "Preguntar antes de conectar con un servidor nuevo";
     fila(&g, t, "Si lo desactiva, solo se usarán los servidores de esta lista.",
         &[&interruptor(app, "confirmar_servidores_nuevos", t, a.confirmar_servidores_nuevos)]);
@@ -482,10 +511,10 @@ fn pintar_ajustes(app: &AppHandle, v: &VentanaAjustes, a: &Ajustes, todo: bool) 
     if a.servidores.is_empty() && a.servidores_fijos.is_empty() {
         fila(&g, "", "Todavía no ha aprobado ningún servidor.", &[]);
     }
-    c.add(&nota("Si quita un servidor, TramiteSGD volverá a preguntar la próxima vez que se conecte."));
+    v.paginas[2].add(&nota("Si quita un servidor, TramiteSGD volverá a preguntar la próxima vez que se conecte."));
 
-    if b.disponible {
-        let g = grupo(c, "Actualizaciones");
+    if let Some(pagina) = v.paginas.get(3) {
+        let g = grupo(pagina, "");
         let t = "Buscar actualizaciones automáticamente";
         fila(&g, t, "Al iniciar TramiteSGD y una vez al día.",
             &[&interruptor(app, "buscar_actualizaciones", t, b.automatica)]);
@@ -493,7 +522,7 @@ fn pintar_ajustes(app: &AppHandle, v: &VentanaAjustes, a: &Ajustes, todo: bool) 
         buscar.set_sensitive(!b.buscando);
         fila(&g, &format!("TramiteSGD {}", a.version), &b.resultado, &[buscar.upcast_ref()]);
     }
-    c.show_all();
+    v.paginas.iter().for_each(|c| c.show_all());
 }
 
 // ----------------------------------------------------------------- Acerca de TramiteSGD
@@ -524,14 +553,24 @@ fn pagina() -> (gtk::ScrolledWindow, gtk::Box) {
 
 /// Una fila que lleva a otra página.
 fn enlace_a(titulo: &str, detalle: &str, accion: impl Fn() + 'static) -> gtk::Button {
+    fila_con_icono(titulo, detalle, &icono("go-next-symbolic"), accion)
+}
+
+fn fila_con_icono(
+    titulo: &str,
+    detalle: &str,
+    imagen: &impl IsA<gtk::Widget>,
+    accion: impl Fn() + 'static,
+) -> gtk::Button {
     let textos = gtk::Box::new(gtk::Orientation::Vertical, 2);
+    textos.set_valign(gtk::Align::Center);
     textos.add(&etiqueta(titulo));
     if !detalle.is_empty() {
         textos.add(&nota(detalle));
     }
     let contenido = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     contenido.pack_start(&textos, true, true, 0);
-    contenido.pack_end(&icono("go-next-symbolic"), false, false, 0);
+    contenido.pack_end(imagen, false, false, 0);
     let b = gtk::Button::new();
     clase(&b, "tsgd-opcion");
     b.add(&contenido);
@@ -539,73 +578,181 @@ fn enlace_a(titulo: &str, detalle: &str, accion: impl Fn() + 'static) -> gtk::Bu
     b
 }
 
-fn crear_licencias(app: &AppHandle, datos: Licencias) -> gtk::Window {
-    let v = ventana("Acerca de TramiteSGD", 620, 690);
-    let datos = Rc::new(datos);
-    let paginas = gtk::Stack::new();
-    paginas.set_transition_type(gtk::StackTransitionType::SlideLeftRight);
-    let (lista, contenido) = pagina();
-    paginas.add_named(&lista, "lista");
+/// Se abre en el navegador: un cuadro con una flecha que sale. Los temas de GTK 3 no lo traen.
+fn icono_externo() -> gtk::DrawingArea {
+    let a = gtk::DrawingArea::new();
+    a.set_size_request(16, 16);
+    a.set_valign(gtk::Align::Center);
+    a.connect_draw(|a, c| {
+        let color = a.style_context().color(a.state_flags());
+        c.set_source_rgba(color.red(), color.green(), color.blue(), color.alpha());
+        c.set_line_width(1.6);
+        for linea in [
+            &[(7.0, 3.5), (2.5, 3.5), (2.5, 13.5), (12.5, 13.5), (12.5, 9.0)][..],
+            &[(9.5, 2.0), (14.0, 2.0), (14.0, 6.5)],
+            &[(14.0, 2.0), (7.5, 8.5)],
+        ] {
+            c.new_sub_path();
+            linea.iter().for_each(|&(x, y)| c.line_to(x, y));
+        }
+        let _ = c.stroke();
+        gtk::glib::Propagation::Proceed
+    });
+    a
+}
 
-    let barra = v.titlebar().and_then(|b| b.downcast::<gtk::HeaderBar>().ok());
+fn centrada(texto: &str) -> gtk::Label {
+    let l = etiqueta(texto);
+    l.set_xalign(0.5);
+    l.set_justify(gtk::Justification::Center);
+    l
+}
+
+/// Las páginas de “Acerca de TramiteSGD”. Cada una se abre desde otra, a la que se vuelve.
+#[derive(Clone)]
+struct Paginas {
+    pila: gtk::Stack,
+    barra: Option<gtk::HeaderBar>,
+    volver: gtk::Button,
+    /// Nombre y título de las anteriores a la que se ve.
+    anteriores: Rc<RefCell<Vec<(String, String)>>>,
+}
+
+impl Paginas {
+    fn titulo(&self) -> String {
+        self.barra.as_ref().and_then(|b| b.title()).map(Into::into).unwrap_or_default()
+    }
+
+    fn ir(&self, nombre: &str, titulo: &str) {
+        let actual = self.pila.visible_child_name().map(Into::into).unwrap_or_default();
+        self.anteriores.borrow_mut().push((actual, self.titulo()));
+        self.ver(nombre, titulo, gtk::StackTransitionType::SlideLeft);
+    }
+
+    /// `false` si ya es la primera.
+    fn regresar(&self) -> bool {
+        let anterior = self.anteriores.borrow_mut().pop();
+        if let Some((nombre, titulo)) = &anterior {
+            self.ver(nombre, titulo, gtk::StackTransitionType::SlideRight);
+        }
+        anterior.is_some()
+    }
+
+    fn ver(&self, nombre: &str, titulo: &str, transicion: gtk::StackTransitionType) {
+        self.pila.set_visible_child_full(nombre, transicion);
+        self.volver.set_visible(!self.anteriores.borrow().is_empty());
+        if let Some(b) = &self.barra {
+            b.set_title(Some(titulo));
+        }
+    }
+
+    /// Un documento o un componente. Se crea en el momento.
+    fn detalle(&self, titulo: &str, contenido: &impl IsA<gtk::Widget>) {
+        if let Some(anterior) = self.pila.child_by_name("detalle") {
+            self.pila.remove(&anterior);
+        }
+        contenido.show_all();
+        self.pila.add_named(contenido, "detalle");
+        self.ir("detalle", titulo);
+    }
+}
+
+fn crear_licencias(app: &AppHandle, datos: Licencias) -> gtk::Window {
+    const ANCHO: i32 = 460;
+    let v = ventana("Acerca de TramiteSGD", ANCHO, 520);
+    let datos = Rc::new(datos);
     let volver = gtk::Button::from_icon_name(Some("go-previous-symbolic"), gtk::IconSize::Button);
     volver.set_tooltip_text(Some("Volver"));
     volver.set_no_show_all(true);
-    if let Some(b) = &barra {
-        b.pack_start(&volver);
-    }
-
-    // Muestra la página de un documento o de un componente, que se crea en el momento.
-    let abrir = {
-        let (paginas, barra, volver) = (paginas.clone(), barra.clone(), volver.clone());
-        Rc::new(move |titulo: &str, detalle: gtk::Widget| {
-            if let Some(anterior) = paginas.child_by_name("detalle") {
-                paginas.remove(&anterior);
-            }
-            detalle.show_all();
-            paginas.add_named(&detalle, "detalle");
-            paginas.set_visible_child_name("detalle");
-            volver.show();
-            if let Some(b) = &barra {
-                b.set_title(Some(titulo));
-            }
-        })
+    let paginas = Paginas {
+        pila: gtk::Stack::new(),
+        barra: v.titlebar().and_then(|b| b.downcast::<gtk::HeaderBar>().ok()),
+        volver,
+        anteriores: Rc::default(),
     };
-    let regresar = {
-        let (paginas, barra, volver) = (paginas.clone(), barra.clone(), volver.clone());
-        Rc::new(move || {
-            paginas.set_visible_child_name("lista");
-            volver.hide();
-            if let Some(b) = &barra {
-                b.set_title(Some("Acerca de TramiteSGD"));
-            }
-        })
-    };
-    let r = regresar.clone();
-    volver.connect_clicked(move |_| r());
-
-    let arriba = gtk::Box::new(gtk::Orientation::Horizontal, 16);
-    if let Some(imagen) = icono_aplicacion(&v) {
-        arriba.add(&imagen);
+    if let Some(b) = &paginas.barra {
+        b.pack_start(&paginas.volver);
     }
-    let textos = gtk::Box::new(gtk::Orientation::Vertical, 4);
-    let nombre = etiqueta("TramiteSGD");
+    let p = paginas.clone();
+    paginas.volver.connect_clicked(move |_| {
+        p.regresar();
+    });
+
+    let principal = pagina_acerca(app, &v, &datos, &paginas);
+    paginas.pila.add_named(&pagina_licencia(&datos, &paginas), "licencia");
+    paginas.pila.add_named(&pagina_componentes(app, &datos, &paginas), "componentes");
+    v.add(&paginas.pila);
+    paginas.pila.show_all();
+    paginas.pila.set_visible_child_name("principal");
+    // La primera página se ve entera, si cabe en la pantalla.
+    let (_, alto) = principal.preferred_height_for_width(ANCHO);
+    v.set_default_size(ANCHO, alto.min(alto_disponible()));
+
+    let cerrar = |v: &gtk::Window| {
+        LICENCIAS.with(|l| l.borrow_mut().take());
+        unsafe { v.destroy() };
+    };
+    v.connect_delete_event(move |v, _| {
+        cerrar(v);
+        gtk::glib::Propagation::Stop
+    });
+    // Esc vuelve a la página anterior y, desde la primera, cierra.
+    cerrar_con_escape(&v, move |v| {
+        if !paginas.regresar() {
+            cerrar(v);
+        }
+    });
+    v
+}
+
+fn pagina_acerca(app: &AppHandle, v: &gtk::Window, datos: &Licencias, paginas: &Paginas) -> gtk::Box {
+    let (desplazable, contenido) = pagina();
+    paginas.pila.add_named(&desplazable, "principal");
+    if let Some(imagen) = icono_aplicacion(v, 96) {
+        contenido.add(&imagen);
+    }
+    let nombre = centrada("TramiteSGD");
     clase(&nombre, "tsgd-titulo");
-    textos.add(&nombre);
-    textos.add(&nota(&datos.version));
-    for p in &datos.proyecto {
-        textos.add(&etiqueta(p));
+    contenido.add(&nombre);
+    let version = gtk::Label::new(Some(datos.version.trim_start_matches("Versión ")));
+    clase(&version, "tsgd-version");
+    version.set_halign(gtk::Align::Center);
+    version.set_margin_bottom(6);
+    contenido.add(&version);
+    // El primero dice de qué proyecto es; los demás, los derechos de autor, van al final.
+    for p in datos.proyecto.iter().take(1).chain([&datos.licencia]) {
+        contenido.add(&centrada(p));
     }
-    let codigo = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-    codigo.add(&gtk::Label::new(Some("Código fuente:")));
-    codigo.add(&enlace_web(app, &datos.codigo_fuente));
-    textos.add(&codigo);
-    arriba.pack_start(&textos, true, true, 0);
-    contenido.add(&arriba);
-    let licencia = etiqueta("Licencia");
-    clase(&licencia, "tsgd-subtitulo");
-    licencia.set_margin_top(12);
-    contenido.add(&licencia);
+
+    let g = grupo(&contenido, "");
+    g.set_margin_top(10);
+    let p = paginas.clone();
+    g.add(&enlace_a("Licencia", "", move || p.ir("licencia", "Licencia")));
+    if !datos.componentes.is_empty() {
+        g.add(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        let (p, titulo) = (paginas.clone(), titulo_componentes(datos));
+        g.add(&enlace_a(&titulo.clone(), "", move || p.ir("componentes", &titulo)));
+    }
+    g.add(&gtk::Separator::new(gtk::Orientation::Horizontal));
+    let (app, direccion) = (app.clone(), datos.codigo_fuente.clone());
+    g.add(&fila_con_icono("Código fuente", "", &icono_externo(), move || {
+        ajustes::pedir(&app, "abrir_sitio".into(), json!({ "direccion": direccion }))
+    }));
+    for p in datos.proyecto.iter().skip(1) {
+        let l = nota(p);
+        l.set_xalign(0.5);
+        l.set_margin_top(6);
+        contenido.add(&l);
+    }
+    contenido
+}
+
+fn titulo_componentes(datos: &Licencias) -> String {
+    format!("Componentes de terceros ({})", datos.componentes.len())
+}
+
+fn pagina_licencia(datos: &Rc<Licencias>, paginas: &Paginas) -> gtk::ScrolledWindow {
+    let (desplazable, contenido) = pagina();
     for p in &datos.inicio {
         contenido.add(&etiqueta(p));
     }
@@ -625,65 +772,51 @@ fn crear_licencias(app: &AppHandle, datos: Licencias) -> gtk::Window {
             if i > 0 {
                 g.add(&gtk::Separator::new(gtk::Orientation::Horizontal));
             }
-            let (datos, abrir) = (datos.clone(), abrir.clone());
+            let (datos, paginas) = (datos.clone(), paginas.clone());
             g.add(&enlace_a(&d.titulo, "", move || {
                 let d = &datos.documentos[i];
-                abrir(&d.titulo, texto_largo(&[&d.texto]).upcast());
+                paginas.detalle(&d.titulo, &texto_largo(&[&d.texto]));
             }));
         }
     }
-    if !datos.componentes.is_empty() {
-        let g = grupo(&contenido, &format!("Componentes de terceros ({})", datos.componentes.len()));
-        let buscar = gtk::SearchEntry::new();
-        buscar.set_placeholder_text(Some("Buscar un componente o una licencia"));
-        contenido.add(&nota(&datos.nota_componentes));
-        contenido.add(&buscar);
-        // La nota y la búsqueda van entre el título y la lista.
-        contenido.reorder_child(&g, -1);
-        let filas = gtk::ListBox::new();
-        filas.set_selection_mode(gtk::SelectionMode::None);
-        filas.set_header_func(Some(Box::new(|fila: &gtk::ListBoxRow, antes: Option<&gtk::ListBoxRow>| {
-            let raya = antes.map(|_| gtk::Separator::new(gtk::Orientation::Horizontal));
-            fila.set_header(raya.as_ref());
-        })));
-        for (i, c) in datos.componentes.iter().enumerate() {
-            let (app, datos, abrir) = (app.clone(), datos.clone(), abrir.clone());
-            filas.add(&enlace_a(&c.nombre, &c.licencia, move || {
-                let c = &datos.componentes[i];
-                abrir(&c.nombre, pagina_componente(&app, &datos, i).upcast());
-            }));
-        }
-        let nada = nota("Ningún componente coincide con la búsqueda.");
-        clase(&nada, "tsgd-fila");
-        nada.show();
-        filas.set_placeholder(Some(&nada));
-        let (datos, buscar2) = (datos.clone(), buscar.clone());
-        filas.set_filter_func(Some(Box::new(move |fila: &gtk::ListBoxRow| {
-            let busca = buscar2.text().trim().to_lowercase();
-            datos.componentes.get(fila.index() as usize).is_none_or(|c| {
-                c.nombre.to_lowercase().contains(&busca) || c.licencia.to_lowercase().contains(&busca)
-            })
-        })));
-        let filas2 = filas.clone();
-        buscar.connect_search_changed(move |_| filas2.invalidate_filter());
-        g.add(&filas);
-    }
+    desplazable
+}
 
-    v.add(&paginas);
-    paginas.show_all();
-    let cerrar = |v: &gtk::Window| {
-        LICENCIAS.with(|l| l.borrow_mut().take());
-        unsafe { v.destroy() };
-    };
-    v.connect_delete_event(move |v, _| {
-        cerrar(v);
-        gtk::glib::Propagation::Stop
-    });
-    // Esc vuelve a la lista y, desde ella, cierra.
-    cerrar_con_escape(&v, move |v| {
-        if paginas.visible_child_name().as_deref() == Some("detalle") { regresar() } else { cerrar(v) }
-    });
-    v
+fn pagina_componentes(app: &AppHandle, datos: &Rc<Licencias>, paginas: &Paginas) -> gtk::ScrolledWindow {
+    let (desplazable, contenido) = pagina();
+    contenido.add(&nota(&datos.nota_componentes));
+    let buscar = gtk::SearchEntry::new();
+    buscar.set_placeholder_text(Some("Buscar un componente o una licencia"));
+    buscar.set_margin_bottom(6);
+    contenido.add(&buscar);
+    let g = grupo(&contenido, "");
+    let filas = gtk::ListBox::new();
+    filas.set_selection_mode(gtk::SelectionMode::None);
+    filas.set_header_func(Some(Box::new(|fila: &gtk::ListBoxRow, antes: Option<&gtk::ListBoxRow>| {
+        let raya = antes.map(|_| gtk::Separator::new(gtk::Orientation::Horizontal));
+        fila.set_header(raya.as_ref());
+    })));
+    for (i, c) in datos.componentes.iter().enumerate() {
+        let (app, datos, paginas) = (app.clone(), datos.clone(), paginas.clone());
+        filas.add(&enlace_a(&c.nombre, &c.licencia, move || {
+            paginas.detalle(&datos.componentes[i].nombre, &pagina_componente(&app, &datos, i));
+        }));
+    }
+    let nada = nota("Ningún componente coincide con la búsqueda.");
+    clase(&nada, "tsgd-fila");
+    nada.show();
+    filas.set_placeholder(Some(&nada));
+    let (datos, buscar2) = (datos.clone(), buscar.clone());
+    filas.set_filter_func(Some(Box::new(move |fila: &gtk::ListBoxRow| {
+        let busca = buscar2.text().trim().to_lowercase();
+        datos.componentes.get(fila.index() as usize).is_none_or(|c| {
+            c.nombre.to_lowercase().contains(&busca) || c.licencia.to_lowercase().contains(&busca)
+        })
+    })));
+    let filas2 = filas.clone();
+    buscar.connect_search_changed(move |_| filas2.invalidate_filter());
+    g.add(&filas);
+    desplazable
 }
 
 /// Un hipervínculo que se abre en el navegador.

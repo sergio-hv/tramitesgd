@@ -16,6 +16,7 @@ private struct DatosLicencias: Decodable, Sendable {
     }
     let version: String
     let proyecto: [String]
+    let licencia: String
     let inicio: [String]
     let codigoFuente: String
     let notaResumen: String
@@ -37,15 +38,14 @@ private struct DatosLicencias: Decodable, Sendable {
     }
 }
 
-/// “Acerca de TramiteSGD”: la versión, el resumen, la GPL, el permiso adicional y los componentes de terceros con sus licencias.
+/// “Acerca de TramiteSGD”. Lleva a la licencia y a los componentes de terceros.
 struct VistaLicencias: View {
     @State private var datos: DatosLicencias?
-    @State private var busca = ""
 
     var body: some View {
         Group {
             if let datos {
-                lista(datos)
+                principal(datos)
             } else {
                 ProgressView()
             }
@@ -57,24 +57,67 @@ struct VistaLicencias: View {
         }
     }
 
-    private func lista(_ datos: DatosLicencias) -> some View {
-        let b = busca.trimmingCharacters(in: .whitespaces)
-        let encontrados = b.isEmpty ? datos.componentes : datos.componentes.filter {
-            $0.nombre.localizedCaseInsensitiveContains(b) || $0.licencia.localizedCaseInsensitiveContains(b)
-        }
-        return List {
+    private func principal(_ datos: DatosLicencias) -> some View {
+        List {
             Section {
-                ForEach(datos.proyecto, id: \.self) { Text($0) }
+                NavigationLink("Licencia") { VistaLicencia(datos: datos) }
+                if !datos.componentes.isEmpty {
+                    NavigationLink("Componentes de terceros (\(datos.componentes.count))") {
+                        VistaComponentes(datos: datos)
+                    }
+                }
                 if let url = URL(string: datos.codigoFuente) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Código fuente")
-                        Link(datos.codigoFuente, destination: url).font(.subheadline)
+                    Link(destination: url) {
+                        HStack {
+                            Text("Código fuente").foregroundStyle(Color.primary)
+                            Spacer()
+                            Image(systemName: "arrow.up.right.square")
+                                .foregroundStyle(Color.secondary)
+                                .accessibilityHidden(true)
+                        }
                     }
                 }
             } header: {
-                cabecera(datos.version).textCase(nil)
+                cabecera(datos).textCase(nil)
+            } footer: {
+                // El primero, de qué proyecto es, va en la cabecera.
+                Text(datos.proyecto.dropFirst().joined(separator: "\n"))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 12)
             }
-            Section("Licencia") {
+        }
+    }
+
+    private func cabecera(_ datos: DatosLicencias) -> some View {
+        VStack(spacing: 2) {
+            Image("Icono")
+                .resizable()
+                .frame(width: 84, height: 84)
+                .clipShape(.rect(cornerRadius: 19, style: .continuous))
+                .accessibilityHidden(true)
+            Text("TramiteSGD").font(.title2.bold()).foregroundStyle(Color.primary).padding(.top, 8)
+            Text(datos.version).font(.subheadline).foregroundStyle(Color.secondary)
+            ForEach(Array(datos.proyecto.prefix(1)) + [datos.licencia], id: \.self) { parrafo in
+                Text(parrafo)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.primary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 8)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.bottom, 16)
+    }
+}
+
+private struct VistaLicencia: View {
+    let datos: DatosLicencias
+
+    var body: some View {
+        List {
+            Section {
                 ForEach(datos.inicio, id: \.self) { Text($0) }
             }
             if !datos.resumen.isEmpty {
@@ -93,46 +136,49 @@ struct VistaLicencias: View {
                     }
                 }
             }
-            if !datos.componentes.isEmpty {
-                Section {
-                    campoBusqueda
-                    ForEach(encontrados, id: \.nombre) { c in
-                        NavigationLink {
-                            PaginaLicencia(
-                                titulo: c.nombre, componente: c,
-                                texto: c.textos.map { datos.textos[$0] }.joined(separator: "\n\n————————\n\n"))
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(c.nombre)
-                                Text(c.licencia).font(.subheadline).foregroundStyle(.secondary)
-                            }
+        }
+        .navigationTitle("Licencia")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct VistaComponentes: View {
+    let datos: DatosLicencias
+    @State private var busca = ""
+
+    private var encontrados: [DatosLicencias.Componente] {
+        let b = busca.trimmingCharacters(in: .whitespaces)
+        return b.isEmpty ? datos.componentes : datos.componentes.filter {
+            $0.nombre.localizedCaseInsensitiveContains(b) || $0.licencia.localizedCaseInsensitiveContains(b)
+        }
+    }
+
+    var body: some View {
+        List {
+            Section { campoBusqueda }
+            Section {
+                ForEach(encontrados, id: \.nombre) { c in
+                    NavigationLink {
+                        PaginaLicencia(
+                            titulo: c.nombre, componente: c,
+                            texto: c.textos.map { datos.textos[$0] }.joined(separator: "\n\n————————\n\n"))
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(c.nombre)
+                            Text(c.licencia).font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
-                    if encontrados.isEmpty {
-                        Text("Ningún componente coincide con la búsqueda.").foregroundStyle(.secondary)
-                    }
-                } header: {
-                    Text("Componentes de terceros (\(datos.componentes.count))")
-                } footer: {
-                    Text(datos.notaComponentes)
                 }
+                if encontrados.isEmpty {
+                    Text("Ningún componente coincide con la búsqueda.").foregroundStyle(.secondary)
+                }
+            } footer: {
+                Text(datos.notaComponentes)
             }
         }
         .scrollDismissesKeyboard(.immediately)
-    }
-
-    private func cabecera(_ version: String) -> some View {
-        VStack(spacing: 2) {
-            Image("Icono")
-                .resizable()
-                .frame(width: 84, height: 84)
-                .clipShape(.rect(cornerRadius: 19, style: .continuous))
-                .accessibilityHidden(true)
-            Text("TramiteSGD").font(.title2.bold()).foregroundStyle(Color.primary).padding(.top, 8)
-            Text(version).font(.subheadline).foregroundStyle(Color.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.bottom, 12)
+        .navigationTitle("Componentes de terceros")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var campoBusqueda: some View {

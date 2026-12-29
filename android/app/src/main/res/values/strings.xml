@@ -39,6 +39,7 @@
     <string name="en_resumen">En resumen</string>
     <string name="textos_completos">Textos completos</string>
     <string name="componentes_terceros">Componentes de terceros (%1$d)</string>
+    <string name="componentes">Componentes de terceros</string>
     <string name="buscar_componente">Componente o licencia</string>
     <string name="sin_coincidencias">Ningún componente coincide con la búsqueda.</string>
     <string name="abrir_sitio">Abrir el sitio del componente</string>

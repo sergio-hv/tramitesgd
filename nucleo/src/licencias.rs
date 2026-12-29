@@ -6,6 +6,8 @@
 use serde::Serialize;
 
 const SITIO: &str = "https://github.com/sergio-hv/tramitesgd";
+const LICENCIA: &str = "Software libre bajo la Licencia Pública General de GNU, versión 3 o posterior. \
+    Se distribuye sin ninguna garantía.";
 
 #[derive(Debug, Default, Serialize, PartialEq)]
 pub struct Licencias {
@@ -13,6 +15,8 @@ pub struct Licencias {
     pub version: String,
     /// De qué proyecto es y de quién: van en el encabezado, junto a la versión.
     pub proyecto: Vec<String>,
+    /// La licencia y la falta de garantía en dos frases, para la pantalla principal.
+    pub licencia: String,
     /// Párrafos sobre la licencia de la aplicación.
     pub inicio: Vec<String>,
     /// Dirección del repositorio, para mostrarla como enlace.
@@ -119,6 +123,7 @@ fn vacias(version: &str) -> Licencias {
     Licencias {
         version: format!("Versión {version}"),
         codigo_fuente: SITIO.into(),
+        licencia: LICENCIA.into(),
         ..Default::default()
     }
 }

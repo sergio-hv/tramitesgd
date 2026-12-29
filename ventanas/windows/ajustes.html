@@ -9,7 +9,14 @@
 </head>
 <body>
   <main>
-    <h2>General</h2>
+    <fluent-tablist id="pestanas" activeid="p_general" aria-label="Secciones">
+      <fluent-tab slot="tab" id="p_general" aria-controls="general">General</fluent-tab>
+      <fluent-tab slot="tab" id="p_documentos" aria-controls="documentos">Documentos</fluent-tab>
+      <fluent-tab slot="tab" id="p_servidores" aria-controls="servidores_sgd">Servidores</fluent-tab>
+      <fluent-tab slot="tab" id="p_actualizaciones" aria-controls="actualizaciones">Actualizaciones</fluent-tab>
+    </fluent-tablist>
+
+    <section id="general">
     <div class="fila">
       <div class="texto" id="t_inicio">Abrir al iniciar sesión<div class="nota">TramiteSGD se abre igualmente cuando el SGD lo necesita.</div></div>
       <fluent-switch id="abrir_al_iniciar" aria-labelledby="t_inicio"></fluent-switch>
@@ -18,8 +25,9 @@
       <div class="texto" id="t_avisar">Avisar cuando algo falla<div class="nota">Muestra una notificación si no se pudo descargar, subir o conectar.</div></div>
       <fluent-switch id="notificar_errores" aria-labelledby="t_avisar"></fluent-switch>
     </div>
+    </section>
 
-    <h2>Documentos</h2>
+    <section id="documentos" hidden>
     <div class="fila">
       <div class="texto">Carpeta de documentos<div class="nota ruta" id="carpeta"></div></div>
       <fluent-button id="mostrar_carpeta">Mostrar</fluent-button>
@@ -39,17 +47,18 @@
         </fluent-listbox>
       </fluent-dropdown>
     </div>
+    </section>
 
-    <h2>Servidores del SGD</h2>
+    <section id="servidores_sgd" hidden>
     <div class="fila">
       <div class="texto" id="t_preguntar">Preguntar antes de conectar con un servidor nuevo<div class="nota">Si lo desactiva, solo se usarán los servidores de esta lista.</div></div>
       <fluent-switch id="confirmar_servidores_nuevos" aria-labelledby="t_preguntar"></fluent-switch>
     </div>
     <div id="servidores"></div>
     <p class="nota bajo">Si quita un servidor, TramiteSGD volverá a preguntar la próxima vez que se conecte.</p>
+    </section>
 
-    <div id="actualizaciones" hidden>
-      <h2>Actualizaciones</h2>
+    <section id="actualizaciones" hidden>
       <div class="fila">
         <div class="texto" id="t_buscar">Buscar actualizaciones automáticamente<div class="nota">Al iniciar TramiteSGD y una vez al día.</div></div>
         <fluent-switch id="buscar_actualizaciones" aria-labelledby="t_buscar"></fluent-switch>
@@ -58,7 +67,7 @@
         <div class="texto"><span id="version_actual"></span><div class="nota" id="resultado" role="status"></div></div>
         <fluent-button id="buscar_ahora">Buscar ahora</fluent-button>
       </div>
-    </div>
+    </section>
   </main>
   <div class="aviso" id="aviso" role="alert" hidden></div>
 </body>

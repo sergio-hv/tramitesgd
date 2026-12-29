@@ -39,6 +39,9 @@ pub struct Busqueda {
     pub disponible: bool,
     pub automatica: bool,
     pub buscando: bool,
+    /// Número de la última búsqueda pedida por el usuario, si es reciente: al cambiar,
+    /// Configuración muestra la pestaña con el resultado. 0 si no hay ninguna.
+    pub pedida: u64,
     /// “TramiteSGD está al día.”, “Última búsqueda: …” o el error.
     pub resultado: String,
 }

@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Manager};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
@@ -27,6 +27,7 @@ pub struct Actualizador {
     descargada: Mutex<Option<Vec<u8>>>,
     cancelar: Mutex<Arc<AtomicBool>>,
     buscando: AtomicBool,
+    pedida: Mutex<Option<(u64, Instant)>>,
     resultado: Mutex<String>,
 }
 
@@ -82,10 +83,13 @@ pub fn busqueda(app: &AppHandle) -> Busqueda {
     if resultado.is_empty() {
         resultado = hace(Memoria::cargar().ultima_busqueda, ahora());
     }
+    // Unos segundos, por si la ventana tarda en abrirse más que la búsqueda.
+    let pedida = a.pedida.lock().unwrap().filter(|p| p.1.elapsed() < Duration::from_secs(10)).map_or(0, |p| p.0);
     Busqueda {
         disponible: disponible(app),
         automatica: Config::cargar().buscar_actualizaciones,
         buscando: a.buscando.load(Ordering::SeqCst),
+        pedida,
         resultado,
     }
 }
@@ -157,7 +161,12 @@ pub async fn buscar(app: AppHandle, pedida: bool) {
         }
         return;
     }
+    if pedida {
+        let mut p = a.pedida.lock().unwrap();
+        *p = Some((p.map_or(0, |p| p.0) + 1, Instant::now()));
+    }
     if a.buscando.swap(true, Ordering::SeqCst) {
+        crate::ventanas::refrescar_ajustes(&app);
         return;
     }
     crate::ventanas::refrescar_ajustes(&app);
