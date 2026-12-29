@@ -14,7 +14,7 @@ sistema. Al terminar, el programa y los documentos se quedan como están.
 Cambia la configuración de TramiteSGD: solo se ejecuta en las máquinas de GitHub o si se
 define PROBAR_AQUI=1. No necesita nada aparte de Python.
 """
-import base64, hashlib, json, os, pathlib, queue, struct, subprocess, sys, threading, time
+import base64, getpass, hashlib, json, os, pathlib, queue, socket, struct, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -207,6 +207,10 @@ buscar_actualizaciones = false
     r = canal.pedir("CONEXION", 1)
     datos = json.loads(r["message"])
     comprobar("se identifica", r["error"] == "0" and datos["rutaPrincipal"] == str(carpeta), r)
+    equipo, usuario = socket.gethostname(), getpass.getuser()
+    comprobar("informa el nombre del equipo y el usuario",
+              (datos["nombrePC"].lower(), datos["usuPC"].lower()) == (equipo.lower(), usuario.lower()),
+              f"{datos}; se esperaba {equipo} y {usuario}")
 
     documento = carpeta / "TEMP" / NOMBRE
     ruta = f"TEMP|{NOMBRE}"

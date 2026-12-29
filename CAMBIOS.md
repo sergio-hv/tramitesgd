@@ -18,6 +18,8 @@ configuración.
 - La ventana “Ajustes” ahora se llama “Configuración”, como en el resto del sistema, y se
   divide en pestañas: General, Documentos, Servidores y Actualizaciones.
 - Si se pierde la conexión con el SGD, el aviso dice qué hacer para volver a conectarse.
+- Al cambiar una opción en Configuración se conserva el comentario escrito en esa línea del
+  archivo de configuración.
 
 ### Windows y Linux
 

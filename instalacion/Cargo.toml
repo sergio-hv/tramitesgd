@@ -10,7 +10,7 @@ description = "Instala, actualiza y desinstala TramiteSGD en Windows, solo para 
 ventanas = ["dep:tauri"]
 
 [target.'cfg(windows)'.dependencies]
-dirs = "5"
+dirs = "7"
 tauri = { version = "2", optional = true }
 windows-registry = "0.6"
 windows = { version = "0.62", features = [

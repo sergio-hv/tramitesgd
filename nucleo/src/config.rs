@@ -179,10 +179,19 @@ impl Config {
         let mut doc: toml_edit::DocumentMut = texto
             .parse()
             .map_err(|e| Error::new(ErrorKind::InvalidData, format!("config.toml no válido: {e}")))?;
-        match valor {
-            Valor::Booleano(b) => doc[clave] = toml_edit::value(b),
-            Valor::Texto(t) => doc[clave] = toml_edit::value(t),
-            Valor::Ninguno => {
+        let nuevo: Option<toml_edit::Value> = match valor {
+            Valor::Booleano(b) => Some(b.into()),
+            Valor::Texto(t) => Some(t.into()),
+            Valor::Ninguno => None,
+        };
+        match (nuevo, doc.get_mut(clave).and_then(|i| i.as_value_mut())) {
+            // Con los espacios y el comentario que tenga en su línea.
+            (Some(mut v), Some(actual)) => {
+                *v.decor_mut() = actual.decor().clone();
+                *actual = v;
+            }
+            (Some(v), None) => doc[clave] = toml_edit::value(v),
+            (None, _) => {
                 doc.remove(clave);
             }
         }
@@ -379,6 +388,48 @@ mod pruebas {
         c.quitar_servidor_aprobado("A.gob.pe").unwrap();
         assert_eq!(c.servidores_aprobados(), vec!["b.gob.pe".to_string()]);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// Una configuración escrita a mano en Windows: solo cambia el valor pedido, y lo demás se
+    /// lee y se conserva igual.
+    #[test]
+    fn respeta_lo_que_escribio_el_usuario() {
+        let dir = tempfile::tempdir().unwrap();
+        let ruta = dir.path().join("config.toml");
+        let texto = "# Oficina de Peñaranda\r\n\
+            carpeta_documentos = 'C:\\Users\\José Peña\\TDOCUMENTOS'   # la mía\r\n\
+            servidores_permitidos = [\r\n  \"sgd.ejemplo.gob.pe\", # principal\r\n  \"*.otro.pe\",\r\n]\r\n\
+            minutos_inactividad = 1_0\r\n\
+            opcion_de_otra_version = { a = 1 }\r\n\
+            al_firmar = \"comando\"\r\n\
+            comando_firma = [\"C:\\\\Firma\\\\firmar.exe\", \"{parametro}\"]\r\n\
+            notificar_errores = true # avisos\r\n";
+        std::fs::write(&ruta, texto).unwrap();
+        Config::fijar_en(&ruta, "notificar_errores", Valor::Booleano(false)).unwrap();
+        // Al guardar, los finales de línea pasan a ser los de los demás sistemas.
+        assert_eq!(
+            std::fs::read_to_string(&ruta).unwrap().replace("\r\n", "\n"),
+            texto.replace("\r\n", "\n").replace("errores = true #", "errores = false #"),
+        );
+        let c = Config::cargar_de(&ruta);
+        assert_eq!(c.carpeta_documentos.as_deref(), Some(Path::new(r"C:\Users\José Peña\TDOCUMENTOS")));
+        assert_eq!(c.servidores_permitidos, ["sgd.ejemplo.gob.pe", "*.otro.pe"]);
+        assert_eq!(c.minutos_inactividad, 10);
+        assert_eq!(c.al_firmar, AlFirmar::Comando);
+        assert_eq!(c.comando_firma, [r"C:\Firma\firmar.exe", "{parametro}"]);
+        assert!(!c.notificar_errores);
+        assert!(c.buscar_actualizaciones);
+
+        // Una ruta nueva de Windows se escribe de forma que se vuelva a leer igual.
+        let nueva = r"D:\nuevo\tramites 'año' 2027";
+        Config::fijar_en(&ruta, "carpeta_documentos", Valor::Texto(nueva.into())).unwrap();
+        assert_eq!(Config::cargar_de(&ruta).carpeta_documentos.as_deref(), Some(Path::new(nueva)));
+
+        // Un archivo dañado no se toca y se usan los valores por omisión.
+        std::fs::write(&ruta, "al_firmar = ").unwrap();
+        assert!(Config::fijar_en(&ruta, "notificar_errores", Valor::Booleano(false)).is_err());
+        assert_eq!(std::fs::read_to_string(&ruta).unwrap(), "al_firmar = ");
+        assert_eq!(Config::cargar_de(&ruta).al_firmar, AlFirmar::Abrir);
     }
 
     #[test]

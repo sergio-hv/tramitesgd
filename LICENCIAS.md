@@ -459,13 +459,6 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/RustCrypto/traits>
 - Textos: [13](#texto-13), [49](#texto-49)
 
-### dirs 5.0.1
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: todos
-- Sitio: <https://github.com/soc/dirs-rs>
-- Textos: [50](#texto-50), [51](#texto-51)
-
 ### dirs 6.0.0
 
 - Licencia: MIT OR Apache-2.0
@@ -476,21 +469,14 @@ ella, en usr/share/doc.
 ### dirs 7.0.0
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
-- Sitio: <https://codeberg.org/dirs/dirs-rs>
-- Textos: [50](#texto-50), [51](#texto-51)
-
-### dirs-sys 0.4.1
-
-- Licencia: MIT OR Apache-2.0
 - Sistemas: todos
-- Sitio: <https://github.com/dirs-dev/dirs-sys-rs>
+- Sitio: <https://codeberg.org/dirs/dirs-rs>
 - Textos: [50](#texto-50), [51](#texto-51)
 
 ### dirs-sys 0.5.0
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/dirs-dev/dirs-sys-rs>
 - Textos: [50](#texto-50), [51](#texto-51)
 
@@ -776,11 +762,11 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/fizyk20/generic-array.git>
 - Textos: [67](#texto-67)
 
-### gethostname 0.5.0
+### gethostname 1.1.0
 
 - Licencia: Apache-2.0
 - Sistemas: todos
-- Sitio: <https://github.com/swsnr/gethostname.rs.git>
+- Sitio: <https://codeberg.org/swsnr/gethostname.rs.git>
 - Textos: [13](#texto-13)
 
 ### getrandom 0.2.17
@@ -1154,13 +1140,6 @@ ella, en usr/share/doc.
 - Textos: [102](#texto-102)
 
 ### linux-raw-sys 0.12.1
-
-- Licencia: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-- Sistemas: Linux
-- Sitio: <https://github.com/sunfishcode/linux-raw-sys>
-- Textos: [103](#texto-103), [13](#texto-13), [3](#texto-3)
-
-### linux-raw-sys 0.4.15
 
 - Licencia: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 - Sistemas: Linux, Android
@@ -1698,17 +1677,10 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/zonyitoo/rust-ini>
 - Textos: [146](#texto-146)
 
-### rustix 0.38.44
-
-- Licencia: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-- Sistemas: macOS, Linux, Android, iOS
-- Sitio: <https://github.com/bytecodealliance/rustix>
-- Textos: [147](#texto-147), [13](#texto-13), [3](#texto-3)
-
 ### rustix 1.1.6
 
 - Licencia: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-- Sistemas: macOS, Linux
+- Sistemas: macOS, Linux, Android, iOS
 - Sitio: <https://github.com/bytecodealliance/rustix>
 - Textos: [147](#texto-147), [13](#texto-13), [3](#texto-3)
 
@@ -1824,19 +1796,12 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/serde-rs/json>
 - Textos: [10](#texto-10), [3](#texto-3)
 
-### serde_spanned 0.6.9
+### serde_spanned 1.1.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [13](#texto-13), [158](#texto-158)
-
-### serde_spanned 1.1.3
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
-- Sitio: <https://github.com/toml-rs/toml>
-- Textos: [159](#texto-159), [158](#texto-158)
+- Textos: [158](#texto-158), [159](#texto-159)
 
 ### serde_urlencoded 0.7.1
 
@@ -2093,7 +2058,7 @@ ella, en usr/share/doc.
 ### thiserror 2.0.21
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/dtolnay/thiserror>
 - Textos: [10](#texto-10), [3](#texto-3)
 
@@ -2146,68 +2111,40 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/tokio-rs/tokio>
 - Textos: [180](#texto-180)
 
-### toml 0.8.2
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: todos
-- Sitio: <https://github.com/toml-rs/toml>
-- Textos: [13](#texto-13), [158](#texto-158)
-
 ### toml 1.2.1+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
-- Sitio: <https://github.com/toml-rs/toml>
-- Textos: [159](#texto-159), [158](#texto-158)
-
-### toml_datetime 0.6.11
-
-- Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [13](#texto-13), [158](#texto-158)
+- Textos: [158](#texto-158), [159](#texto-159)
 
 ### toml_datetime 1.1.3+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [159](#texto-159), [158](#texto-158)
+- Textos: [158](#texto-158), [159](#texto-159)
 
-### toml_edit 0.20.2
+### toml_edit 0.25.19+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [13](#texto-13), [158](#texto-158)
-
-### toml_edit 0.22.27
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: todos
-- Sitio: <https://github.com/toml-rs/toml>
-- Textos: [13](#texto-13), [158](#texto-158)
+- Textos: [158](#texto-158), [159](#texto-159)
 
 ### toml_parser 1.1.5+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
-- Sitio: <https://github.com/toml-rs/toml>
-- Textos: [159](#texto-159), [158](#texto-158)
-
-### toml_write 0.1.2
-
-- Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [13](#texto-13), [158](#texto-158)
+- Textos: [158](#texto-158), [159](#texto-159)
 
 ### toml_writer 1.2.0+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [159](#texto-159), [158](#texto-158)
+- Textos: [158](#texto-158), [159](#texto-159)
 
 ### tower 0.5.3
 
@@ -2470,6 +2407,13 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [206](#texto-206)
 
+### windows-link 0.101.0
+
+- Licencia: MIT OR Apache-2.0
+- Sistemas: Windows
+- Sitio: <https://github.com/microsoft/windows-rs>
+- Textos: [206](#texto-206)
+
 ### windows-link 0.2.1
 
 - Licencia: MIT OR Apache-2.0
@@ -2505,7 +2449,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [206](#texto-206)
 
-### windows-sys 0.48.0
+### windows-sys 0.101.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
@@ -2519,21 +2463,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [206](#texto-206)
 
-### windows-sys 0.59.0
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
-
 ### windows-sys 0.61.2
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
-
-### windows-targets 0.48.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
@@ -2561,13 +2491,6 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [206](#texto-206)
 
-### windows_aarch64_msvc 0.48.5
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
-
 ### windows_aarch64_msvc 0.52.6
 
 - Licencia: MIT OR Apache-2.0
@@ -2575,38 +2498,10 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [206](#texto-206)
 
-### windows_x86_64_msvc 0.48.5
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
-
-### windows_x86_64_msvc 0.52.6
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
-
-### winnow 0.5.40
-
-- Licencia: MIT
-- Sistemas: todos
-- Sitio: <https://github.com/winnow-rs/winnow>
-- Textos: [3](#texto-3)
-
-### winnow 0.7.15
-
-- Licencia: MIT
-- Sistemas: todos
-- Sitio: <https://github.com/winnow-rs/winnow>
-- Textos: [3](#texto-3)
-
 ### winnow 1.0.5
 
 - Licencia: MIT
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/winnow-rs/winnow>
 - Textos: [3](#texto-3)
 
@@ -4278,7 +4173,7 @@ SOFTWARE.
 
 ### Texto 13
 
-Se aplica a: async-channel, async-executor, async-io, async-lock, async-process, async-signal, async-task, atomic-waker, base64, bitflags, block-buffer, blocking, bytemuck, cfg-if, chacha20, concurrent-queue, const-random, core-foundation, core-foundation-sys, core-graphics, core-graphics-types, cpufeatures, crc32fast, crossbeam-channel, crossbeam-utils, crypto-common, ctor, digest, dpi, embed_plist, equivalent, errno, event-listener, event-listener-strategy, fastrand, filetime, flate2, fnv, foreign-types, foreign-types-shared, form_urlencoded, futures-lite, gethostname, glob, hashbrown, heck, hex, httparse, hyper-rustls, idna, idna_adapter, indexmap, jni, jni-sys, json-patch, keyboard-types, libappindicator, linux-raw-sys, lock_api, log, mime, muda, notify-rust, num-traits, once_cell, openssl-probe, ordered-stream, parking, parking_lot, parking_lot_core, percent-encoding, piper, png, polling, regex, regex-automata, regex-syntax, rustix, rustls, rustls-native-certs, rustls-platform-verifier, scopeguard, security-framework, security-framework-sys, serde_spanned, serde_with, serialize-to-javascript, sha1, signal-hook-registry, siphasher, smallvec, socket2, stable_deref_trait, system-configuration, system-configuration-sys, tao, tar, tempfile, toml, toml_datetime, toml_edit, toml_write, tray-icon, tungstenite, unicode-segmentation, url, utf8_iter, utf_types, uuid, window-vibrancy, wry, xattr, zeroize.
+Se aplica a: async-channel, async-executor, async-io, async-lock, async-process, async-signal, async-task, atomic-waker, base64, bitflags, block-buffer, blocking, bytemuck, cfg-if, chacha20, concurrent-queue, const-random, core-foundation, core-foundation-sys, core-graphics, core-graphics-types, cpufeatures, crc32fast, crossbeam-channel, crossbeam-utils, crypto-common, ctor, digest, dpi, embed_plist, equivalent, errno, event-listener, event-listener-strategy, fastrand, filetime, flate2, fnv, foreign-types, foreign-types-shared, form_urlencoded, futures-lite, gethostname, glob, hashbrown, heck, hex, httparse, hyper-rustls, idna, idna_adapter, indexmap, jni, jni-sys, json-patch, keyboard-types, libappindicator, linux-raw-sys, lock_api, log, mime, muda, notify-rust, num-traits, once_cell, openssl-probe, ordered-stream, parking, parking_lot, parking_lot_core, percent-encoding, piper, png, polling, regex, regex-automata, regex-syntax, rustix, rustls, rustls-native-certs, rustls-platform-verifier, scopeguard, security-framework, security-framework-sys, serde_with, serialize-to-javascript, sha1, signal-hook-registry, siphasher, smallvec, socket2, stable_deref_trait, system-configuration, system-configuration-sys, tao, tar, tempfile, tray-icon, tungstenite, unicode-segmentation, url, utf8_iter, utf_types, uuid, window-vibrancy, wry, xattr, zeroize.
 
 ~~~~~~text
                               Apache License
@@ -13540,33 +13435,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### Texto 158
 
-Se aplica a: serde_spanned, toml, toml_datetime, toml_edit, toml_parser, toml_write, toml_writer.
-
-~~~~~~text
-Copyright (c) Individual contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-~~~~~~
-
-### Texto 159
-
-Se aplica a: serde_spanned, toml, toml_datetime, toml_parser, toml_writer.
+Se aplica a: serde_spanned, toml, toml_datetime, toml_edit, toml_parser, toml_writer.
 
 ~~~~~~text
                                  Apache License
@@ -13770,6 +13639,32 @@ Se aplica a: serde_spanned, toml, toml_datetime, toml_parser, toml_writer.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+~~~~~~
+
+### Texto 159
+
+Se aplica a: serde_spanned, toml, toml_datetime, toml_edit, toml_parser, toml_writer.
+
+~~~~~~text
+Copyright (c) Individual contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ~~~~~~
 
 ### Texto 160
@@ -15880,7 +15775,7 @@ SOFTWARE.
 
 ### Texto 206
 
-Se aplica a: FAST Element (@microsoft/fast-element) y @microsoft/focusgroup-polyfill, Fluent UI Web Components y Fluent UI Tokens (@fluentui/web-components, @fluentui/tokens), windows, windows-collections, windows-core, windows-future, windows-link, windows-numerics, windows-registry, windows-result, windows-strings, windows-sys, windows-targets, windows-threading, windows-version, windows_aarch64_msvc, windows_x86_64_msvc.
+Se aplica a: FAST Element (@microsoft/fast-element) y @microsoft/focusgroup-polyfill, Fluent UI Web Components y Fluent UI Tokens (@fluentui/web-components, @fluentui/tokens), windows, windows-collections, windows-core, windows-future, windows-link, windows-numerics, windows-registry, windows-result, windows-strings, windows-sys, windows-targets, windows-threading, windows-version, windows_aarch64_msvc.
 
 ~~~~~~text
     MIT License
