@@ -6,7 +6,11 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextWatcher;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -90,7 +94,7 @@ public final class ActividadLicencias extends AppCompatActivity {
             if (documento >= 0) {
                 JSONObject d = datos.getJSONArray("documentos").getJSONObject(documento);
                 barra.setTitle(d.getString("titulo"));
-                adaptador.mostrar(parrafos(new ArrayList<>(), d.getString("texto")));
+                adaptador.mostrar(enlazar(parrafos(new ArrayList<>(), d.getString("texto")), d));
             } else if (componente >= 0) {
                 JSONObject c = datos.getJSONArray("componentes").getJSONObject(componente);
                 barra.setTitle(c.getString("nombre"));
@@ -223,6 +227,28 @@ public final class ActividadLicencias extends AppCompatActivity {
         return l;
     }
 
+    /** Pone el enlace a otro documento en el párrafo que tiene sus palabras. */
+    private List<Elemento> enlazar(List<Elemento> parrafos, JSONObject documento) throws JSONException {
+        JSONObject enlace = documento.optJSONObject("enlace");
+        if (enlace == null) {
+            return parrafos;
+        }
+        String palabras = enlace.getString("palabras");
+        int destino = enlace.getInt("documento");
+        for (Elemento p : parrafos) {
+            if (p.texto.contains(palabras)) {
+                p.enlace = palabras;
+                p.alTocarEnlace = () -> abrir(DOCUMENTO, destino);
+                break;
+            }
+        }
+        return parrafos;
+    }
+
+    private void abrir(String cual, int indice) {
+        startActivity(new Intent(this, ActividadLicencias.class).putExtra(cual, indice));
+    }
+
     /** Una dirección que se abre en el navegador. Solo ENLACE la muestra. */
     private Elemento sitio(int tipo, int titulo, String direccion) {
         Elemento e = new Elemento(tipo, getString(titulo));
@@ -249,7 +275,7 @@ public final class ActividadLicencias extends AppCompatActivity {
     private Elemento fila(String titulo, String detalle, String cual, int indice) {
         Elemento e = new Elemento(Elemento.FILA, titulo);
         e.detalle = detalle;
-        e.alTocar = () -> startActivity(new Intent(this, ActividadLicencias.class).putExtra(cual, indice));
+        e.alTocar = () -> abrir(cual, indice);
         return e;
     }
 
@@ -279,6 +305,9 @@ public final class ActividadLicencias extends AppCompatActivity {
         final String texto;
         String detalle = "";
         Runnable alTocar;
+        /** Las palabras del texto que se pueden tocar, si las hay. */
+        String enlace;
+        Runnable alTocarEnlace;
 
         Elemento(int tipo, String texto) {
             this.tipo = tipo;
@@ -354,7 +383,10 @@ public final class ActividadLicencias extends AppCompatActivity {
         @Override
         public void onBindViewHolder(@NonNull Fila fila, int posicion) {
             Elemento e = elementos.get(posicion);
-            fila.texto.setText(e.tipo == Elemento.BUSQUEDA ? busca : e.texto);
+            fila.texto.setText(e.tipo == Elemento.BUSQUEDA ? busca : e.enlace != null ? conEnlace(e) : e.texto);
+            if (e.tipo == Elemento.PARRAFO) {
+                fila.texto.setMovementMethod(e.enlace != null ? LinkMovementMethod.getInstance() : null);
+            }
             if (fila.detalle != null) {
                 fila.detalle.setText(e.detalle);
                 fila.detalle.setVisibility(e.detalle.isEmpty() ? View.GONE : View.VISIBLE);
@@ -362,6 +394,18 @@ public final class ActividadLicencias extends AppCompatActivity {
             if (e.alTocar != null) {
                 fila.itemView.setOnClickListener(v -> e.alTocar.run());
             }
+        }
+
+        private static CharSequence conEnlace(Elemento e) {
+            SpannableString t = new SpannableString(e.texto);
+            int inicio = e.texto.indexOf(e.enlace);
+            t.setSpan(new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View v) {
+                    e.alTocarEnlace.run();
+                }
+            }, inicio, inicio + e.enlace.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return t;
         }
 
         @Override

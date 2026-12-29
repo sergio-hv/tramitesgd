@@ -6,6 +6,9 @@ const $ = (id) => document.getElementById(id);
 /** Las páginas por las que se llegó a la actual: cuál, dónde estaba y qué se eligió. */
 const anteriores = [];
 let actual = "principal";
+/** Lo que se ve en “detalle”: título, texto, componente y enlace. */
+let contenido;
+let documentos = [];
 
 function crear(etiqueta, texto, clase = "") {
   const e = document.createElement(etiqueta);
@@ -15,7 +18,7 @@ function crear(etiqueta, texto, clase = "") {
 }
 
 function ir(pagina) {
-  anteriores.push({ pagina: actual, posicion: document.scrollingElement.scrollTop, elegido: document.activeElement });
+  anteriores.push({ pagina: actual, posicion: document.scrollingElement.scrollTop, elegido: document.activeElement, contenido });
   mostrar(pagina);
   document.scrollingElement.scrollTop = 0;
   (pagina === "detalle" ? $("texto") : $(pagina).querySelector(".volver")).focus();
@@ -28,10 +31,11 @@ function mostrar(pagina) {
 }
 
 function volver() {
-  const { pagina, posicion, elegido } = anteriores.pop();
-  mostrar(pagina);
-  document.scrollingElement.scrollTop = posicion;
-  elegido?.focus({ preventScroll: true });
+  const anterior = anteriores.pop();
+  if (anterior.pagina === "detalle") llenar(...anterior.contenido);
+  mostrar(anterior.pagina);
+  document.scrollingElement.scrollTop = anterior.posicion;
+  (anterior.elegido?.isConnected ? anterior.elegido : $("texto")).focus({ preventScroll: true });
 }
 
 function fila(titulo, detalle, alElegir) {
@@ -43,16 +47,34 @@ function fila(titulo, detalle, alElegir) {
   return b;
 }
 
-function abrir(titulo, texto, c = {}) {
+function abrir(...nuevo) {
+  ir("detalle");
+  llenar(...nuevo);
+  $("texto").scrollTop = 0;
+}
+
+function llenar(titulo, texto, c = {}, enlace = null) {
+  contenido = [titulo, texto, c, enlace];
   $("titulo").textContent = titulo;
   $("detalle_licencia").textContent = c.licencia ? "Licencia: " + c.licencia : "";
   $("autores").textContent = c.autores ? "Autores: " + c.autores : "";
   $("sitio").textContent = c.sitio || "";
   for (const id of ["detalle_licencia", "autores", "sitio"]) $(id).hidden = !$(id).textContent;
   $("texto").textContent = texto;
-  ir("detalle");
-  $("texto").scrollTop = 0;
+  if (enlace) {
+    // Las palabras del enlace llevan a otro documento.
+    const [antes, despues] = texto.split(enlace.palabras);
+    const a = crear("a", enlace.palabras);
+    a.href = "#";
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      abrirDocumento(documentos[enlace.documento]);
+    });
+    $("texto").replaceChildren(antes, a, despues);
+  }
 }
+
+const abrirDocumento = (x) => abrir(x.titulo, x.texto, {}, x.enlace);
 
 function pintar(d) {
   $("version").textContent = d.version;
@@ -63,7 +85,8 @@ function pintar(d) {
   $("bloque_resumen").hidden = $("ir_componentes").hidden = !d.componentes.length;
   $("resumen").append(...d.resumen.map((p) => crear("li", p)));
   $("nota_resumen").textContent = d.nota_resumen;
-  $("documentos").append(...d.documentos.map((x) => fila(x.titulo, "", () => abrir(x.titulo, x.texto))));
+  documentos = d.documentos;
+  $("documentos").append(...documentos.map((x) => fila(x.titulo, "", () => abrirDocumento(x))));
   $("cuantos").textContent = $("titulo_componentes").textContent = `Componentes de terceros (${d.componentes.length})`;
   $("nota_componentes").textContent = d.nota_componentes;
   const filas = d.componentes.map((c) =>

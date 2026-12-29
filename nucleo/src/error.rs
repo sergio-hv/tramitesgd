@@ -12,12 +12,31 @@ pub enum Error {
     Es(#[from] std::io::Error),
     #[error("error HTTP: {0}")]
     Http(#[from] reqwest::Error),
+    #[error("no se pudo conectar: {0}")]
+    Conexion(Box<tokio_tungstenite::tungstenite::Error>),
     #[error("error WebSocket: {0}")]
     WebSocket(Box<tokio_tungstenite::tungstenite::Error>),
     #[error("error de JSON: {0}")]
     Json(#[from] serde_json::Error),
     #[error("{0}")]
     Otro(String),
+}
+
+impl Error {
+    /// Título y texto para el usuario. El detalle técnico queda en el registro.
+    pub fn aviso(&self) -> (&'static str, String) {
+        match self {
+            Error::WebSocket(_) => (
+                "Se perdió la conexión con el SGD",
+                "Recargue la página del SGD para volver a conectarse.".into(),
+            ),
+            Error::Conexion(_) => (
+                "No se pudo conectar con el SGD",
+                "Compruebe su conexión a internet y recargue la página del SGD.".into(),
+            ),
+            otro => ("Se interrumpió la conexión con el SGD", otro.to_string()),
+        }
+    }
 }
 
 pub type Resultado<T> = std::result::Result<T, Error>;

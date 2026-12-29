@@ -40,9 +40,14 @@ struct Paso: Decodable, Equatable {
 
 /// Lo de `nucleo/src/licencias.rs`.
 struct DatosLicencias: Decodable {
+    struct Enlace: Decodable {
+        let palabras: String
+        let documento: Int
+    }
     struct Documento: Decodable {
         let titulo: String
         let texto: String
+        let enlace: Enlace?
     }
     struct Componente: Decodable {
         let nombre: String
@@ -280,19 +285,15 @@ private final class VentanaAjustes: NSObject, NSToolbarDelegate {
     }
 }
 
-/// “Acerca de TramiteSGD” y las ventanas que abren sus botones.
 private final class VentanaLicencias {
     static let unica = VentanaLicencias()
 
     private var ventana: NSWindow?
-    private var paginas: [PaginaAcerca: NSWindow] = [:]
-    private var datos: DatosLicencias?
 
     /// El alto es el de su contenido.
-    func abrir(_ nuevos: DatosLicencias) {
-        datos = nuevos
+    func abrir(_ datos: DatosLicencias) {
         let v = ventana ?? { () -> NSWindow in
-            let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaAcerca(datos: nuevos)))
+            let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaAcerca(datos: datos)))
             v.title = "Acerca de TramiteSGD"
             // Como en las demás aplicaciones, esta ventana no muestra su título.
             v.titleVisibility = .hidden
@@ -302,24 +303,6 @@ private final class VentanaLicencias {
             return v
         }()
         ventana = v
-        traerAlFrente(v)
-    }
-
-    func abrir(_ pagina: PaginaAcerca) {
-        guard let datos = datos else { return }
-        let v = paginas[pagina] ?? { () -> NSWindow in
-            let vista = NSHostingController(rootView: VistaLicencias(datos: datos, pagina: pagina))
-            // El tamaño inicial es el de abajo, no el que calcula el contenido.
-            if #available(macOS 13.0, *) { vista.sizingOptions = [] }
-            let v = VentanaConEscape(contentViewController: vista)
-            v.title = pagina == .licencia ? "Licencia" : "Componentes de terceros (\(datos.componentes.count))"
-            v.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-            v.setContentSize(NSSize(width: 560, height: altoQueCabe(460)))
-            v.minSize = NSSize(width: 440, height: 300)
-            v.isReleasedWhenClosed = false
-            return v
-        }()
-        paginas[pagina] = v
         traerAlFrente(v)
     }
 }
@@ -583,15 +566,20 @@ private struct PaginaLicencia {
     let titulo: String
     var componente: DatosLicencias.Componente?
     let texto: String
+    /// Las palabras del texto que llevan a otro documento.
+    var enlace: DatosLicencias.Enlace?
 }
 
-/// Las ventanas a las que lleva “Acerca de TramiteSGD”.
-enum PaginaAcerca {
+/// Las hojas que se abren delante de “Acerca de TramiteSGD”.
+enum PaginaAcerca: String, Identifiable {
     case licencia, componentes
+
+    var id: String { rawValue }
 }
 
 private struct VistaAcerca: View {
     let datos: DatosLicencias
+    @State private var hoja: PaginaAcerca?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -604,9 +592,9 @@ private struct VistaAcerca: View {
                 Text(parrafo).fixedSize(horizontal: false, vertical: true).padding(.top, 10)
             }
             HStack(spacing: 8) {
-                Button("Licencia…") { VentanaLicencias.unica.abrir(.licencia) }
+                Button("Licencia…") { hoja = .licencia }
                 if !datos.componentes.isEmpty {
-                    Button("Componentes…") { VentanaLicencias.unica.abrir(.componentes) }
+                    Button("Componentes…") { hoja = .componentes }
                 }
                 Button("Código fuente") { pedir("abrir_sitio", ["direccion": datos.codigoFuente]) }
             }
@@ -617,16 +605,28 @@ private struct VistaAcerca: View {
         .padding(.horizontal, 24)
         .padding(.top, 4)
         .padding(.bottom, 20)
-        .frame(width: 400)
+        .frame(width: 480)
         .fixedSize(horizontal: false, vertical: true)
+        .sheet(item: $hoja) { pagina in
+            VistaLicencias(datos: datos, pagina: pagina, cerrar: { hoja = nil })
+        }
     }
 }
 
+/// Una hoja, como pide la guía de Apple: una sola a la vez. Los documentos y los componentes se
+/// abren dentro de ella.
 private struct VistaLicencias: View {
     let datos: DatosLicencias
     let pagina: PaginaAcerca
-    @State private var abierta: PaginaLicencia?
+    let cerrar: () -> Void
+    /// Lo que se abrió desde la lista, en orden. Vacío, se ve la lista.
+    @State private var abiertas: [PaginaLicencia] = []
     @State private var busca = ""
+
+    private var titulo: String {
+        if let abierta = abiertas.last { return abierta.titulo }
+        return pagina == .licencia ? "Licencia" : "Componentes de terceros (\(datos.componentes.count))"
+    }
 
     private var encontrados: [DatosLicencias.Componente] {
         let b = busca.trimmingCharacters(in: .whitespaces)
@@ -637,15 +637,52 @@ private struct VistaLicencias: View {
     }
 
     var body: some View {
-        // La lista se conserva debajo para volver a la misma posición.
-        ZStack {
-            List {
-                if pagina == .licencia { licencia } else { componentes }
+        VStack(alignment: .leading, spacing: 0) {
+            Text(titulo)
+                .font(.system(size: 15, weight: .bold))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(EdgeInsets(top: 18, leading: 20, bottom: 10, trailing: 20))
+            // La lista se conserva debajo para volver a la misma posición.
+            ZStack {
+                List {
+                    if pagina == .licencia { licencia } else { componentes }
+                }
+                .opacity(abiertas.isEmpty ? 1 : 0)
+                .disabled(!abiertas.isEmpty)
+                .accessibility(hidden: !abiertas.isEmpty)
+                if let abierta = abiertas.last { detalle(abierta).id(abiertas.count) }
             }
-            .opacity(abierta == nil ? 1 : 0).disabled(abierta != nil).accessibility(hidden: abierta != nil)
-            if let pagina = abierta { detalle(pagina) }
+            .frame(maxHeight: .infinity)
+            Divider()
+            HStack {
+                if !abiertas.isEmpty {
+                    Button(action: { abiertas.removeLast() }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "chevron.left")
+                            Text("Volver")
+                        }
+                    }
+                }
+                Spacer()
+                botonCerrar
+            }
+            .padding(EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20))
         }
-        .frame(minWidth: 440, idealWidth: 560, maxWidth: .infinity, minHeight: 270, idealHeight: 460, maxHeight: .infinity)
+        .frame(width: 440, height: 400)
+    }
+
+    /// No es el botón de Intro: al buscar un componente, Intro cerraría la hoja. Esc sí la cierra.
+    @ViewBuilder private var botonCerrar: some View {
+        let boton = Button("Cerrar", action: cerrar).keyboardShortcut(.cancelAction)
+        if #available(macOS 12.0, *) {
+            boton.buttonStyle(.borderedProminent)
+        } else {
+            boton
+        }
+    }
+
+    private func abrir(_ d: DatosLicencias.Documento) {
+        abiertas.append(PaginaLicencia(titulo: d.titulo, texto: d.texto, enlace: d.enlace))
     }
 
     @ViewBuilder private var licencia: some View {
@@ -666,7 +703,7 @@ private struct VistaLicencias: View {
         if !datos.documentos.isEmpty {
             Section(header: Text("Textos completos")) {
                 ForEach(datos.documentos, id: \.titulo) { d in
-                    FilaEnlace(d.titulo) { abierta = PaginaLicencia(titulo: d.titulo, texto: d.texto) }
+                    FilaEnlace(d.titulo) { abrir(d) }
                 }
             }
         }
@@ -679,32 +716,28 @@ private struct VistaLicencias: View {
         ForEach(encontrados, id: \.nombre) { c in
             FilaEnlace(c.nombre, c.licencia) {
                 let textos = c.textos.map { datos.textos[$0] }.joined(separator: "\n\n————————\n\n")
-                abierta = PaginaLicencia(titulo: c.nombre, componente: c, texto: textos)
+                abiertas.append(PaginaLicencia(titulo: c.nombre, componente: c, texto: textos))
             }
         }
         if encontrados.isEmpty { Nota("Ningún componente coincide con la búsqueda.") }
     }
 
-    private func detalle(_ pagina: PaginaLicencia) -> some View {
+    private func detalle(_ abierta: PaginaLicencia) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 6) {
-                Button(action: { abierta = nil }) {
-                    HStack(spacing: 4) {
-                        Image(systemName: "chevron.left")
-                        Text("Volver")
-                    }
-                }
-                .keyboardShortcut(.cancelAction) // Esc vuelve a la lista
-                Text(pagina.titulo).font(.headline)
-                if let c = pagina.componente {
+            if let c = abierta.componente {
+                VStack(alignment: .leading, spacing: 6) {
                     Text("Licencia: \(c.licencia)")
                     if !c.autores.isEmpty { Text("Autores: \(c.autores)") }
                     if !c.sitio.isEmpty { EnlaceWeb(c.sitio) }
                 }
+                .padding(EdgeInsets(top: 0, leading: 20, bottom: 12, trailing: 20))
             }
-            .padding(16)
             Divider()
-            TextoLargo(texto: pagina.texto)
+            TextoLargo(texto: abierta.texto, enlace: abierta.enlace?.palabras) {
+                if let e = abierta.enlace, datos.documentos.indices.contains(e.documento) {
+                    abrir(datos.documentos[e.documento])
+                }
+            }
         }
         .background(Color(NSColor.windowBackgroundColor))
     }
@@ -713,6 +746,22 @@ private struct VistaLicencias: View {
 /// Son textos de muchas páginas: `Text` de SwiftUI se vuelve lento; `NSTextView` no.
 private struct TextoLargo: NSViewRepresentable {
     let texto: String
+    /// Las palabras que se pueden pulsar, si las hay.
+    let enlace: String?
+    let alPulsar: () -> Void
+
+    final class Coordinador: NSObject, NSTextViewDelegate {
+        let alPulsar: () -> Void
+
+        init(_ alPulsar: @escaping () -> Void) { self.alPulsar = alPulsar }
+
+        func textView(_ textView: NSTextView, clickedOnLink link: Any, at charIndex: Int) -> Bool {
+            alPulsar()
+            return true
+        }
+    }
+
+    func makeCoordinator() -> Coordinador { Coordinador(alPulsar) }
 
     func makeNSView(context: Context) -> NSScrollView {
         let v = NSTextView.scrollableTextView()
@@ -721,8 +770,15 @@ private struct TextoLargo: NSViewRepresentable {
             t.isRichText = false
             t.font = .systemFont(ofSize: NSFont.systemFontSize)
             t.textColor = .labelColor
-            t.textContainerInset = NSSize(width: 11, height: 16)
+            t.textContainerInset = NSSize(width: 15, height: 14)
             t.string = texto
+            t.delegate = context.coordinator
+            if let enlace = enlace {
+                let rango = (texto as NSString).range(of: enlace)
+                if rango.location != NSNotFound {
+                    t.textStorage?.addAttribute(.link, value: enlace, range: rango)
+                }
+            }
         }
         return v
     }

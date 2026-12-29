@@ -160,10 +160,10 @@ fn atender(app: &AppHandle, enlace_texto: &str) {
         let entorno = Arc::new(EntornoApp { app: app2.clone() });
         if let Err(e) = nucleo::ejecutar_enlace(enlace, config, entorno).await {
             registrar!("Sesión terminada con error: {e}");
-            let texto = e.to_string();
+            let (titulo, texto) = e.aviso();
             // Rechazar un servidor es una decisión del usuario, no un error.
             if !texto.contains("rechazado por el usuario") {
-                notificar(&app2, "Se interrumpió la conexión con el SGD", &texto);
+                notificar(&app2, titulo, &texto);
             }
         }
         // Solo si sigue siendo esta: al recargar la página, otra pudo tomar su lugar.

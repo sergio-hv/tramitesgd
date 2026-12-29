@@ -3,9 +3,14 @@ import UIKit
 
 /// Lo de `nucleo/src/licencias.rs`, que lo saca de LICENCIAS.md.
 private struct DatosLicencias: Decodable, Sendable {
+    struct Enlace: Decodable, Sendable {
+        let palabras: String
+        let documento: Int
+    }
     struct Documento: Decodable, Sendable {
         let titulo: String
         let texto: String
+        let enlace: Enlace?
     }
     struct Componente: Decodable, Sendable {
         let nombre: String
@@ -132,7 +137,7 @@ private struct VistaLicencia: View {
             if !datos.documentos.isEmpty {
                 Section("Textos completos") {
                     ForEach(datos.documentos, id: \.titulo) { d in
-                        NavigationLink(d.titulo) { PaginaLicencia(titulo: d.titulo, texto: d.texto) }
+                        NavigationLink(d.titulo) { PaginaDocumento(datos: datos, documento: d) }
                     }
                 }
             }
@@ -197,6 +202,28 @@ private struct VistaComponentes: View {
     }
 }
 
+/// Un documento, con el enlace a otro si lo tiene.
+private struct PaginaDocumento: View {
+    let datos: DatosLicencias
+    let documento: DatosLicencias.Documento
+    @State private var verEnlazado = false
+
+    private var enlazado: DatosLicencias.Documento? {
+        guard let i = documento.enlace?.documento, datos.documentos.indices.contains(i) else { return nil }
+        return datos.documentos[i]
+    }
+
+    var body: some View {
+        TextoLargo(texto: documento.texto, enlace: documento.enlace?.palabras) { verEnlazado = true }
+            .ignoresSafeArea(edges: .bottom)
+            .navigationTitle(documento.titulo)
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $verEnlazado) {
+                if let d = enlazado { PaginaLicencia(titulo: d.titulo, texto: d.texto) }
+            }
+    }
+}
+
 private struct PaginaLicencia: View {
     let titulo: String
     var componente: DatosLicencias.Componente?
@@ -224,6 +251,28 @@ private struct PaginaLicencia: View {
 /// `Text` de SwiftUI se vuelve lento con muchas páginas; `UITextView` no.
 private struct TextoLargo: UIViewRepresentable {
     let texto: String
+    /// Las palabras que se pueden pulsar, si las hay.
+    var enlace: String?
+    var alPulsar: () -> Void = {}
+
+    final class Coordinador: NSObject, UITextViewDelegate {
+        let alPulsar: () -> Void
+
+        init(_ alPulsar: @escaping () -> Void) { self.alPulsar = alPulsar }
+
+        func textView(_ textView: UITextView, primaryActionFor textItem: UITextItem,
+                      defaultAction: UIAction) -> UIAction? {
+            UIAction { [alPulsar] _ in alPulsar() }
+        }
+
+        // No hay dirección que copiar ni compartir.
+        func textView(_ textView: UITextView, menuConfigurationFor textItem: UITextItem,
+                      defaultMenu: UIMenu) -> UITextItem.MenuConfiguration? {
+            nil
+        }
+    }
+
+    func makeCoordinator() -> Coordinador { Coordinador(alPulsar) }
 
     func makeUIView(context: Context) -> UITextView {
         let v = UITextView()
@@ -234,6 +283,11 @@ private struct TextoLargo: UIViewRepresentable {
         v.backgroundColor = .systemBackground
         v.textContainerInset = UIEdgeInsets(top: 12, left: 12, bottom: 32, right: 12)
         v.text = texto
+        v.delegate = context.coordinator
+        if let enlace, let url = URL(string: "tramitesgd:licencia") {
+            let rango = (texto as NSString).range(of: enlace)
+            if rango.location != NSNotFound { v.textStorage.addAttribute(.link, value: url, range: rango) }
+        }
         return v
     }
 

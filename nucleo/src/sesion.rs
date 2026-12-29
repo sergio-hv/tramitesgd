@@ -12,6 +12,8 @@ use futures_util::{SinkExt, StreamExt};
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
+use tokio::net::TcpStream;
+use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
 use tokio_tungstenite::tungstenite::Message as Ws;
 
 pub use crate::acciones::Entorno;
@@ -95,6 +97,12 @@ async fn autorizar(urls: &[&url::Url], config: &Config, entorno: &Arc<dyn Entorn
     Ok(())
 }
 
+async fn conectar(
+    url: &url::Url,
+) -> Resultado<(WebSocketStream<MaybeTlsStream<TcpStream>>, tokio_tungstenite::tungstenite::handshake::client::Response)> {
+    tokio_tungstenite::connect_async(url.as_str()).await.map_err(|e| Error::Conexion(Box::new(e)))
+}
+
 /// Atiende un enlace `Tramitedoc:` hasta que la sesión termina.
 pub async fn ejecutar_enlace(enlace: Enlace, config: Config, entorno: Arc<dyn Entorno>) -> Resultado<()> {
     match enlace {
@@ -132,7 +140,7 @@ async fn sesion_tradoc(
         procesador.raiz.display()
     );
 
-    let (conexion, _) = tokio_tungstenite::connect_async(url.as_str()).await?;
+    let (conexion, _) = conectar(&url).await?;
     registrar!("Conexion websocket OK -- {url}");
     let (mut envio, mut recepcion) = conexion.split();
 
@@ -206,7 +214,7 @@ async fn sesion_tradoc(
 async fn sesion_verificacion(ws: &str, config: Config, entorno: Arc<dyn Entorno>) -> Resultado<()> {
     let url = url_ws(ws)?;
     autorizar(&[&url], &config, &entorno).await?;
-    let (conexion, _) = tokio_tungstenite::connect_async(url.as_str()).await?;
+    let (conexion, _) = conectar(&url).await?;
     let (mut envio, mut recepcion) = conexion.split();
     let limite = tokio::time::sleep(Duration::from_secs(600));
     tokio::pin!(limite);

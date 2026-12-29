@@ -446,3 +446,30 @@ async fn no_sigue_redirecciones_a_otros_servidores() {
         assert_eq!((r.es_ok(), destino.exists()), (llega, llega), "{servidor}: {r:?}");
     }
 }
+
+/// El corte se induce soltando la conexión sin despedirse, como cuando falla la red.
+#[tokio::test]
+async fn los_cortes_se_avisan_con_palabras_claras() {
+    nucleo::registro::fijar_carpeta(None);
+    let (puerto, mut rx, _) = servidor_simulado().await;
+    let carpeta = tempfile::tempdir().unwrap();
+    let entorno = Arc::new(EntornoPrueba { acepta: true, ..Default::default() });
+    let ejecutar = |puerto: u16| {
+        let enlace = nucleo::analizar_enlace(&format!(
+            "Tramitedoc:accion=TraDoc?ws=ws://127.0.0.1:{puerto}/sgdwsserver/chat/abc/?urlBase=http://127.0.0.1:{puerto}/sgd/?rutaPri="
+        ))
+        .unwrap();
+        tokio::spawn(nucleo::ejecutar_enlace(enlace, config_con_aviso(carpeta.path()), entorno.clone()))
+    };
+
+    let tarea = ejecutar(puerto);
+    drop(tokio::time::timeout(Duration::from_secs(10), rx.recv()).await.expect("no se conectó"));
+    let e = tarea.await.unwrap().unwrap_err();
+    assert_eq!(e.aviso().0, "Se perdió la conexión con el SGD", "{e}");
+    assert_eq!(e.aviso().1, "Recargue la página del SGD para volver a conectarse.");
+
+    // Un puerto donde nadie atiende.
+    let libre = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    let e = ejecutar(libre).await.unwrap().unwrap_err();
+    assert_eq!(e.aviso().0, "No se pudo conectar con el SGD", "{e}");
+}

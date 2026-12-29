@@ -107,3 +107,5 @@ button.volver::before { content: "\E72B"; font: 16px "Segoe Fluent Icons", "Sego
   flex: 1; min-height: 0; overflow-y: auto; padding: 16px 24px 24px; outline: none;
   user-select: text; cursor: text; white-space: pre-line; overflow-wrap: anywhere;
 }
+.texto_licencia a { color: var(--colorBrandForegroundLink); }
+.texto_licencia a:hover { color: var(--colorBrandForegroundLinkHover); }

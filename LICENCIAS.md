@@ -2753,7 +2753,7 @@ ella, en usr/share/doc.
 ## Permiso adicional para tiendas de aplicaciones
 
 TramiteSGD se distribuye bajo la Licencia Pública General de GNU, versión 3 o posterior
-(ver [LICENSE](LICENSE)). Las condiciones de algunas tiendas de aplicaciones imponen
+([ver el texto completo](LICENSE)). Las condiciones de algunas tiendas de aplicaciones imponen
 restricciones que esa licencia no permite. Por eso, conforme a la sección 7 de la versión 3
 de la licencia, los titulares de los derechos de autor de TramiteSGD conceden este permiso
 adicional:

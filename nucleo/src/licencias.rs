@@ -37,6 +37,15 @@ pub struct Licencias {
 pub struct Documento {
     pub titulo: String,
     pub texto: String,
+    pub enlace: Option<Enlace>,
+}
+
+/// Unas palabras del texto de un documento que llevan a otro.
+#[derive(Debug, Default, Serialize, PartialEq)]
+pub struct Enlace {
+    pub palabras: String,
+    /// Su posición en `documentos`.
+    pub documento: usize,
 }
 
 #[derive(Debug, Default, Serialize, PartialEq)]
@@ -63,7 +72,7 @@ pub fn leer(md: &str, sistema: &str, version: &str) -> Licencias {
             match literal.take() {
                 None => literal = Some(String::new()),
                 Some(t) if seccion.starts_with("Textos de") => todos.push(unir(&t)),
-                Some(t) => l.documentos.push(Documento { titulo: seccion.into(), texto: unir(&t) }),
+                Some(t) => l.documentos.push(Documento { titulo: seccion.into(), texto: unir(&t), enlace: None }),
             }
         } else if let Some(t) = literal.as_mut() {
             t.push_str(linea);
@@ -83,6 +92,11 @@ pub fn leer(md: &str, sistema: &str, version: &str) -> Licencias {
         }
     }
     cerrar(&mut l, seccion, &mut suelto);
+    // El permiso adicional enlaza a la licencia, que es el documento sin enlace.
+    let licencia = l.documentos.iter().position(|d| d.enlace.is_none());
+    for d in &mut l.documentos {
+        d.enlace = d.enlace.take().zip(licencia).map(|(e, documento)| Enlace { documento, ..e });
+    }
 
     // El segundo párrafo solo interesa en Linux.
     if sistema != "Linux" {
@@ -130,6 +144,10 @@ fn vacias(version: &str) -> Licencias {
 
 fn cerrar(l: &mut Licencias, seccion: &str, suelto: &mut String) {
     let texto = llano(suelto);
+    // [palabras](LICENSE)
+    let enlace = suelto.split_once("](LICENSE)").and_then(|(antes, _)| antes.rsplit_once('[')).map(|(_, palabras)| {
+        Enlace { palabras: palabras.into(), documento: 0 }
+    });
     suelto.clear();
     if texto.is_empty() {
         return;
@@ -153,7 +171,7 @@ fn cerrar(l: &mut Licencias, seccion: &str, suelto: &mut String) {
             l.resumen = puntos.lines().map(|p| p.trim_start_matches("- ").into()).collect();
         }
         "Componentes de terceros" => l.nota_componentes = texto,
-        s if s.starts_with("Permiso") => l.documentos.push(Documento { titulo: s.into(), texto }),
+        s if s.starts_with("Permiso") => l.documentos.push(Documento { titulo: s.into(), texto, enlace }),
         _ => {}
     }
 }
@@ -261,6 +279,10 @@ mod pruebas {
             assert_eq!(l.documentos.len(), 2);
             assert!(l.documentos[0].texto.contains("siempre que:\n\n1. cumpla"), "{}", l.documentos[0].texto);
             assert!(l.documentos[1].texto.contains("TERMS AND CONDITIONS"));
+            let enlace = l.documentos[0].enlace.as_ref().unwrap();
+            assert_eq!((enlace.palabras.as_str(), enlace.documento), ("ver el texto completo", 1));
+            assert_eq!(l.documentos[0].texto.matches(&enlace.palabras).count(), 1);
+            assert_eq!(l.documentos[1].enlace, None);
             assert!(l.nota_componentes.starts_with("TramiteSGD incluye"), "{}", l.nota_componentes);
             assert_eq!(l.nota_componentes.contains("AppImage"), sistema == "Linux");
             assert!(l.componentes.len() > 50, "{sistema}: {}", l.componentes.len());

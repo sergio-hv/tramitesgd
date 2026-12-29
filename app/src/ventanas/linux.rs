@@ -648,12 +648,14 @@ impl Paginas {
 
     /// Un documento o un componente. Se crea en el momento.
     fn detalle(&self, titulo: &str, contenido: &impl IsA<gtk::Widget>) {
-        if let Some(anterior) = self.pila.child_by_name("detalle") {
+        // Uno por nivel: desde un documento se puede abrir otro y volver.
+        let nombre = format!("detalle{}", self.anteriores.borrow().len());
+        if let Some(anterior) = self.pila.child_by_name(&nombre) {
             self.pila.remove(&anterior);
         }
         contenido.show_all();
-        self.pila.add_named(contenido, "detalle");
-        self.ir("detalle", titulo);
+        self.pila.add_named(contenido, &nombre);
+        self.ir(&nombre, titulo);
     }
 }
 
@@ -773,13 +775,38 @@ fn pagina_licencia(datos: &Rc<Licencias>, paginas: &Paginas) -> gtk::ScrolledWin
                 g.add(&gtk::Separator::new(gtk::Orientation::Horizontal));
             }
             let (datos, paginas) = (datos.clone(), paginas.clone());
-            g.add(&enlace_a(&d.titulo, "", move || {
-                let d = &datos.documentos[i];
-                paginas.detalle(&d.titulo, &texto_largo(&[&d.texto]));
-            }));
+            g.add(&enlace_a(&d.titulo, "", move || abrir_documento(&datos, &paginas, i)));
         }
     }
     desplazable
+}
+
+fn abrir_documento(datos: &Rc<Licencias>, paginas: &Paginas, i: usize) {
+    let Some(d) = datos.documentos.get(i) else { return };
+    let Some(enlace) = &d.enlace else {
+        paginas.detalle(&d.titulo, &texto_largo(&[&d.texto]));
+        return;
+    };
+    // Los que tienen enlace son cortos: van en etiquetas, donde GTK sí los admite.
+    let (desplazable, contenido) = pagina();
+    let palabras = gtk::glib::markup_escape_text(&enlace.palabras);
+    for parrafo in d.texto.split("\n\n") {
+        let l = etiqueta("");
+        let texto = gtk::glib::markup_escape_text(parrafo);
+        l.set_markup(&texto.replacen(palabras.as_str(), &format!("<a href=\"documento\">{palabras}</a>"), 1));
+        // El del enlace recibe el foco y, si se pudiera seleccionar, aparecería marcado entero.
+        let con_enlace = parrafo.contains(&enlace.palabras);
+        l.set_selectable(!con_enlace);
+        l.set_can_focus(con_enlace);
+        l.set_margin_bottom(6);
+        let (datos, paginas, destino) = (datos.clone(), paginas.clone(), enlace.documento);
+        l.connect_activate_link(move |_, _| {
+            abrir_documento(&datos, &paginas, destino);
+            gtk::glib::Propagation::Stop
+        });
+        contenido.add(&l);
+    }
+    paginas.detalle(&d.titulo, &desplazable);
 }
 
 fn pagina_componentes(app: &AppHandle, datos: &Rc<Licencias>, paginas: &Paginas) -> gtk::ScrolledWindow {
