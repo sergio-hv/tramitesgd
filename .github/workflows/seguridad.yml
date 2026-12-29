@@ -1,9 +1,10 @@
-# Busca fallos de seguridad conocidos en las dependencias de Rust. Se ejecuta cada lunes, porque
+# Busca fallos de seguridad conocidos en las dependencias: las de Rust, las de Android, los
+# componentes de las ventanas de Windows y las acciones de GitHub. Se ejecuta cada lunes, porque
 # pueden descubrirse después de publicar, y también al compilar: con un fallo no se publica.
-# Las dependencias abandonadas solo se avisan.
+# Las de Rust que están abandonadas solo se avisan.
 #
 # Si aparece un fallo: actualice la dependencia o, si no nos afecta, añada la excepción con su
-# motivo en .cargo/audit.toml.
+# motivo en .cargo/audit.toml (Rust) o en herramientas/seguridad-excepciones.txt (lo demás).
 name: Seguridad
 
 on:
@@ -31,14 +32,31 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar cargo-audit"
           cargo install cargo-audit --locked
-      - name: Buscar fallos de seguridad en las dependencias
+      - name: Revisar las dependencias de Rust
         run: |
-          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Buscar fallos de seguridad en las dependencias"
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Revisar las dependencias de Rust"
           python3 herramientas/seguridad.py
+      - uses: actions/setup-java@v6
+        if: ${{ !cancelled() }}
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        if: ${{ !cancelled() }}
+        with:
+          gradle-version: "9.9.4"
+          # Como en compilar.yml.
+          cache-provider: basic
+      - name: Revisar las demás dependencias
+        if: ${{ !cancelled() }}
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Revisar las demás dependencias"
+          gradle -q -p android app:dependencies --configuration githubReleaseRuntimeClasspath > "$RUNNER_TEMP/android.txt"
+          python3 herramientas/seguridad-otras.py "$RUNNER_TEMP/android.txt"
       - name: Comprobar el resultado
         if: always()
         run: |
-          herramientas/exito.sh "Buscar fallos de seguridad en las dependencias"
+          herramientas/exito.sh "Revisar las dependencias de Rust" "Revisar las demás dependencias"
       - name: Guardar el registro
         if: always()
         uses: actions/upload-artifact@v7

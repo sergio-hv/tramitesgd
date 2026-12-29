@@ -1,0 +1,2 @@
+# Avisos de seguridad que no nos afectan, en dependencias que no son de Rust (vea
+# seguridad-otras.py). Uno por línea: el código del aviso, un espacio y el motivo.

@@ -31,6 +31,18 @@ echo "bien   incluye las licencias"
 # Para notar si la aplicación no usa la hora del teléfono, que aquí sería la universal.
 adb shell cmd alarm set-timezone America/Lima
 [ "$(adb shell date +%z | tr -d '\r')" = -0500 ] || fallo "no se pudo poner la hora de Lima en el emulador"
+# Recién encendido, el emulador está tan ocupado que alguna de sus aplicaciones puede no
+# responder. El aviso de Android taparía la nuestra: no se muestra. Si falla la nuestra, se ve
+# igual en su registro, más abajo.
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
+# Y se espera a que se desocupe, hasta dos minutos.
+for _ in $(seq 24); do
+  carga=$(adb shell cat /proc/loadavg | awk '{ print int($1) }')
+  [ "${carga:-99}" -lt 3 ] && break
+  sleep 5
+done
+echo "Carga del emulador: ${carga:-desconocida}"
 adb logcat -c
 # -g: concede los permisos, para que ningún aviso del sistema tape la aplicación.
 adb install -g "$APK" || fallo "no se instala"
@@ -45,6 +57,8 @@ proceso=$(adb shell pidof "$ID" | tr -d '\r')
 [ -n "$proceso" ] || fallo "se cerró al abrirla"
 errores=$(adb logcat -d -s AndroidRuntime:E)
 if grep -q "Process: $ID" <<<"$errores"; then fallo "se cerró por un error"; fi
+bloqueos=$(adb logcat -d -s ActivityManager:E)
+if grep -q "ANR in $ID" <<<"$bloqueos"; then fallo "dejó de responder"; fi
 visible=$(adb shell dumpsys activity activities | grep -i "resumedactivity")
 grep -q "$ID" <<<"$visible" || fallo "no está en pantalla: $visible"
 # La primera vez pide la dirección del SGD: si se lee en la pantalla, la aplicación se dibuja.
@@ -55,7 +69,11 @@ for _ in 1 2 3 4 5; do
   grep -q "Dirección del SGD" <<<"$texto" && break
   sleep 3
 done
-grep -q "Dirección del SGD" <<<"$texto" || { echo "$texto"; fallo "no pide la dirección del SGD"; }
+grep -q "Dirección del SGD" <<<"$texto" || {
+  echo "En pantalla:"
+  grep -oE ' text="[^"]+"' <<<"$texto"
+  fallo "no pide la dirección del SGD"
+}
 echo "bien   se abre, pide la dirección del SGD y sigue funcionando"
 # Los registros son privados de la aplicación: solo se pueden leer como administrador.
 adb root >/dev/null 2>&1
