@@ -13,6 +13,8 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::net::TcpStream;
+use tokio::sync::broadcast;
+use tokio::time::{interval_at, sleep_until, Instant, MissedTickBehavior};
 use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
 use tokio_tungstenite::tungstenite::Message as Ws;
 
@@ -103,11 +105,41 @@ async fn conectar(
     tokio_tungstenite::connect_async(url.as_str()).await.map_err(|e| Error::Conexion(Box::new(e)))
 }
 
+/// Cada cuánto se comprueba que la conexión sigue viva. Una conexión puede morir sin que
+/// nadie avise: sin comprobarlo, se seguiría mostrando “Conectado”.
+#[derive(Clone, Copy)]
+pub struct Plazos {
+    /// Entre una comprobación del servidor y la siguiente; es también lo que se le espera.
+    pub servidor: Duration,
+    /// Lo que se espera a la página de una sesión cuando empieza otra del mismo SGD.
+    pub relevo: Duration,
+}
+
+impl Default for Plazos {
+    fn default() -> Self {
+        Plazos { servidor: Duration::from_secs(30), relevo: Duration::from_secs(15) }
+    }
+}
+
+/// Anuncia cada sesión que empieza: su canal y la dirección de su SGD.
+static SESION_NUEVA: std::sync::LazyLock<broadcast::Sender<(url::Url, url::Url)>> =
+    std::sync::LazyLock::new(|| broadcast::channel(16).0);
+
 /// Atiende un enlace `Tramitedoc:` hasta que la sesión termina.
 pub async fn ejecutar_enlace(enlace: Enlace, config: Config, entorno: Arc<dyn Entorno>) -> Resultado<()> {
+    ejecutar_con_plazos(enlace, config, entorno, Plazos::default()).await
+}
+
+/// Como [`ejecutar_enlace`], con otros plazos: para las pruebas.
+pub async fn ejecutar_con_plazos(
+    enlace: Enlace,
+    config: Config,
+    entorno: Arc<dyn Entorno>,
+    plazos: Plazos,
+) -> Resultado<()> {
     match enlace {
         Enlace::TraDoc { ws, url_base, ruta_pri } => {
-            sesion_tradoc(&ws, &url_base, &ruta_pri, config, entorno).await
+            sesion_tradoc(&ws, &url_base, &ruta_pri, config, entorno, plazos).await
         }
         Enlace::VerifConf { ws, .. } => sesion_verificacion(&ws, config, entorno).await,
     }
@@ -119,6 +151,7 @@ async fn sesion_tradoc(
     ruta_pri: &str,
     config: Config,
     entorno: Arc<dyn Entorno>,
+    plazos: Plazos,
 ) -> Resultado<()> {
     let url = url_ws(ws)?;
     let base: url::Url = url_base
@@ -147,26 +180,45 @@ async fn sesion_tradoc(
     // Cada 10 minutos se pregunta a la página si sigue
     // activa (TERMINATE_APP); si no contesta con CONTINUE_APP antes del siguiente
     // aviso, se cierra la sesión.
-    let mut reloj = tokio::time::interval_at(tokio::time::Instant::now() + inactividad, inactividad);
+    let mut reloj = interval_at(Instant::now() + inactividad, inactividad);
+    reloj.set_missed_tick_behavior(MissedTickBehavior::Delay);
     let mut sin_respuesta = false;
+    let aviso = Saliente::nuevo("0", Some("OK".into()), "TERMINATE_APP", Some("TERMINATE_APP".into())).a_json();
+
+    // Además, se comprueba a menudo que el servidor contesta. Solo se cierra si antes
+    // contestó alguna vez: uno que nunca lo hace no permite saber si la conexión murió.
+    let mut pulso = interval_at(Instant::now() + plazos.servidor, plazos.servidor);
+    pulso.set_missed_tick_behavior(MissedTickBehavior::Delay);
+    let mut ultimo_pulso = Instant::now();
+    let mut contesta = false;
+    let mut pendiente = false;
+
+    // Si empieza otra sesión del mismo SGD, esta pudo quedar abandonada: se le pregunta a
+    // su página. Si contesta, son dos páginas abiertas de verdad y siguen las dos.
+    let mut nuevas = SESION_NUEVA.subscribe();
+    let _ = SESION_NUEVA.send((url.clone(), base.clone()));
+    let mut relevo: Option<Instant> = None;
 
     loop {
         tokio::select! {
-            _ = reloj.tick() => {
-                if sin_respuesta {
-                    registrar!("Sesión sin respuesta de la página; se cierra.");
-                    break;
-                }
-                let aviso = Saliente::nuevo("0", Some("OK".into()), "TERMINATE_APP", Some("TERMINATE_APP".into()));
-                envio.send(Ws::text(aviso.a_json())).await?;
-                sin_respuesta = true;
-            }
+            // Primero lo que ya llegó: tras una pausa (el equipo en reposo, una descarga
+            // larga), la respuesta puede estar esperando.
+            biased;
             mensaje = recepcion.next() => {
                 let Some(mensaje) = mensaje else { break };
-                let texto = match mensaje? {
+                let mensaje = mensaje?;
+                pendiente = false;
+                let texto = match mensaje {
                     Ws::Text(t) => t.to_string(),
                     Ws::Binary(b) => String::from_utf8_lossy(&b).into_owned(),
                     Ws::Close(_) => break,
+                    Ws::Pong(_) => {
+                        if !contesta {
+                            registrar!("El servidor contesta a las comprobaciones de conexión.");
+                        }
+                        contesta = true;
+                        continue;
+                    }
                     _ => continue,
                 };
                 let entrante: Entrante = match serde_json::from_str(&texto) {
@@ -179,6 +231,9 @@ async fn sesion_tradoc(
                 if entrante.accion.as_deref() != Some("CONTINUE_APP") {
                     registrar!("message: {texto}");
                 }
+                // Si escribe, la página sigue ahí.
+                sin_respuesta = false;
+                relevo = None;
                 match procesador.procesar(&entrante).await {
                     Siguiente::Responder(s) => {
                         let json = s.a_json();
@@ -195,13 +250,40 @@ async fn sesion_tradoc(
                         }
                         envio.send(Ws::text(json)).await?;
                     }
-                    Siguiente::Nada => {}
-                    Siguiente::Continuar => sin_respuesta = false,
+                    Siguiente::Nada | Siguiente::Continuar => {}
                     Siguiente::Cerrar => {
                         registrar!("Cierre solicitado ({:?})", entrante.accion);
                         break;
                     }
                 }
+            }
+            _ = pulso.tick() => {
+                // Tras una pausa se vuelve a preguntar antes de darla por perdida.
+                let a_tiempo = ultimo_pulso.elapsed() < plazos.servidor * 3 / 2;
+                if pendiente && contesta && a_tiempo {
+                    return Err(Error::SinRespuesta);
+                }
+                envio.send(Ws::Ping(Vec::new())).await?;
+                pendiente = true;
+                ultimo_pulso = Instant::now();
+            }
+            _ = reloj.tick() => {
+                if sin_respuesta {
+                    registrar!("Sesión sin respuesta de la página; se cierra.");
+                    break;
+                }
+                envio.send(Ws::text(aviso.clone())).await?;
+                sin_respuesta = true;
+            }
+            nueva = nuevas.recv() => {
+                if matches!(&nueva, Ok((canal, sgd)) if *canal != url && *sgd == base) {
+                    envio.send(Ws::text(aviso.clone())).await?;
+                    relevo = Some(Instant::now() + plazos.relevo);
+                }
+            }
+            _ = sleep_until(relevo.unwrap_or_else(Instant::now)), if relevo.is_some() => {
+                registrar!("Empezó otra sesión y la página de esta no responde; se cierra.");
+                break;
             }
         }
     }

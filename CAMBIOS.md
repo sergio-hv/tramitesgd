@@ -63,6 +63,9 @@ configuración.
 - Al descargar o subir documentos, ya no se siguen redirecciones a servidores que usted no
   haya aprobado.
 - Al recargar la página del SGD, ya no puede aparecer “Sin conexión” si hay conexión.
+- Nota en alrededor de un minuto si la conexión con el SGD se cortó sin aviso. Antes podía
+  seguir mostrando “Conectado” durante 20 minutos o más.
+- Al volver a entrar al SGD, ya no se cuenta como activa la sesión anterior.
 - Componentes de terceros actualizados, con sus correcciones de seguridad.
 - Permiso adicional a la GPL para distribuir TramiteSGD en tiendas de aplicaciones.
 - Los instaladores tienen nombres más claros: indican el sistema para el que son.

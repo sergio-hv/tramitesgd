@@ -473,3 +473,89 @@ async fn los_cortes_se_avisan_con_palabras_claras() {
     let e = ejecutar(libre).await.unwrap().unwrap_err();
     assert_eq!(e.aviso().0, "No se pudo conectar con el SGD", "{e}");
 }
+
+/// Plazos cortos, para no esperar los de verdad.
+const PLAZOS: nucleo::Plazos = nucleo::Plazos { servidor: Duration::from_secs(1), relevo: Duration::from_secs(1) };
+
+type Sesion = tokio::task::JoinHandle<Result<(), nucleo::Error>>;
+
+async fn abrir_sesion(
+    puerto: u16,
+    canal: &str,
+    carpeta: &Path,
+    rx: &mut mpsc::Receiver<axum::extract::ws::WebSocket>,
+) -> (Sesion, axum::extract::ws::WebSocket) {
+    let enlace = nucleo::analizar_enlace(&format!(
+        "Tramitedoc:accion=TraDoc?ws=ws://127.0.0.1:{puerto}/sgdwsserver/chat/{canal}/?urlBase=http://127.0.0.1:{puerto}/sgd/?rutaPri="
+    ))
+    .unwrap();
+    let entorno = Arc::new(EntornoPrueba { acepta: true, ..Default::default() });
+    let tarea = tokio::spawn(nucleo::ejecutar_con_plazos(enlace, config_con_aviso(carpeta), entorno, PLAZOS));
+    let socket = tokio::time::timeout(Duration::from_secs(10), rx.recv()).await.expect("no se conectó").unwrap();
+    (tarea, socket)
+}
+
+/// El servidor deja de contestar sin cerrar la conexión: nadie informa del corte.
+#[tokio::test]
+async fn nota_que_la_conexion_murio_sin_avisar() {
+    nucleo::registro::fijar_carpeta(None);
+    let (puerto, mut rx, _) = servidor_simulado().await;
+    let carpeta = tempfile::tempdir().unwrap();
+    let (tarea, mut socket) = abrir_sesion(puerto, "a", carpeta.path(), &mut rx).await;
+
+    // Contesta dos comprobaciones (lo hace la biblioteca al leer) y después deja de leer.
+    for _ in 0..3 {
+        let m = tokio::time::timeout(Duration::from_secs(10), socket.recv()).await.expect("no comprueba");
+        assert!(matches!(m, Some(Ok(WsMsg::Ping(_)))), "{m:?}");
+    }
+    let e = tokio::time::timeout(Duration::from_secs(10), tarea).await.expect("no lo notó").unwrap().unwrap_err();
+    assert!(matches!(e, nucleo::Error::SinRespuesta), "{e}");
+    assert_eq!(e.aviso().0, "Se perdió la conexión con el SGD");
+    drop(socket);
+}
+
+/// Si un servidor nunca contesta a las comprobaciones, no significa que la conexión murió.
+#[tokio::test]
+async fn conserva_la_conexion_si_el_servidor_no_admite_comprobaciones() {
+    nucleo::registro::fijar_carpeta(None);
+    let (puerto, mut rx, _) = servidor_simulado().await;
+    let carpeta = tempfile::tempdir().unwrap();
+    let (tarea, socket) = abrir_sesion(puerto, "a", carpeta.path(), &mut rx).await;
+    tokio::time::sleep(PLAZOS.servidor * 5).await;
+    assert!(!tarea.is_finished());
+    tarea.abort();
+    drop(socket);
+}
+
+/// Al volver a entrar al SGD, la sesión abandonada se cierra; otra página abierta, no.
+#[tokio::test]
+async fn una_sesion_nueva_cierra_solo_las_abandonadas() {
+    nucleo::registro::fijar_carpeta(None);
+    let (puerto, mut rx, _) = servidor_simulado().await;
+    let carpeta = tempfile::tempdir().unwrap();
+
+    let (abandonada, mut muda) = abrir_sesion(puerto, "abandonada", carpeta.path(), &mut rx).await;
+    let muda = tokio::spawn(async move { while let Some(Ok(_)) = muda.recv().await {} });
+    let (abierta, mut otra) = abrir_sesion(puerto, "abierta", carpeta.path(), &mut rx).await;
+    let otra = tokio::spawn(async move {
+        while let Some(Ok(m)) = otra.recv().await {
+            if matches!(&m, WsMsg::Text(t) if t.contains("TERMINATE_APP")) {
+                let r = r#"{"message":null,"sender":"","destination":"APPCLIENT","accion":"CONTINUE_APP","nrOperacion":"1"}"#;
+                otra.send(WsMsg::Text(r.into())).await.unwrap();
+            }
+        }
+    });
+    tokio::time::timeout(Duration::from_secs(10), abandonada).await.expect("no se cerró").unwrap().unwrap();
+
+    let (nueva, mut pagina) = abrir_sesion(puerto, "nueva", carpeta.path(), &mut rx).await;
+    let pagina = tokio::spawn(async move { while let Some(Ok(_)) = pagina.recv().await {} });
+    tokio::time::sleep(PLAZOS.relevo * 3).await;
+    assert!(!abierta.is_finished(), "cerró una página abierta");
+    assert!(!nueva.is_finished());
+    for t in [abierta, nueva] {
+        t.abort();
+    }
+    for t in [muda, otra, pagina] {
+        t.abort();
+    }
+}

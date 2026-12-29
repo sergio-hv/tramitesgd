@@ -28,6 +28,6 @@ pub mod sesion;
 pub use config::Config;
 pub use enlace::{analizar_enlace, Enlace};
 pub use error::Error;
-pub use sesion::{ejecutar_enlace, Entorno};
+pub use sesion::{ejecutar_con_plazos, ejecutar_enlace, Entorno, Plazos};
 #[cfg(feature = "escritorio")]
 pub use sesion::EntornoSistema;

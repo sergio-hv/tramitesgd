@@ -16,6 +16,8 @@ pub enum Error {
     Conexion(Box<tokio_tungstenite::tungstenite::Error>),
     #[error("error WebSocket: {0}")]
     WebSocket(Box<tokio_tungstenite::tungstenite::Error>),
+    #[error("el servidor dejó de responder")]
+    SinRespuesta,
     #[error("error de JSON: {0}")]
     Json(#[from] serde_json::Error),
     #[error("{0}")]
@@ -26,7 +28,7 @@ impl Error {
     /// Título y texto para el usuario. El detalle técnico queda en el registro.
     pub fn aviso(&self) -> (&'static str, String) {
         match self {
-            Error::WebSocket(_) => (
+            Error::WebSocket(_) | Error::SinRespuesta => (
                 "Se perdió la conexión con el SGD",
                 "Recargue la página del SGD para volver a conectarse.".into(),
             ),
