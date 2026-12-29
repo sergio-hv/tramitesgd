@@ -28,6 +28,9 @@ fallo() {
 contenido=$(unzip -l "$APK")
 grep -q "assets/LICENCIAS.md" <<<"$contenido" || fallo "faltan las licencias en el APK"
 echo "bien   incluye las licencias"
+# Para notar si la aplicación no usa la hora del teléfono, que aquí sería la universal.
+adb shell cmd alarm set-timezone America/Lima
+[ "$(adb shell date +%z | tr -d '\r')" = -0500 ] || fallo "no se pudo poner la hora de Lima en el emulador"
 adb logcat -c
 # -g: concede los permisos, para que ningún aviso del sistema tape la aplicación.
 adb install -g "$APK" || fallo "no se instala"
@@ -54,3 +57,13 @@ for _ in 1 2 3 4 5; do
 done
 grep -q "Dirección del SGD" <<<"$texto" || { echo "$texto"; fallo "no pide la dirección del SGD"; }
 echo "bien   se abre, pide la dirección del SGD y sigue funcionando"
+# Los registros son privados de la aplicación: solo se pueden leer como administrador.
+adb root >/dev/null 2>&1
+adb wait-for-device
+dia=$(adb shell date +%d_%m_%Y | tr -d '\r')
+# La hora actual o la de hace diez minutos, por si cambia mientras se prueba.
+hora=$(adb shell 'echo "$(date +%d-%m-%Y) ($(date +%H)|$(date -d @$(($(date +%s) - 600)) +%H)):"' | tr -d '\r')
+registro=$(adb shell cat "/data/data/$ID/files/datos/logs/log_$dia.txt" 2>&1)
+echo "$registro"
+grep -qE "^\[$hora" <<<"$registro" || fallo "no anota la hora del teléfono ($hora)"
+echo "bien   anota la hora del teléfono"

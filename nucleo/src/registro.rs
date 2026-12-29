@@ -23,15 +23,15 @@ pub fn carpeta() -> Option<PathBuf> {
 }
 
 pub fn escribir(texto: &str) {
-    let ahora = chrono::Local::now();
-    let linea = format!("[{}] {}", ahora.format("%d-%m-%Y %H:%M:%S"), texto);
+    let ahora = crate::hora::ahora();
+    let linea = format!("[{}] {}", crate::hora::marca(&ahora), texto);
     let _g = CANDADO.lock();
     if cfg!(debug_assertions) {
         eprintln!("{linea}");
     }
     if let Some(dir) = carpeta() {
         let _ = std::fs::create_dir_all(&dir);
-        let archivo = dir.join(format!("log_{}.txt", ahora.format("%d_%m_%Y")));
+        let archivo = dir.join(format!("log_{}.txt", crate::hora::dia(&ahora)));
         if let Ok(mut f) = std::fs::OpenOptions::new()
             .create(true)
             .append(true)

@@ -46,7 +46,7 @@ async fn documento(
     Query(q): Query<HashMap<String, String>>,
     State(e): State<Estado>,
     headers: HeaderMap,
-    body: Option<axum::body::Bytes>,
+    body: axum::body::Bytes,
 ) -> axum::response::Response {
     match q.get("accion").map(String::as_str) {
         Some("creaDocx") => DOCX.into_response(),
@@ -64,7 +64,7 @@ async fn documento(
                 .0
                 .lock()
                 .unwrap()
-                .push((nombre, tipo, body.unwrap_or_default().to_vec()));
+                .push((nombre, tipo, body.to_vec()));
             "11112222\r\n".into_response()
         }
         Some("mensaje") => (
@@ -113,7 +113,7 @@ struct Pagina {
 
 impl Pagina {
     async fn enviar(&mut self, json: &str) {
-        self.socket.send(WsMsg::Text(json.to_string())).await.unwrap();
+        self.socket.send(WsMsg::Text(json.into())).await.unwrap();
     }
     async fn recibir(&mut self) -> Value {
         let m = tokio::time::timeout(Duration::from_secs(10), self.socket.recv())
@@ -140,7 +140,7 @@ async fn servidor_simulado() -> (u16, mpsc::Receiver<axum::extract::ws::WebSocke
         subidas: subidas.clone(),
     };
     let app = Router::new()
-        .route("/sgdwsserver/chat/:canal/APPCLIENT", get(ws_appclient))
+        .route("/sgdwsserver/chat/{canal}/APPCLIENT", get(ws_appclient))
         .route("/sgd/documento", get(documento).post(documento))
         .route("/sgd/reporte", get(reporte))
         .route("/sgd/redirige", get(redirige))

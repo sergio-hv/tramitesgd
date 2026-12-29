@@ -64,14 +64,7 @@ ella, en usr/share/doc.
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dropbox/rust-alloc-no-stdlib>
 - Autores: Daniel Reiter Horn
-- Textos: [217](#texto-217)
-
-### android_system_properties 0.1.6
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Android
-- Sitio: <https://github.com/nical/android_system_properties>
-- Textos: [8](#texto-8), [9](#texto-9)
+- Textos: [212](#texto-212)
 
 ### AndroidX (androidx.*)
 
@@ -85,70 +78,70 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dtolnay/anyhow>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### async-broadcast 0.7.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-broadcast>
-- Textos: [11](#texto-11), [12](#texto-12)
+- Textos: [9](#texto-9), [10](#texto-10)
 
 ### async-channel 2.5.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-channel>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### async-executor 1.14.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-executor>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### async-io 2.6.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-io>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### async-lock 3.5.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-lock>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### async-process 2.5.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-process>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### async-signal 0.2.14
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-signal>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### async-task 4.7.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/async-task>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### atk 0.18.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk3-rs>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### atk-sys 0.18.2
 
@@ -162,49 +155,49 @@ ella, en usr/share/doc.
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/smol-rs/atomic-waker>
-- Textos: [13](#texto-13), [3](#texto-3), [15](#texto-15)
+- Textos: [11](#texto-11), [3](#texto-3), [13](#texto-13)
 
 ### auto-launch 0.6.0
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/zzzgydi/auto-launch.git>
-- Textos: [16](#texto-16)
+- Textos: [14](#texto-14)
 
 ### base64 0.22.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/marshallpierce/rust-base64>
-- Textos: [13](#texto-13), [17](#texto-17)
+- Textos: [11](#texto-11), [15](#texto-15)
 
 ### base64 0.23.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/marshallpierce/rust-base64>
-- Textos: [13](#texto-13), [18](#texto-18)
+- Textos: [11](#texto-11), [16](#texto-16)
 
 ### bitflags 1.3.2
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/bitflags/bitflags>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### bitflags 2.13.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/bitflags/bitflags>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### block-buffer 0.10.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/RustCrypto/utils>
-- Textos: [13](#texto-13), [20](#texto-20)
+- Textos: [11](#texto-11), [18](#texto-18)
 
 ### block2 0.6.2
 
@@ -212,21 +205,21 @@ ella, en usr/share/doc.
 - Sistemas: macOS
 - Sitio: <https://github.com/madsmtm/objc2>
 - Autores: Mads Marquart
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
 ### blocking 1.7.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/blocking>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### brotli 9.1.1
 
 - Licencia: BSD-3-Clause AND MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dropbox/rust-brotli>
-- Textos: [21](#texto-21)
+- Textos: [19](#texto-19)
 
 ### brotli-decompressor 6.3.1
 
@@ -240,7 +233,7 @@ ella, en usr/share/doc.
 - Licencia: Zlib OR Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/Lokathor/bytemuck>
-- Textos: [13](#texto-13), [22](#texto-22), [23](#texto-23)
+- Textos: [11](#texto-11), [20](#texto-20), [21](#texto-21)
 
 ### byteorder 1.5.0
 
@@ -261,14 +254,14 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/bytes>
-- Textos: [24](#texto-24)
+- Textos: [22](#texto-22)
 
 ### cairo-rs 0.18.5
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk-rs-core>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### cairo-sys-rs 0.18.2
 
@@ -282,203 +275,196 @@ ella, en usr/share/doc.
 - Licencia: Apache-2.0/MIT
 - Sistemas: Android
 - Sitio: <https://github.com/emk/cesu8-rs>
-- Textos: [25](#texto-25)
+- Textos: [23](#texto-23)
 
 ### cfb 0.14.0
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/mdsteele/rust-cfb>
-- Textos: [26](#texto-26)
+- Textos: [24](#texto-24)
 
 ### cfg-if 1.0.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/cfg-if>
-- Textos: [13](#texto-13), [27](#texto-27)
+- Textos: [11](#texto-11), [25](#texto-25)
 
 ### chacha20 0.10.2
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
-- Sitio: <https://github.com/RustCrypto/stream-ciphers>
-- Textos: [13](#texto-13), [28](#texto-28)
-
-### chrono 0.4.45
-
-- Licencia: MIT OR Apache-2.0
 - Sistemas: todos
-- Sitio: <https://github.com/chronotope/chrono>
-- Textos: [29](#texto-29)
+- Sitio: <https://github.com/RustCrypto/stream-ciphers>
+- Textos: [11](#texto-11), [26](#texto-26)
 
 ### combine 4.6.9
 
 - Licencia: MIT
 - Sistemas: Android
 - Sitio: <https://github.com/Marwes/combine>
-- Textos: [30](#texto-30)
+- Textos: [27](#texto-27)
 
 ### concurrent-queue 2.5.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/concurrent-queue>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### const-random 0.1.18
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/tkaitchuck/constrandom>
-- Textos: [13](#texto-13), [31](#texto-31)
+- Textos: [11](#texto-11), [28](#texto-28)
 
 ### constant_time_eq 0.6.2
 
 - Licencia: CC0-1.0 OR MIT-0 OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://codeberg.org/cesarb/constant_time_eq>
-- Textos: [10](#texto-10), [32](#texto-32), [33](#texto-33)
+- Textos: [8](#texto-8), [29](#texto-29), [30](#texto-30)
 
 ### cookie 0.18.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/SergioBenitez/cookie-rs>
-- Textos: [34](#texto-34), [35](#texto-35)
+- Textos: [31](#texto-31), [32](#texto-32)
 
 ### core-foundation 0.10.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/servo/core-foundation-rs>
-- Textos: [13](#texto-13), [36](#texto-36)
+- Textos: [11](#texto-11), [33](#texto-33)
 
 ### core-foundation 0.9.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/servo/core-foundation-rs>
-- Textos: [13](#texto-13), [36](#texto-36)
+- Textos: [11](#texto-11), [33](#texto-33)
 
 ### core-foundation-sys 0.8.7
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, iOS
+- Sistemas: macOS
 - Sitio: <https://github.com/servo/core-foundation-rs>
-- Textos: [13](#texto-13), [36](#texto-36)
+- Textos: [11](#texto-11), [33](#texto-33)
 
 ### core-graphics 0.25.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/servo/core-foundation-rs>
-- Textos: [37](#texto-37), [13](#texto-13), [36](#texto-36)
+- Textos: [34](#texto-34), [11](#texto-11), [33](#texto-33)
 
 ### core-graphics-types 0.2.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/servo/core-foundation-rs>
-- Textos: [13](#texto-13), [36](#texto-36)
+- Textos: [11](#texto-11), [33](#texto-33)
 
 ### cpufeatures 0.2.17
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/RustCrypto/utils>
-- Textos: [13](#texto-13), [38](#texto-38)
+- Textos: [11](#texto-11), [35](#texto-35)
 
 ### cpufeatures 0.3.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/RustCrypto/utils>
-- Textos: [13](#texto-13), [39](#texto-39)
+- Textos: [11](#texto-11), [36](#texto-36)
 
 ### crc32fast 1.5.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/srijs/rust-crc32fast>
-- Textos: [13](#texto-13), [40](#texto-40)
+- Textos: [11](#texto-11), [37](#texto-37)
 
 ### crossbeam-channel 0.5.17
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/crossbeam-rs/crossbeam>
-- Textos: [13](#texto-13), [41](#texto-41), [42](#texto-42)
+- Textos: [11](#texto-11), [38](#texto-38), [39](#texto-39)
 
 ### crossbeam-utils 0.8.23
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/crossbeam-rs/crossbeam>
-- Textos: [13](#texto-13), [41](#texto-41)
+- Textos: [11](#texto-11), [38](#texto-38)
 
 ### crypto-common 0.1.7
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/RustCrypto/traits>
-- Textos: [13](#texto-13), [43](#texto-43)
+- Textos: [11](#texto-11), [40](#texto-40)
 
 ### ctor 1.0.13
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/mmastrac/linktime>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### data-encoding 2.11.1
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/ia0/data-encoding>
-- Textos: [44](#texto-44)
+- Textos: [41](#texto-41)
 
 ### dbus 0.9.12
 
 - Licencia: Apache-2.0/MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/diwic/dbus-rs>
-- Textos: [45](#texto-45), [46](#texto-46)
+- Textos: [42](#texto-42), [43](#texto-43)
 
 ### deranged 0.5.9
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/jhpratt/deranged>
-- Textos: [47](#texto-47), [48](#texto-48)
+- Textos: [44](#texto-44), [45](#texto-45)
 
 ### digest 0.10.7
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/RustCrypto/traits>
-- Textos: [13](#texto-13), [49](#texto-49)
+- Textos: [11](#texto-11), [46](#texto-46)
 
 ### dirs 6.0.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Linux
 - Sitio: <https://github.com/soc/dirs-rs>
-- Textos: [50](#texto-50), [51](#texto-51)
+- Textos: [47](#texto-47), [48](#texto-48)
 
 ### dirs 7.0.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://codeberg.org/dirs/dirs-rs>
-- Textos: [50](#texto-50), [51](#texto-51)
+- Textos: [47](#texto-47), [48](#texto-48)
 
 ### dirs-sys 0.5.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/dirs-dev/dirs-sys-rs>
-- Textos: [50](#texto-50), [51](#texto-51)
+- Textos: [47](#texto-47), [48](#texto-48)
 
 ### dispatch2 0.3.1
 
@@ -494,35 +480,35 @@ ella, en usr/share/doc.
 - Sistemas: Linux
 - Sitio: <https://github.com/OpenByteDev/dlopen2>
 - Autores: Szymon Wieloch, Ahmed Masud, OpenByte
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
 ### dlv-list 0.5.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/sgodwincs/dlv-list-rs>
-- Textos: [10](#texto-10), [52](#texto-52)
+- Textos: [8](#texto-8), [49](#texto-49)
 
 ### dpi 0.1.2
 
 - Licencia: Apache-2.0 AND MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-windowing/winit>
-- Textos: [13](#texto-13), [53](#texto-53)
+- Textos: [11](#texto-11), [50](#texto-50)
 
 ### dunce 1.0.5
 
 - Licencia: CC0-1.0 OR MIT-0 OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://gitlab.com/kornelski/dunce>
-- Textos: [32](#texto-32)
+- Textos: [29](#texto-29)
 
 ### embed_plist 1.2.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/nvzqz/embed-plist-rs>
-- Textos: [13](#texto-13), [54](#texto-54)
+- Textos: [11](#texto-11), [51](#texto-51)
 
 ### endi 1.1.1
 
@@ -536,189 +522,189 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/meithecatte/enumflags2>
-- Textos: [55](#texto-55), [56](#texto-56)
+- Textos: [52](#texto-52), [53](#texto-53)
 
 ### equivalent 1.0.3
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/indexmap-rs/equivalent>
-- Textos: [13](#texto-13), [57](#texto-57)
+- Textos: [11](#texto-11), [54](#texto-54)
 
 ### erased-serde 0.4.11
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dtolnay/erased-serde>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### errno 0.3.15
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Linux, Android, iOS
 - Sitio: <https://github.com/lambda-fairy/rust-errno>
-- Textos: [13](#texto-13), [58](#texto-58)
+- Textos: [11](#texto-11), [55](#texto-55)
 
 ### event-listener 5.4.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/event-listener>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### event-listener-strategy 0.5.4
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/event-listener-strategy>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### FAST Element (@microsoft/fast-element) y @microsoft/focusgroup-polyfill
 
 - Licencia: MIT
 - Sistemas: Windows
 - Autores: Microsoft Corporation
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### fastrand 2.5.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/smol-rs/fastrand>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### fdeflate 0.3.7
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/image-rs/fdeflate>
-- Textos: [10](#texto-10), [59](#texto-59)
+- Textos: [8](#texto-8), [56](#texto-56)
 
 ### field-offset 0.3.6
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/Diggsey/rust-field-offset>
-- Textos: [10](#texto-10), [60](#texto-60)
+- Textos: [8](#texto-8), [57](#texto-57)
 
 ### filetime 0.2.30
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: macOS, Linux
 - Sitio: <https://github.com/alexcrichton/filetime>
-- Textos: [13](#texto-13), [27](#texto-27)
+- Textos: [11](#texto-11), [25](#texto-25)
 
 ### flate2 1.1.11
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-lang/flate2-rs>
-- Textos: [13](#texto-13), [61](#texto-61)
+- Textos: [11](#texto-11), [58](#texto-58)
 
 ### Fluent UI Web Components y Fluent UI Tokens (@fluentui/web-components, @fluentui/tokens)
 
 - Licencia: MIT
 - Sistemas: Windows
 - Autores: Microsoft Corporation
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### fnv 1.0.7
 
 - Licencia: Apache-2.0 / MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/servo/rust-fnv>
-- Textos: [13](#texto-13), [62](#texto-62)
+- Textos: [11](#texto-11), [59](#texto-59)
 
 ### foreign-types 0.5.0
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/sfackler/foreign-types>
-- Textos: [13](#texto-13), [63](#texto-63)
+- Textos: [11](#texto-11), [60](#texto-60)
 
 ### foreign-types-shared 0.3.1
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/sfackler/foreign-types>
-- Textos: [13](#texto-13), [63](#texto-63)
+- Textos: [11](#texto-11), [60](#texto-60)
 
 ### form_urlencoded 1.2.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/servo/rust-url>
-- Textos: [13](#texto-13), [64](#texto-64)
+- Textos: [11](#texto-11), [61](#texto-61)
 
 ### futures-channel 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### futures-core 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### futures-executor 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### futures-io 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### futures-lite 2.6.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/futures-lite>
-- Textos: [13](#texto-13), [3](#texto-3), [15](#texto-15)
+- Textos: [11](#texto-11), [3](#texto-3), [13](#texto-13)
 
 ### futures-sink 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### futures-task 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### futures-util 0.3.34
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/futures-rs>
-- Textos: [65](#texto-65), [66](#texto-66)
+- Textos: [62](#texto-62), [63](#texto-63)
 
 ### gdk 0.18.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk3-rs>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### gdk-pixbuf 0.18.5
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk-rs-core>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### gdk-pixbuf-sys 0.18.0
 
@@ -746,7 +732,7 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk3-rs>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### gdkx11-sys 0.18.2
 
@@ -760,42 +746,42 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/fizyk20/generic-array.git>
-- Textos: [67](#texto-67)
+- Textos: [64](#texto-64)
 
 ### gethostname 1.1.0
 
 - Licencia: Apache-2.0
 - Sistemas: todos
 - Sitio: <https://codeberg.org/swsnr/gethostname.rs.git>
-- Textos: [13](#texto-13)
+- Textos: [11](#texto-11)
 
 ### getrandom 0.2.17
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-random/getrandom>
-- Textos: [68](#texto-68), [69](#texto-69)
+- Textos: [65](#texto-65), [66](#texto-66)
 
 ### getrandom 0.3.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-random/getrandom>
-- Textos: [68](#texto-68), [70](#texto-70)
+- Textos: [65](#texto-65), [67](#texto-67)
 
 ### getrandom 0.4.3
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/rust-random/getrandom>
-- Textos: [68](#texto-68), [71](#texto-71)
+- Textos: [65](#texto-65), [68](#texto-68)
 
 ### gio 0.18.4
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk-rs-core>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### gio-sys 0.18.1
 
@@ -809,7 +795,7 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk-rs-core>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### glib-sys 0.18.1
 
@@ -823,7 +809,7 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-lang/glob>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### gobject-sys 0.18.0
 
@@ -837,7 +823,7 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk3-rs>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### gtk-sys 0.18.2
 
@@ -851,252 +837,273 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/rust-lang/hashbrown>
-- Textos: [13](#texto-13), [31](#texto-31)
+- Textos: [11](#texto-11), [28](#texto-28)
 
 ### hashbrown 0.17.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/hashbrown>
-- Textos: [13](#texto-13), [31](#texto-31)
+- Textos: [11](#texto-11), [28](#texto-28)
 
 ### heck 0.5.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/withoutboats/heck>
-- Textos: [13](#texto-13), [72](#texto-72)
+- Textos: [11](#texto-11), [69](#texto-69)
 
 ### hex 0.4.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/KokaKiwi/rust-hex>
-- Textos: [13](#texto-13), [73](#texto-73)
+- Textos: [11](#texto-11), [70](#texto-70)
 
 ### http 1.5.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/hyperium/http>
-- Textos: [74](#texto-74), [75](#texto-75)
+- Textos: [71](#texto-71), [72](#texto-72)
 
 ### http-body 1.1.0
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hyperium/http-body>
-- Textos: [76](#texto-76)
+- Textos: [73](#texto-73)
 
 ### http-body-util 0.1.5
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hyperium/http-body>
-- Textos: [76](#texto-76)
+- Textos: [73](#texto-73)
 
 ### httparse 1.10.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/seanmonstar/httparse>
-- Textos: [13](#texto-13), [77](#texto-77)
+- Textos: [11](#texto-11), [74](#texto-74)
 
 ### hyper 1.12.0
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hyperium/hyper>
-- Textos: [78](#texto-78)
+- Textos: [75](#texto-75)
 
 ### hyper-rustls 0.27.10
 
 - Licencia: Apache-2.0 OR ISC OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/rustls/hyper-rustls>
-- Textos: [13](#texto-13), [79](#texto-79), [80](#texto-80)
+- Textos: [11](#texto-11), [76](#texto-76), [77](#texto-77)
 
 ### hyper-util 0.1.21
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hyperium/hyper-util>
-- Textos: [81](#texto-81)
-
-### iana-time-zone 0.1.65
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Linux, Android, iOS
-- Sitio: <https://github.com/strawlab/iana-time-zone>
-- Textos: [82](#texto-82), [83](#texto-83)
+- Textos: [78](#texto-78)
 
 ### icu_collections 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### icu_locale_core 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### icu_normalizer 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### icu_normalizer_data 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### icu_properties 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### icu_properties_data 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### icu_provider 2.4.0
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### idna 1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/servo/rust-url/>
-- Textos: [13](#texto-13), [85](#texto-85)
+- Textos: [11](#texto-11), [80](#texto-80)
 
 ### idna_adapter 1.2.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hsivonen/idna_adapter>
-- Textos: [13](#texto-13), [86](#texto-86)
+- Textos: [11](#texto-11), [81](#texto-81)
 
 ### image 0.25.10
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/image-rs/image>
-- Textos: [10](#texto-10), [59](#texto-59)
+- Textos: [8](#texto-8), [56](#texto-56)
 
 ### indexmap 2.14.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/indexmap-rs/indexmap>
-- Textos: [13](#texto-13), [87](#texto-87)
+- Textos: [11](#texto-11), [82](#texto-82)
 
 ### infer 0.22.0
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/bojand/infer>
-- Textos: [88](#texto-88)
+- Textos: [83](#texto-83)
 
 ### ipnet 2.12.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/krisprice/ipnet>
-- Textos: [89](#texto-89), [90](#texto-90)
+- Textos: [84](#texto-84), [85](#texto-85)
 
 ### is-docker 0.2.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/TheLarkInn/is-docker>
-- Textos: [91](#texto-91)
+- Textos: [86](#texto-86)
 
 ### is-wsl 0.4.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/TheLarkInn/is-wsl>
-- Textos: [91](#texto-91)
+- Textos: [86](#texto-86)
 
 ### itoa 1.0.19
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/dtolnay/itoa>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### javascriptcore-rs 1.1.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/tauri-apps/javascriptcore-rs>
-- Textos: [92](#texto-92)
+- Textos: [87](#texto-87)
 
 ### javascriptcore-rs-sys 1.1.1
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/tauri-apps/javascriptcore-rs>
-- Textos: [93](#texto-93)
+- Textos: [88](#texto-88)
+
+### jiff 1.1.1
+
+- Licencia: Unlicense OR MIT
+- Sistemas: todos
+- Sitio: <https://github.com/BurntSushi/jiff>
+- Textos: [4](#texto-4), [5](#texto-5), [6](#texto-6)
+
+### jiff-core 1.1.1
+
+- Licencia: Unlicense OR MIT
+- Sistemas: todos
+- Sitio: <https://github.com/BurntSushi/jiff>
+- Textos: [4](#texto-4), [5](#texto-5), [6](#texto-6)
+
+### jiff-tzdb 1.0.0
+
+- Licencia: Unlicense OR MIT
+- Sistemas: Windows, iOS
+- Sitio: <https://github.com/BurntSushi/jiff>
+- Textos: [4](#texto-4), [5](#texto-5), [6](#texto-6)
+
+### jiff-tzdb-platform 1.0.0
+
+- Licencia: Unlicense OR MIT
+- Sistemas: Windows
+- Sitio: <https://github.com/BurntSushi/jiff>
+- Textos: [4](#texto-4), [5](#texto-5), [6](#texto-6)
 
 ### jni 0.21.1
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: Android
 - Sitio: <https://github.com/jni-rs/jni-rs>
-- Textos: [13](#texto-13), [94](#texto-94)
+- Textos: [11](#texto-11), [89](#texto-89)
 
 ### jni-sys 0.3.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Android
 - Sitio: <https://github.com/jni-rs/jni-sys>
-- Textos: [13](#texto-13), [95](#texto-95)
+- Textos: [11](#texto-11), [90](#texto-90)
 
 ### jni-sys 0.4.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Android
 - Sitio: <https://github.com/jni-rs/jni-sys>
-- Textos: [13](#texto-13), [95](#texto-95)
+- Textos: [11](#texto-11), [90](#texto-90)
 
 ### json-patch 4.2.0
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/idubrov/json-patch>
-- Textos: [13](#texto-13), [96](#texto-96)
+- Textos: [11](#texto-11), [91](#texto-91)
 
 ### jsonptr 0.7.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/chanced/jsonptr>
-- Textos: [97](#texto-97), [98](#texto-98)
+- Textos: [92](#texto-92), [93](#texto-93)
 
 ### keyboard-types 0.8.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-windowing/keyboard-types>
-- Textos: [13](#texto-13), [99](#texto-99)
+- Textos: [11](#texto-11), [94](#texto-94)
 
 ### Kotlin y kotlinx.coroutines
 
@@ -1109,7 +1116,7 @@ ella, en usr/share/doc.
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
-- Textos: [13](#texto-13), [100](#texto-100)
+- Textos: [11](#texto-11), [95](#texto-95)
 
 ### libappindicator-sys 0.9.0
 
@@ -1123,49 +1130,49 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/libc>
-- Textos: [10](#texto-10), [101](#texto-101)
+- Textos: [8](#texto-8), [96](#texto-96)
 
 ### libdbus-sys 0.2.7
 
 - Licencia: Apache-2.0/MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/diwic/dbus-rs>
-- Textos: [45](#texto-45), [46](#texto-46)
+- Textos: [42](#texto-42), [43](#texto-43)
 
 ### libloading 0.7.4
 
 - Licencia: ISC
 - Sistemas: Linux
 - Sitio: <https://github.com/nagisa/rust_libloading/>
-- Textos: [102](#texto-102)
+- Textos: [97](#texto-97)
 
 ### linux-raw-sys 0.12.1
 
 - Licencia: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 - Sistemas: Linux, Android
 - Sitio: <https://github.com/sunfishcode/linux-raw-sys>
-- Textos: [103](#texto-103), [13](#texto-13), [3](#texto-3)
+- Textos: [98](#texto-98), [11](#texto-11), [3](#texto-3)
 
 ### litemap 0.8.3
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### lock_api 0.4.14
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows, Linux
 - Sitio: <https://github.com/Amanieu/parking_lot>
-- Textos: [13](#texto-13), [104](#texto-104)
+- Textos: [11](#texto-11), [99](#texto-99)
 
 ### log 0.4.35
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/log>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### mac-notification-sys 0.6.15
 
@@ -1201,91 +1208,91 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/Gilnaa/memoffset>
-- Textos: [105](#texto-105)
+- Textos: [100](#texto-100)
 
 ### Microsoft WebView2 Loader (WebView2LoaderStatic.lib)
 
 - Licencia: BSD-3-Clause
 - Sistemas: Windows
 - Autores: Microsoft Corporation
-- Textos: [218](#texto-218)
+- Textos: [213](#texto-213)
 
 ### mime 0.3.18
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/hyperium/mime>
-- Textos: [13](#texto-13), [106](#texto-106)
+- Textos: [11](#texto-11), [101](#texto-101)
 
 ### minisign-verify 0.3.2
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/jedisct1/rust-minisign-verify>
-- Textos: [107](#texto-107)
+- Textos: [102](#texto-102)
 
 ### miniz_oxide 0.8.9
 
 - Licencia: MIT OR Zlib OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide>
-- Textos: [108](#texto-108), [10](#texto-10), [109](#texto-109)
+- Textos: [103](#texto-103), [8](#texto-8), [104](#texto-104)
 
 ### miniz_oxide 0.9.1
 
 - Licencia: MIT OR Zlib OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide>
-- Textos: [108](#texto-108), [10](#texto-10), [109](#texto-109)
+- Textos: [103](#texto-103), [8](#texto-8), [104](#texto-104)
 
 ### mio 1.2.4
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/mio>
-- Textos: [110](#texto-110)
+- Textos: [105](#texto-105)
 
 ### moxcms 0.8.1
 
 - Licencia: BSD-3-Clause OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/awxkee/moxcms.git>
-- Textos: [111](#texto-111), [112](#texto-112)
+- Textos: [106](#texto-106), [107](#texto-107)
 
 ### muda 0.20.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/muda>
-- Textos: [13](#texto-13), [113](#texto-113)
+- Textos: [11](#texto-11), [108](#texto-108)
 
 ### nix 0.31.4
 
 - Licencia: MIT
 - Sistemas: macOS, Linux
 - Sitio: <https://github.com/nix-rust/nix>
-- Textos: [114](#texto-114)
+- Textos: [109](#texto-109)
 
 ### notify-rust 4.19.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/hoodie/notify-rust>
-- Textos: [13](#texto-13), [115](#texto-115)
+- Textos: [11](#texto-11), [110](#texto-110)
 
 ### num-conv 0.2.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/jhpratt/num-conv>
-- Textos: [10](#texto-10), [116](#texto-116)
+- Textos: [8](#texto-8), [111](#texto-111)
 
 ### num-traits 0.2.19
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: todos
+- Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-num/num-traits>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### objc2 0.6.5
 
@@ -1293,7 +1300,7 @@ ella, en usr/share/doc.
 - Sistemas: macOS
 - Sitio: <https://github.com/madsmtm/objc2>
 - Autores: Mads Marquart
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
 ### objc2-app-kit 0.3.2
 
@@ -1306,7 +1313,7 @@ ella, en usr/share/doc.
 ### objc2-core-foundation 0.3.2
 
 - Licencia: Zlib OR Apache-2.0 OR MIT
-- Sistemas: macOS
+- Sistemas: macOS, iOS
 - Sitio: <https://github.com/madsmtm/objc2>
 - Autores: los que indica su sitio
 - Textos: [2](#texto-2)
@@ -1325,7 +1332,7 @@ ella, en usr/share/doc.
 - Sistemas: macOS
 - Sitio: <https://github.com/madsmtm/objc2>
 - Autores: Mads Marquart
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
 ### objc2-exception-helper 0.1.1
 
@@ -1341,7 +1348,7 @@ ella, en usr/share/doc.
 - Sistemas: macOS
 - Sitio: <https://github.com/madsmtm/objc2>
 - Autores: los que indica su sitio
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
 ### objc2-osa-kit 0.3.2
 
@@ -1375,6 +1382,14 @@ ella, en usr/share/doc.
 - Autores: los que indica su sitio
 - Textos: [2](#texto-2)
 
+### objc2-system-configuration 0.3.2
+
+- Licencia: Zlib OR Apache-2.0 OR MIT
+- Sistemas: macOS, iOS
+- Sitio: <https://github.com/madsmtm/objc2>
+- Autores: los que indica su sitio
+- Textos: [2](#texto-2)
+
 ### objc2-web-kit 0.3.2
 
 - Licencia: Zlib OR Apache-2.0 OR MIT
@@ -1388,63 +1403,63 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/matklad/once_cell>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### open 5.4.5
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/Byron/open-rs>
-- Textos: [117](#texto-117)
+- Textos: [112](#texto-112)
 
 ### openssl-probe 0.2.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/rustls/openssl-probe>
-- Textos: [13](#texto-13), [27](#texto-27)
+- Textos: [11](#texto-11), [25](#texto-25)
 
 ### option-ext 0.2.0
 
 - Licencia: MPL-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/soc/option-ext.git>
-- Textos: [118](#texto-118)
+- Textos: [113](#texto-113)
 
 ### ordered-multimap 0.7.3
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/sgodwincs/ordered-multimap-rs>
-- Textos: [119](#texto-119)
+- Textos: [114](#texto-114)
 
 ### ordered-stream 0.2.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/danieldg/ordered-stream>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### os_info 3.15.0
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/stanislav-tkach/os_info>
-- Textos: [120](#texto-120)
+- Textos: [115](#texto-115)
 
 ### osakit 0.3.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/mdevils/rust-osakit>
-- Textos: [10](#texto-10), [121](#texto-121)
+- Textos: [8](#texto-8), [116](#texto-116)
 
 ### pango 0.18.3
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/gtk-rs/gtk-rs-core>
-- Textos: [14](#texto-14), [3](#texto-3)
+- Textos: [12](#texto-12), [3](#texto-3)
 
 ### pango-sys 0.18.0
 
@@ -1458,840 +1473,840 @@ ella, en usr/share/doc.
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/parking>
-- Textos: [13](#texto-13), [3](#texto-3), [122](#texto-122)
+- Textos: [11](#texto-11), [3](#texto-3), [117](#texto-117)
 
 ### parking_lot 0.12.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows, Linux
 - Sitio: <https://github.com/Amanieu/parking_lot>
-- Textos: [13](#texto-13), [104](#texto-104)
+- Textos: [11](#texto-11), [99](#texto-99)
 
 ### parking_lot_core 0.9.12
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows, Linux
 - Sitio: <https://github.com/Amanieu/parking_lot>
-- Textos: [13](#texto-13), [104](#texto-104)
+- Textos: [11](#texto-11), [99](#texto-99)
 
 ### percent-encoding 2.3.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/servo/rust-url/>
-- Textos: [13](#texto-13), [85](#texto-85)
+- Textos: [11](#texto-11), [80](#texto-80)
 
 ### phf 0.13.1
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-phf/rust-phf>
-- Textos: [123](#texto-123)
+- Textos: [118](#texto-118)
 
 ### phf_shared 0.13.1
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-phf/rust-phf>
-- Textos: [123](#texto-123)
+- Textos: [118](#texto-118)
 
 ### pin-project-lite 0.2.19
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/taiki-e/pin-project-lite>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### piper 0.2.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/piper>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### plist 1.10.3
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/ebarnard/rust-plist/>
-- Textos: [124](#texto-124)
+- Textos: [119](#texto-119)
 
 ### png 0.18.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/image-rs/image-png>
-- Textos: [13](#texto-13), [125](#texto-125)
+- Textos: [11](#texto-11), [120](#texto-120)
 
 ### polling 3.11.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/smol-rs/polling>
-- Textos: [13](#texto-13), [3](#texto-3)
+- Textos: [11](#texto-11), [3](#texto-3)
 
 ### potential_utf 0.1.6
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### powerfmt 0.2.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/jhpratt/powerfmt>
-- Textos: [126](#texto-126), [127](#texto-127)
+- Textos: [121](#texto-121), [122](#texto-122)
 
 ### ppv-lite86 0.2.21
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/cryptocorrosion/cryptocorrosion>
-- Textos: [128](#texto-128), [129](#texto-129)
+- Textos: [123](#texto-123), [124](#texto-124)
 
 ### proc-macro2 1.0.107
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/dtolnay/proc-macro2>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### pxfm 0.1.30
 
 - Licencia: BSD-3-Clause OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/awxkee/pxfm>
-- Textos: [111](#texto-111), [112](#texto-112)
+- Textos: [106](#texto-106), [107](#texto-107)
 
 ### quick-xml 0.42.0
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tafia/quick-xml>
-- Textos: [130](#texto-130)
+- Textos: [125](#texto-125)
 
 ### quote 1.0.47
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/dtolnay/quote>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### rand 0.10.3
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/rust-random/rand>
-- Textos: [131](#texto-131), [132](#texto-132), [133](#texto-133)
+- Textos: [126](#texto-126), [127](#texto-127), [128](#texto-128)
 
 ### rand 0.8.8
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-random/rand>
-- Textos: [131](#texto-131), [132](#texto-132), [133](#texto-133)
+- Textos: [126](#texto-126), [127](#texto-127), [128](#texto-128)
 
 ### rand_chacha 0.3.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-random/rand>
-- Textos: [131](#texto-131), [68](#texto-68), [133](#texto-133)
+- Textos: [126](#texto-126), [65](#texto-65), [128](#texto-128)
 
 ### rand_core 0.10.1
 
 - Licencia: MIT OR Apache-2.0
-- Sistemas: macOS, Windows, Linux
+- Sistemas: todos
 - Sitio: <https://github.com/rust-random/rand_core>
-- Textos: [134](#texto-134), [135](#texto-135), [136](#texto-136)
+- Textos: [129](#texto-129), [130](#texto-130), [131](#texto-131)
 
 ### rand_core 0.6.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-random/rand>
-- Textos: [131](#texto-131), [135](#texto-135), [133](#texto-133)
+- Textos: [126](#texto-126), [130](#texto-130), [128](#texto-128)
 
 ### raw-window-handle 0.6.2
 
 - Licencia: MIT OR Apache-2.0 OR Zlib
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-windowing/raw-window-handle>
-- Textos: [10](#texto-10), [137](#texto-137), [138](#texto-138)
+- Textos: [8](#texto-8), [132](#texto-132), [133](#texto-133)
 
 ### regex 1.13.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-lang/regex>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### regex-automata 0.4.18
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-lang/regex>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### regex-syntax 0.8.11
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rust-lang/regex>
-- Textos: [13](#texto-13), [19](#texto-19)
+- Textos: [11](#texto-11), [17](#texto-17)
 
 ### reqwest 0.12.28
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/seanmonstar/reqwest>
-- Textos: [139](#texto-139), [140](#texto-140)
+- Textos: [134](#texto-134), [135](#texto-135)
 
 ### reqwest 0.13.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/seanmonstar/reqwest>
-- Textos: [139](#texto-139), [141](#texto-141)
+- Textos: [134](#texto-134), [136](#texto-136)
 
 ### rfd 0.17.2
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/PolyMeilex/rfd>
-- Textos: [142](#texto-142)
+- Textos: [137](#texto-137)
 
 ### ring 0.17.14
 
 - Licencia: Apache-2.0 AND ISC
 - Sistemas: todos
 - Sitio: <https://github.com/briansmith/ring>
-- Textos: [143](#texto-143), [144](#texto-144), [145](#texto-145)
+- Textos: [138](#texto-138), [139](#texto-139), [140](#texto-140)
 
 ### rust-ini 0.21.3
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/zonyitoo/rust-ini>
-- Textos: [146](#texto-146)
+- Textos: [141](#texto-141)
 
 ### rustix 1.1.6
 
 - Licencia: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 - Sistemas: macOS, Linux, Android, iOS
 - Sitio: <https://github.com/bytecodealliance/rustix>
-- Textos: [147](#texto-147), [13](#texto-13), [3](#texto-3)
+- Textos: [142](#texto-142), [11](#texto-11), [3](#texto-3)
 
 ### rustls 0.23.46
 
 - Licencia: Apache-2.0 OR ISC OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/rustls/rustls>
-- Textos: [13](#texto-13), [79](#texto-79), [80](#texto-80)
+- Textos: [11](#texto-11), [76](#texto-76), [77](#texto-77)
 
 ### rustls-native-certs 0.8.5
 
 - Licencia: Apache-2.0 OR ISC OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rustls/rustls-native-certs>
-- Textos: [148](#texto-148), [13](#texto-13), [79](#texto-79), [80](#texto-80)
+- Textos: [143](#texto-143), [11](#texto-11), [76](#texto-76), [77](#texto-77)
 
 ### rustls-pki-types 1.16.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rustls/pki-types>
-- Textos: [149](#texto-149), [150](#texto-150)
+- Textos: [144](#texto-144), [145](#texto-145)
 
 ### rustls-platform-verifier 0.7.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/rustls/rustls-platform-verifier>
-- Textos: [13](#texto-13), [151](#texto-151)
+- Textos: [11](#texto-11), [146](#texto-146)
 
 ### rustls-webpki 0.103.17
 
 - Licencia: ISC
 - Sistemas: todos
 - Sitio: <https://github.com/rustls/webpki>
-- Textos: [152](#texto-152)
+- Textos: [147](#texto-147)
 
 ### ryu 1.0.23
 
 - Licencia: Apache-2.0 OR BSL-1.0
 - Sistemas: todos
 - Sitio: <https://github.com/dtolnay/ryu>
-- Textos: [10](#texto-10), [153](#texto-153)
+- Textos: [8](#texto-8), [148](#texto-148)
 
 ### same-file 1.0.6
 
 - Licencia: Unlicense/MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/BurntSushi/same-file>
-- Textos: [4](#texto-4), [154](#texto-154), [6](#texto-6)
+- Textos: [4](#texto-4), [149](#texto-149), [6](#texto-6)
 
 ### schannel 0.1.30
 
 - Licencia: MIT
 - Sistemas: Windows
 - Sitio: <https://github.com/steffengy/schannel-rs>
-- Textos: [155](#texto-155)
+- Textos: [150](#texto-150)
 
 ### scopeguard 1.2.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows, Linux
 - Sitio: <https://github.com/bluss/scopeguard>
-- Textos: [13](#texto-13), [156](#texto-156)
+- Textos: [11](#texto-11), [151](#texto-151)
 
 ### security-framework 3.7.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/kornelski/rust-security-framework>
-- Textos: [13](#texto-13), [157](#texto-157)
+- Textos: [11](#texto-11), [152](#texto-152)
 
 ### security-framework-sys 2.17.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/kornelski/rust-security-framework>
-- Textos: [13](#texto-13), [157](#texto-157)
+- Textos: [11](#texto-11), [152](#texto-152)
 
 ### semver 1.0.28
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dtolnay/semver>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### serde 1.0.230
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/serde-rs/serde>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### serde-untagged 0.1.9
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dtolnay/serde-untagged>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### serde_core 1.0.230
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/serde-rs/serde>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### serde_json 1.0.157
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/serde-rs/json>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### serde_spanned 1.1.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [158](#texto-158), [159](#texto-159)
+- Textos: [153](#texto-153), [154](#texto-154)
 
 ### serde_urlencoded 0.7.1
 
 - Licencia: MIT/Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/nox/serde_urlencoded>
-- Textos: [10](#texto-10), [160](#texto-160)
+- Textos: [8](#texto-8), [155](#texto-155)
 
 ### serde_with 3.24.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/jonasbb/serde_with/>
-- Textos: [13](#texto-13), [161](#texto-161)
+- Textos: [11](#texto-11), [156](#texto-156)
 
 ### serialize-to-javascript 0.1.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/chippers/serialize-to-javascript>
-- Textos: [13](#texto-13), [162](#texto-162)
+- Textos: [11](#texto-11), [157](#texto-157)
 
 ### sha1 0.10.7
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/RustCrypto/hashes>
-- Textos: [13](#texto-13), [163](#texto-163)
+- Textos: [11](#texto-11), [158](#texto-158)
 
 ### signal-hook-registry 1.4.8
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/vorner/signal-hook>
-- Textos: [13](#texto-13), [164](#texto-164)
+- Textos: [11](#texto-11), [159](#texto-159)
 
 ### simd-adler32 0.3.10
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/mcountryman/simd-adler32>
-- Textos: [165](#texto-165)
+- Textos: [160](#texto-160)
 
 ### siphasher 1.0.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/jedisct1/rust-siphash>
-- Textos: [166](#texto-166), [13](#texto-13), [3](#texto-3)
+- Textos: [161](#texto-161), [11](#texto-11), [3](#texto-3)
 
 ### slab 0.4.12
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/slab>
-- Textos: [167](#texto-167)
+- Textos: [162](#texto-162)
 
 ### smallvec 1.16.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/servo/rust-smallvec>
-- Textos: [13](#texto-13), [168](#texto-168)
+- Textos: [11](#texto-11), [163](#texto-163)
 
 ### smappservice-rs 0.1.3
 
 - Licencia: MIT
 - Sistemas: macOS
 - Sitio: <https://github.com/gethopp/smappservice-rs>
-- Textos: [169](#texto-169)
+- Textos: [164](#texto-164)
 
 ### socket2 0.6.5
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rust-lang/socket2>
-- Textos: [13](#texto-13), [27](#texto-27)
+- Textos: [11](#texto-11), [25](#texto-25)
 
 ### softbuffer 0.4.8
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/rust-windowing/softbuffer>
-- Textos: [170](#texto-170), [171](#texto-171)
+- Textos: [165](#texto-165), [166](#texto-166)
 
 ### soup3 0.5.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://gitlab.gnome.org/World/Rust/soup3-rs>
-- Textos: [93](#texto-93)
+- Textos: [88](#texto-88)
 
 ### soup3-sys 0.5.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://gitlab.gnome.org/World/Rust/soup3-rs>
-- Textos: [93](#texto-93)
+- Textos: [88](#texto-88)
 
 ### stable_deref_trait 1.2.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/storyyeller/stable_deref_trait>
-- Textos: [13](#texto-13), [172](#texto-172)
+- Textos: [11](#texto-11), [167](#texto-167)
 
 ### subtle 2.6.1
 
 - Licencia: BSD-3-Clause
 - Sistemas: todos
 - Sitio: <https://github.com/dalek-cryptography/subtle>
-- Textos: [173](#texto-173)
+- Textos: [168](#texto-168)
 
 ### syn 3.0.10
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Linux
 - Sitio: <https://github.com/dtolnay/syn>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### sync_wrapper 1.0.2
 
 - Licencia: Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/Actyx/sync_wrapper>
-- Textos: [10](#texto-10)
+- Textos: [8](#texto-8)
 
 ### system-configuration 0.7.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/mullvad/system-configuration-rs>
-- Textos: [13](#texto-13), [174](#texto-174)
+- Textos: [11](#texto-11), [169](#texto-169)
 
 ### system-configuration-sys 0.6.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS
 - Sitio: <https://github.com/mullvad/system-configuration-rs>
-- Textos: [13](#texto-13), [174](#texto-174)
+- Textos: [11](#texto-11), [169](#texto-169)
 
 ### tao 0.37.2
 
 - Licencia: Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/tao>
-- Textos: [13](#texto-13)
+- Textos: [11](#texto-11)
 
 ### tar 0.4.47
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Linux
 - Sitio: <https://github.com/composefs/tar-rs>
-- Textos: [13](#texto-13), [175](#texto-175)
+- Textos: [11](#texto-11), [170](#texto-170)
 
 ### tauri 2.12.5
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/tauri>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-plugin-autostart 2.7.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-plugin-deep-link 2.6.3
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-plugin-dialog 2.8.4
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-plugin-fs 2.7.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-plugin-notification 2.8.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-plugin-single-instance 2.5.5
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [177](#texto-177)
+- Textos: [172](#texto-172)
 
 ### tauri-plugin-updater 2.14.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/plugins-workspace>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-runtime 2.12.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/tauri>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-runtime-wry 2.12.3
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/tauri>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-utils 2.10.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/tauri>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tauri-winrt-notification 0.8.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/tauri-apps/winrt-notification>
-- Textos: [176](#texto-176)
+- Textos: [171](#texto-171)
 
 ### tempfile 3.27.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/Stebalien/tempfile>
-- Textos: [13](#texto-13), [178](#texto-178)
+- Textos: [11](#texto-11), [173](#texto-173)
 
 ### thiserror 1.0.69
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/dtolnay/thiserror>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### thiserror 2.0.21
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/dtolnay/thiserror>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### time 0.3.55
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/time-rs/time>
-- Textos: [10](#texto-10), [179](#texto-179)
+- Textos: [8](#texto-8), [174](#texto-174)
 
 ### time-core 0.1.9
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/time-rs/time>
-- Textos: [10](#texto-10), [179](#texto-179)
+- Textos: [8](#texto-8), [174](#texto-174)
 
 ### tinystr 0.8.5
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### tokio 1.54.1
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/tokio>
-- Textos: [180](#texto-180)
+- Textos: [175](#texto-175)
 
 ### tokio-rustls 0.26.6
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/rustls/tokio-rustls>
-- Textos: [181](#texto-181), [182](#texto-182)
+- Textos: [176](#texto-176), [177](#texto-177)
 
 ### tokio-tungstenite 0.24.0
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/snapview/tokio-tungstenite>
-- Textos: [183](#texto-183)
+- Textos: [178](#texto-178)
 
 ### tokio-util 0.7.20
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/tokio>
-- Textos: [180](#texto-180)
+- Textos: [175](#texto-175)
 
 ### toml 1.2.1+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [158](#texto-158), [159](#texto-159)
+- Textos: [153](#texto-153), [154](#texto-154)
 
 ### toml_datetime 1.1.3+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [158](#texto-158), [159](#texto-159)
+- Textos: [153](#texto-153), [154](#texto-154)
 
 ### toml_edit 0.25.19+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [158](#texto-158), [159](#texto-159)
+- Textos: [153](#texto-153), [154](#texto-154)
 
 ### toml_parser 1.1.5+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [158](#texto-158), [159](#texto-159)
+- Textos: [153](#texto-153), [154](#texto-154)
 
 ### toml_writer 1.2.0+spec-1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/toml-rs/toml>
-- Textos: [158](#texto-158), [159](#texto-159)
+- Textos: [153](#texto-153), [154](#texto-154)
 
 ### tower 0.5.3
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tower-rs/tower>
-- Textos: [184](#texto-184)
+- Textos: [179](#texto-179)
 
 ### tower-http 0.6.11
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tower-rs/tower-http>
-- Textos: [185](#texto-185)
+- Textos: [180](#texto-180)
 
 ### tower-layer 0.3.3
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tower-rs/tower>
-- Textos: [184](#texto-184)
+- Textos: [179](#texto-179)
 
 ### tower-service 0.3.3
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tower-rs/tower>
-- Textos: [184](#texto-184)
+- Textos: [179](#texto-179)
 
 ### tracing 0.1.44
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/tracing>
-- Textos: [186](#texto-186)
+- Textos: [181](#texto-181)
 
 ### tracing-core 0.1.36
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/tokio-rs/tracing>
-- Textos: [186](#texto-186)
+- Textos: [181](#texto-181)
 
 ### tray-icon 0.25.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/tray-icon>
-- Textos: [13](#texto-13), [113](#texto-113)
+- Textos: [11](#texto-11), [108](#texto-108)
 
 ### try-lock 0.2.5
 
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/seanmonstar/try-lock>
-- Textos: [187](#texto-187)
+- Textos: [182](#texto-182)
 
 ### tungstenite 0.24.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/snapview/tungstenite-rs>
-- Textos: [13](#texto-13), [188](#texto-188)
+- Textos: [11](#texto-11), [183](#texto-183)
 
 ### typed-path 0.13.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/chipsenkbeil/typed-path>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### typeid 1.0.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dtolnay/typeid>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### typenum 1.20.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/paholg/typenum>
-- Textos: [189](#texto-189), [190](#texto-190), [191](#texto-191)
+- Textos: [184](#texto-184), [185](#texto-185), [186](#texto-186)
 
 ### unicode-ident 1.0.27
 
 - Licencia: (MIT OR Apache-2.0) AND Unicode-3.0
 - Sistemas: Linux
 - Sitio: <https://github.com/dtolnay/unicode-ident>
-- Textos: [10](#texto-10), [3](#texto-3), [192](#texto-192)
+- Textos: [8](#texto-8), [3](#texto-3), [187](#texto-187)
 
 ### unicode-segmentation 1.13.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/unicode-rs/unicode-segmentation>
-- Textos: [37](#texto-37), [13](#texto-13), [72](#texto-72)
+- Textos: [34](#texto-34), [11](#texto-11), [69](#texto-69)
 
 ### untrusted 0.9.0
 
 - Licencia: ISC
 - Sistemas: todos
 - Sitio: <https://github.com/briansmith/untrusted>
-- Textos: [193](#texto-193)
+- Textos: [188](#texto-188)
 
 ### url 2.5.9
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/servo/rust-url>
-- Textos: [13](#texto-13), [85](#texto-85)
+- Textos: [11](#texto-11), [80](#texto-80)
 
 ### urlpattern 0.6.0
 
 - Licencia: MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/denoland/rust-urlpattern>
-- Textos: [194](#texto-194)
+- Textos: [189](#texto-189)
 
 ### utf-8 0.7.6
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
 - Sitio: <https://github.com/SimonSapin/rust-utf8>
-- Textos: [10](#texto-10), [3](#texto-3)
+- Textos: [8](#texto-8), [3](#texto-3)
 
 ### utf8_iter 1.1.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hsivonen/utf8_iter>
-- Textos: [195](#texto-195), [13](#texto-13), [196](#texto-196)
+- Textos: [190](#texto-190), [11](#texto-11), [191](#texto-191)
 
 ### utf_types 1.0.0
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/hsivonen/utf_types>
-- Textos: [197](#texto-197), [13](#texto-13), [196](#texto-196)
+- Textos: [192](#texto-192), [11](#texto-11), [191](#texto-191)
 
 ### uuid 1.29.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/uuid-rs/uuid>
-- Textos: [13](#texto-13), [198](#texto-198)
+- Textos: [11](#texto-11), [193](#texto-193)
 
 ### walkdir 2.5.0
 
@@ -2305,42 +2320,42 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: todos
 - Sitio: <https://github.com/seanmonstar/want>
-- Textos: [199](#texto-199)
+- Textos: [194](#texto-194)
 
 ### web-time 1.1.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/daxpedda/web-time>
-- Textos: [200](#texto-200), [201](#texto-201)
+- Textos: [195](#texto-195), [196](#texto-196)
 
 ### webkit2gtk 2.0.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/tauri-apps/webkit2gtk-rs>
-- Textos: [202](#texto-202)
+- Textos: [197](#texto-197)
 
 ### webkit2gtk-sys 2.0.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/tauri-apps/webkit2gtk-rs>
-- Textos: [203](#texto-203)
+- Textos: [198](#texto-198)
 
 ### webpki-roots 0.26.11
 
 - Licencia: CDLA-Permissive-2.0
 - Sistemas: Android, iOS
 - Sitio: <https://github.com/rustls/webpki-roots>
-- Textos: [204](#texto-204)
+- Textos: [199](#texto-199)
 
 ### webpki-roots 1.0.12
 
 - Licencia: CDLA-Permissive-2.0
 - Sistemas: Android, iOS
 - Sitio: <https://github.com/rustls/webpki-roots>
-- Textos: [204](#texto-204)
+- Textos: [199](#texto-199)
 
 ### webview2-com 0.39.1
 
@@ -2348,7 +2363,7 @@ ella, en usr/share/doc.
 - Sistemas: Windows
 - Sitio: <https://github.com/wravery/webview2-rs>
 - Autores: los que indica su sitio
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
 ### webview2-com-sys 0.39.1
 
@@ -2356,147 +2371,147 @@ ella, en usr/share/doc.
 - Sistemas: Windows
 - Sitio: <https://github.com/wravery/webview2-rs>
 - Autores: los que indica su sitio
-- Textos: [59](#texto-59)
+- Textos: [56](#texto-56)
 
-### whoami 1.6.1
+### whoami 2.1.3
 
 - Licencia: Apache-2.0 OR BSL-1.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/ardaku/whoami>
-- Textos: [10](#texto-10), [153](#texto-153), [59](#texto-59)
+- Textos: [8](#texto-8), [148](#texto-148), [56](#texto-56)
 
 ### winapi-util 0.1.11
 
 - Licencia: Unlicense OR MIT
 - Sistemas: Windows
 - Sitio: <https://github.com/BurntSushi/winapi-util>
-- Textos: [4](#texto-4), [154](#texto-154), [6](#texto-6)
+- Textos: [4](#texto-4), [149](#texto-149), [6](#texto-6)
 
 ### window-vibrancy 0.8.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows
 - Sitio: <https://github.com/tauri-apps/tauri-plugin-vibrancy>
-- Textos: [13](#texto-13), [205](#texto-205)
+- Textos: [11](#texto-11), [200](#texto-200)
 
 ### windows 0.62.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-collections 0.3.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-core 0.62.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-future 0.3.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-link 0.101.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-link 0.2.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-numerics 0.3.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-registry 0.6.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-result 0.4.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-strings 0.5.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-sys 0.101.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-sys 0.52.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-sys 0.61.2
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-targets 0.52.6
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-threading 0.2.1
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows-version 0.1.7
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### windows_aarch64_msvc 0.52.6
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
 - Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [206](#texto-206)
+- Textos: [201](#texto-201)
 
 ### winnow 1.0.5
 
@@ -2510,14 +2525,14 @@ ella, en usr/share/doc.
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### wry 0.57.2
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/tauri-apps/wry>
-- Textos: [13](#texto-13), [207](#texto-207)
+- Textos: [11](#texto-11), [202](#texto-202)
 
 ### x11 2.21.0
 
@@ -2538,91 +2553,91 @@ ella, en usr/share/doc.
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Linux
 - Sitio: <https://github.com/Stebalien/xattr>
-- Textos: [13](#texto-13), [178](#texto-178)
+- Textos: [11](#texto-11), [173](#texto-173)
 
 ### yoke 0.8.4
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### zbus 5.19.1
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
-- Textos: [208](#texto-208)
+- Textos: [203](#texto-203)
 
 ### zbus 6.9.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
-- Textos: [208](#texto-208)
+- Textos: [203](#texto-203)
 
 ### zbus_names 4.3.5
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
-- Textos: [208](#texto-208)
+- Textos: [203](#texto-203)
 
 ### zbus_utils 6.2.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
-- Textos: [208](#texto-208)
+- Textos: [203](#texto-203)
 
 ### zcheapstr 1.4.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zcheapstr/>
-- Textos: [209](#texto-209)
+- Textos: [204](#texto-204)
 
 ### zerocopy 0.8.63
 
 - Licencia: BSD-2-Clause OR Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/google/zerocopy>
-- Textos: [210](#texto-210), [211](#texto-211), [212](#texto-212)
+- Textos: [205](#texto-205), [206](#texto-206), [207](#texto-207)
 
 ### zerofrom 0.1.8
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### zeroize 1.9.1
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
 - Sitio: <https://github.com/RustCrypto/utils>
-- Textos: [13](#texto-13), [213](#texto-213)
+- Textos: [11](#texto-11), [208](#texto-208)
 
 ### zerotrie 0.2.5
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### zerovec 0.11.9
 
 - Licencia: Unicode-3.0
 - Sistemas: todos
 - Sitio: <https://github.com/unicode-org/icu4x>
-- Textos: [84](#texto-84)
+- Textos: [79](#texto-79)
 
 ### zip 9.10.1
 
 - Licencia: MIT
 - Sistemas: Windows
 - Sitio: <https://github.com/zip-rs/zip2>
-- Textos: [214](#texto-214)
+- Textos: [209](#texto-209)
 
 ### zmij 1.0.23
 
@@ -2636,21 +2651,21 @@ ella, en usr/share/doc.
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zocket>
-- Textos: [215](#texto-215)
+- Textos: [210](#texto-210)
 
 ### zruntime 0.2.5
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zruntime>
-- Textos: [216](#texto-216)
+- Textos: [211](#texto-211)
 
 ### zvariant 5.15.1
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
-- Textos: [208](#texto-208)
+- Textos: [203](#texto-203)
 
 ### zvariant_utils 4.2.0
 
@@ -3392,7 +3407,7 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ### Texto 2
 
-Se aplica a: adler2, AndroidX (androidx.*), dispatch2, Kotlin y kotlinx.coroutines, libappindicator-sys, mac-notification-sys, Material Components for Android (com.google.android.material), Material Symbols (íconos), objc2-app-kit, objc2-core-foundation, objc2-core-graphics, objc2-exception-helper, objc2-osa-kit, objc2-quartz-core, objc2-security, objc2-service-management, objc2-web-kit.
+Se aplica a: adler2, AndroidX (androidx.*), dispatch2, Kotlin y kotlinx.coroutines, libappindicator-sys, mac-notification-sys, Material Components for Android (com.google.android.material), Material Symbols (íconos), objc2-app-kit, objc2-core-foundation, objc2-core-graphics, objc2-exception-helper, objc2-osa-kit, objc2-quartz-core, objc2-security, objc2-service-management, objc2-system-configuration, objc2-web-kit.
 
 ~~~~~~text
                               Apache License
@@ -3630,7 +3645,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### Texto 4
 
-Se aplica a: aho-corasick, byteorder, memchr, same-file, walkdir, winapi-util.
+Se aplica a: aho-corasick, byteorder, jiff, jiff-core, jiff-tzdb, jiff-tzdb-platform, memchr, same-file, walkdir, winapi-util.
 
 ~~~~~~text
 This project is dual-licensed under the Unlicense and MIT licenses.
@@ -3640,7 +3655,7 @@ You may use this code under the terms of either license.
 
 ### Texto 5
 
-Se aplica a: aho-corasick, byteorder, byteorder-lite, memchr, walkdir.
+Se aplica a: aho-corasick, byteorder, byteorder-lite, jiff, jiff-core, jiff-tzdb, jiff-tzdb-platform, memchr, walkdir.
 
 ~~~~~~text
 The MIT License (MIT)
@@ -3668,7 +3683,7 @@ THE SOFTWARE.
 
 ### Texto 6
 
-Se aplica a: aho-corasick, byteorder, byteorder-lite, memchr, same-file, walkdir, winapi-util.
+Se aplica a: aho-corasick, byteorder, byteorder-lite, jiff, jiff-core, jiff-tzdb, jiff-tzdb-platform, memchr, same-file, walkdir, winapi-util.
 
 ~~~~~~text
 This is free and unencumbered software released into the public domain.
@@ -3717,53 +3732,6 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ~~~~~~
 
 ### Texto 8
-
-Se aplica a: android_system_properties.
-
-~~~~~~text
-Copyright 2016 Nicolas Silva
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-~~~~~~
-
-### Texto 9
-
-Se aplica a: android_system_properties.
-
-~~~~~~text
-The MIT License (MIT)
-
-Copyright (c) 2013 Nicolas Silva
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-~~~~~~
-
-### Texto 10
 
 Se aplica a: anyhow, constant_time_eq, dlv-list, erased-serde, fdeflate, field-offset, image, itoa, libc, miniz_oxide, num-conv, osakit, pin-project-lite, proc-macro2, quote, raw-window-handle, ryu, semver, serde, serde-untagged, serde_core, serde_json, serde_urlencoded, syn, sync_wrapper, thiserror, time, time-core, typed-path, typeid, unicode-ident, utf-8, whoami.
 
@@ -3946,7 +3914,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ~~~~~~
 
-### Texto 11
+### Texto 9
 
 Se aplica a: async-broadcast.
 
@@ -4143,7 +4111,7 @@ Se aplica a: async-broadcast.
    limitations under the License.
 ~~~~~~
 
-### Texto 12
+### Texto 10
 
 Se aplica a: async-broadcast.
 
@@ -4171,7 +4139,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 13
+### Texto 11
 
 Se aplica a: async-channel, async-executor, async-io, async-lock, async-process, async-signal, async-task, atomic-waker, base64, bitflags, block-buffer, blocking, bytemuck, cfg-if, chacha20, concurrent-queue, const-random, core-foundation, core-foundation-sys, core-graphics, core-graphics-types, cpufeatures, crc32fast, crossbeam-channel, crossbeam-utils, crypto-common, ctor, digest, dpi, embed_plist, equivalent, errno, event-listener, event-listener-strategy, fastrand, filetime, flate2, fnv, foreign-types, foreign-types-shared, form_urlencoded, futures-lite, gethostname, glob, hashbrown, heck, hex, httparse, hyper-rustls, idna, idna_adapter, indexmap, jni, jni-sys, json-patch, keyboard-types, libappindicator, linux-raw-sys, lock_api, log, mime, muda, notify-rust, num-traits, once_cell, openssl-probe, ordered-stream, parking, parking_lot, parking_lot_core, percent-encoding, piper, png, polling, regex, regex-automata, regex-syntax, rustix, rustls, rustls-native-certs, rustls-platform-verifier, scopeguard, security-framework, security-framework-sys, serde_with, serialize-to-javascript, sha1, signal-hook-registry, siphasher, smallvec, socket2, stable_deref_trait, system-configuration, system-configuration-sys, tao, tar, tempfile, tray-icon, tungstenite, unicode-segmentation, url, utf8_iter, utf_types, uuid, window-vibrancy, wry, xattr, zeroize.
 
@@ -4379,7 +4347,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 14
+### Texto 12
 
 Se aplica a: atk, cairo-rs, gdk, gdk-pixbuf, gdkx11, gio, glib, gtk, pango.
 
@@ -4400,7 +4368,7 @@ LGPL or other licenses. For more information check the license of each GNOME
 library.
 ~~~~~~
 
-### Texto 15
+### Texto 13
 
 Se aplica a: atomic-waker, futures-lite.
 
@@ -4452,7 +4420,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 16
+### Texto 14
 
 Se aplica a: auto-launch.
 
@@ -4480,7 +4448,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 17
+### Texto 15
 
 Se aplica a: base64.
 
@@ -4508,7 +4476,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 18
+### Texto 16
 
 Se aplica a: base64.
 
@@ -4536,7 +4504,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 19
+### Texto 17
 
 Se aplica a: bitflags, glob, log, num-traits, regex, regex-automata, regex-syntax.
 
@@ -4568,7 +4536,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 20
+### Texto 18
 
 Se aplica a: block-buffer.
 
@@ -4600,7 +4568,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 21
+### Texto 19
 
 Se aplica a: brotli.
 
@@ -4626,7 +4594,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 22
+### Texto 20
 
 Se aplica a: bytemuck.
 
@@ -4642,7 +4610,7 @@ The above copyright notice and this permission notice (including the next paragr
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 23
+### Texto 21
 
 Se aplica a: bytemuck.
 
@@ -4660,7 +4628,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ~~~~~~
 
-### Texto 24
+### Texto 22
 
 Se aplica a: bytes.
 
@@ -4692,7 +4660,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 25
+### Texto 23
 
 Se aplica a: cesu8.
 
@@ -5119,7 +5087,7 @@ their own copyright notices and license terms:
   copyright itself, held by the contributor.
 ~~~~~~
 
-### Texto 26
+### Texto 24
 
 Se aplica a: cfb.
 
@@ -5147,7 +5115,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 27
+### Texto 25
 
 Se aplica a: cfg-if, filetime, openssl-probe, socket2.
 
@@ -5179,7 +5147,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 28
+### Texto 26
 
 Se aplica a: chacha20.
 
@@ -5211,251 +5179,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 29
-
-Se aplica a: chrono.
-
-~~~~~~text
-Rust-chrono is dual-licensed under The MIT License [1] and
-Apache 2.0 License [2]. Copyright (c) 2014--2026, Kang Seonghoon and
-contributors.
-
-Nota Bene: This is same as the Rust Project's own license.
-
-[1]: <http://opensource.org/licenses/MIT>, which is reproduced below:
-
-~~~~
-The MIT License (MIT)
-
-Copyright (c) 2014, Kang Seonghoon.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-~~~~
-
-[2]: <http://www.apache.org/licenses/LICENSE-2.0>, which is reproduced below:
-
-~~~~
-                              Apache License
-                        Version 2.0, January 2004
-                     http://www.apache.org/licenses/
-
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1. Definitions.
-
-   "License" shall mean the terms and conditions for use, reproduction,
-   and distribution as defined by Sections 1 through 9 of this document.
-
-   "Licensor" shall mean the copyright owner or entity authorized by
-   the copyright owner that is granting the License.
-
-   "Legal Entity" shall mean the union of the acting entity and all
-   other entities that control, are controlled by, or are under common
-   control with that entity. For the purposes of this definition,
-   "control" means (i) the power, direct or indirect, to cause the
-   direction or management of such entity, whether by contract or
-   otherwise, or (ii) ownership of fifty percent (50%) or more of the
-   outstanding shares, or (iii) beneficial ownership of such entity.
-
-   "You" (or "Your") shall mean an individual or Legal Entity
-   exercising permissions granted by this License.
-
-   "Source" form shall mean the preferred form for making modifications,
-   including but not limited to software source code, documentation
-   source, and configuration files.
-
-   "Object" form shall mean any form resulting from mechanical
-   transformation or translation of a Source form, including but
-   not limited to compiled object code, generated documentation,
-   and conversions to other media types.
-
-   "Work" shall mean the work of authorship, whether in Source or
-   Object form, made available under the License, as indicated by a
-   copyright notice that is included in or attached to the work
-   (an example is provided in the Appendix below).
-
-   "Derivative Works" shall mean any work, whether in Source or Object
-   form, that is based on (or derived from) the Work and for which the
-   editorial revisions, annotations, elaborations, or other modifications
-   represent, as a whole, an original work of authorship. For the purposes
-   of this License, Derivative Works shall not include works that remain
-   separable from, or merely link (or bind by name) to the interfaces of,
-   the Work and Derivative Works thereof.
-
-   "Contribution" shall mean any work of authorship, including
-   the original version of the Work and any modifications or additions
-   to that Work or Derivative Works thereof, that is intentionally
-   submitted to Licensor for inclusion in the Work by the copyright owner
-   or by an individual or Legal Entity authorized to submit on behalf of
-   the copyright owner. For the purposes of this definition, "submitted"
-   means any form of electronic, verbal, or written communication sent
-   to the Licensor or its representatives, including but not limited to
-   communication on electronic mailing lists, source code control systems,
-   and issue tracking systems that are managed by, or on behalf of, the
-   Licensor for the purpose of discussing and improving the Work, but
-   excluding communication that is conspicuously marked or otherwise
-   designated in writing by the copyright owner as "Not a Contribution."
-
-   "Contributor" shall mean Licensor and any individual or Legal Entity
-   on behalf of whom a Contribution has been received by Licensor and
-   subsequently incorporated within the Work.
-
-2. Grant of Copyright License. Subject to the terms and conditions of
-   this License, each Contributor hereby grants to You a perpetual,
-   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-   copyright license to reproduce, prepare Derivative Works of,
-   publicly display, publicly perform, sublicense, and distribute the
-   Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of
-   this License, each Contributor hereby grants to You a perpetual,
-   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-   (except as stated in this section) patent license to make, have made,
-   use, offer to sell, sell, import, and otherwise transfer the Work,
-   where such license applies only to those patent claims licensable
-   by such Contributor that are necessarily infringed by their
-   Contribution(s) alone or by combination of their Contribution(s)
-   with the Work to which such Contribution(s) was submitted. If You
-   institute patent litigation against any entity (including a
-   cross-claim or counterclaim in a lawsuit) alleging that the Work
-   or a Contribution incorporated within the Work constitutes direct
-   or contributory patent infringement, then any patent licenses
-   granted to You under this License for that Work shall terminate
-   as of the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the
-   Work or Derivative Works thereof in any medium, with or without
-   modifications, and in Source or Object form, provided that You
-   meet the following conditions:
-
-   (a) You must give any other recipients of the Work or
-       Derivative Works a copy of this License; and
-
-   (b) You must cause any modified files to carry prominent notices
-       stating that You changed the files; and
-
-   (c) You must retain, in the Source form of any Derivative Works
-       that You distribute, all copyright, patent, trademark, and
-       attribution notices from the Source form of the Work,
-       excluding those notices that do not pertain to any part of
-       the Derivative Works; and
-
-   (d) If the Work includes a "NOTICE" text file as part of its
-       distribution, then any Derivative Works that You distribute must
-       include a readable copy of the attribution notices contained
-       within such NOTICE file, excluding those notices that do not
-       pertain to any part of the Derivative Works, in at least one
-       of the following places: within a NOTICE text file distributed
-       as part of the Derivative Works; within the Source form or
-       documentation, if provided along with the Derivative Works; or,
-       within a display generated by the Derivative Works, if and
-       wherever such third-party notices normally appear. The contents
-       of the NOTICE file are for informational purposes only and
-       do not modify the License. You may add Your own attribution
-       notices within Derivative Works that You distribute, alongside
-       or as an addendum to the NOTICE text from the Work, provided
-       that such additional attribution notices cannot be construed
-       as modifying the License.
-
-   You may add Your own copyright statement to Your modifications and
-   may provide additional or different license terms and conditions
-   for use, reproduction, or distribution of Your modifications, or
-   for any such Derivative Works as a whole, provided Your use,
-   reproduction, and distribution of the Work otherwise complies with
-   the conditions stated in this License.
-
-5. Submission of Contributions. Unless You explicitly state otherwise,
-   any Contribution intentionally submitted for inclusion in the Work
-   by You to the Licensor shall be under the terms and conditions of
-   this License, without any additional terms or conditions.
-   Notwithstanding the above, nothing herein shall supersede or modify
-   the terms of any separate license agreement you may have executed
-   with Licensor regarding such Contributions.
-
-6. Trademarks. This License does not grant permission to use the trade
-   names, trademarks, service marks, or product names of the Licensor,
-   except as required for reasonable and customary use in describing the
-   origin of the Work and reproducing the content of the NOTICE file.
-
-7. Disclaimer of Warranty. Unless required by applicable law or
-   agreed to in writing, Licensor provides the Work (and each
-   Contributor provides its Contributions) on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-   implied, including, without limitation, any warranties or conditions
-   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-   PARTICULAR PURPOSE. You are solely responsible for determining the
-   appropriateness of using or redistributing the Work and assume any
-   risks associated with Your exercise of permissions under this License.
-
-8. Limitation of Liability. In no event and under no legal theory,
-   whether in tort (including negligence), contract, or otherwise,
-   unless required by applicable law (such as deliberate and grossly
-   negligent acts) or agreed to in writing, shall any Contributor be
-   liable to You for damages, including any direct, indirect, special,
-   incidental, or consequential damages of any character arising as a
-   result of this License or out of the use or inability to use the
-   Work (including but not limited to damages for loss of goodwill,
-   work stoppage, computer failure or malfunction, or any and all
-   other commercial damages or losses), even if such Contributor
-   has been advised of the possibility of such damages.
-
-9. Accepting Warranty or Additional Liability. While redistributing
-   the Work or Derivative Works thereof, You may choose to offer,
-   and charge a fee for, acceptance of support, warranty, indemnity,
-   or other liability obligations and/or rights consistent with this
-   License. However, in accepting such obligations, You may act only
-   on Your own behalf and on Your sole responsibility, not on behalf
-   of any other Contributor, and only if You agree to indemnify,
-   defend, and hold each Contributor harmless for any liability
-   incurred by, or claims asserted against, such Contributor by reason
-   of your accepting any such warranty or additional liability.
-
-END OF TERMS AND CONDITIONS
-
-APPENDIX: How to apply the Apache License to your work.
-
-   To apply the Apache License to your work, attach the following
-   boilerplate notice, with the fields enclosed by brackets "[]"
-   replaced with your own identifying information. (Don't include
-   the brackets!)  The text should be enclosed in the appropriate
-   comment syntax for the file format. We also recommend that a
-   file or class name and description of purpose be included on the
-   same "printed page" as the copyright notice for easier
-   identification within third-party archives.
-
-Copyright [yyyy] [name of copyright owner]
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-~~~~
-~~~~~~
-
-### Texto 30
+### Texto 27
 
 Se aplica a: combine.
 
@@ -5483,7 +5207,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 31
+### Texto 28
 
 Se aplica a: const-random, hashbrown.
 
@@ -5515,7 +5239,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 32
+### Texto 29
 
 Se aplica a: constant_time_eq, dunce.
 
@@ -5643,7 +5367,7 @@ express Statement of Purpose.
     this CC0 or use of the Work.
 ~~~~~~
 
-### Texto 33
+### Texto 30
 
 Se aplica a: constant_time_eq.
 
@@ -5664,7 +5388,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 34
+### Texto 31
 
 Se aplica a: cookie.
 
@@ -5873,7 +5597,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 35
+### Texto 32
 
 Se aplica a: cookie.
 
@@ -5906,7 +5630,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 36
+### Texto 33
 
 Se aplica a: core-foundation, core-foundation-sys, core-graphics, core-graphics-types.
 
@@ -5938,7 +5662,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 37
+### Texto 34
 
 Se aplica a: core-graphics, unicode-segmentation.
 
@@ -5950,7 +5674,7 @@ option. All files in the project carrying such notice may not be
 copied, modified, or distributed except according to those terms.
 ~~~~~~
 
-### Texto 38
+### Texto 35
 
 Se aplica a: cpufeatures.
 
@@ -5982,7 +5706,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 39
+### Texto 36
 
 Se aplica a: cpufeatures.
 
@@ -6014,7 +5738,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 40
+### Texto 37
 
 Se aplica a: crc32fast.
 
@@ -6042,7 +5766,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 41
+### Texto 38
 
 Se aplica a: crossbeam-channel, crossbeam-utils.
 
@@ -6076,7 +5800,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 42
+### Texto 39
 
 Se aplica a: crossbeam-channel.
 
@@ -6675,7 +6399,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 43
+### Texto 40
 
 Se aplica a: crypto-common.
 
@@ -6707,7 +6431,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 44
+### Texto 41
 
 Se aplica a: data-encoding.
 
@@ -6736,7 +6460,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 45
+### Texto 42
 
 Se aplica a: dbus, libdbus-sys.
 
@@ -6944,7 +6668,7 @@ Apache License
    limitations under the License.
 ~~~~~~
 
-### Texto 46
+### Texto 43
 
 Se aplica a: dbus, libdbus-sys.
 
@@ -6970,7 +6694,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 47
+### Texto 44
 
 Se aplica a: deranged.
 
@@ -7178,7 +6902,7 @@ Se aplica a: deranged.
    limitations under the License.
 ~~~~~~
 
-### Texto 48
+### Texto 45
 
 Se aplica a: deranged.
 
@@ -7204,7 +6928,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 49
+### Texto 46
 
 Se aplica a: digest.
 
@@ -7236,7 +6960,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 50
+### Texto 47
 
 Se aplica a: dirs, dirs-sys.
 
@@ -7417,7 +7141,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    of your accepting any such warranty or additional liability.
 ~~~~~~
 
-### Texto 51
+### Texto 48
 
 Se aplica a: dirs, dirs-sys.
 
@@ -7443,7 +7167,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 52
+### Texto 49
 
 Se aplica a: dlv-list.
 
@@ -7471,7 +7195,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 53
+### Texto 50
 
 Se aplica a: dpi.
 
@@ -7529,7 +7253,7 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 ~~~~~~
 
-### Texto 54
+### Texto 51
 
 Se aplica a: embed_plist.
 
@@ -7557,7 +7281,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 55
+### Texto 52
 
 Se aplica a: enumflags2.
 
@@ -7631,7 +7355,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 56
+### Texto 53
 
 Se aplica a: enumflags2.
 
@@ -7663,7 +7387,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 57
+### Texto 54
 
 Se aplica a: equivalent.
 
@@ -7695,7 +7419,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 58
+### Texto 55
 
 Se aplica a: errno.
 
@@ -7727,7 +7451,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 59
+### Texto 56
 
 Se aplica a: block2, dlopen2, fdeflate, image, objc2, objc2-encode, objc2-foundation, webview2-com, webview2-com-sys, whoami.
 
@@ -7759,7 +7483,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 60
+### Texto 57
 
 Se aplica a: field-offset.
 
@@ -7787,7 +7511,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 61
+### Texto 58
 
 Se aplica a: flate2.
 
@@ -7819,7 +7543,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 62
+### Texto 59
 
 Se aplica a: fnv.
 
@@ -7851,7 +7575,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 63
+### Texto 60
 
 Se aplica a: foreign-types, foreign-types-shared.
 
@@ -7877,7 +7601,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 64
+### Texto 61
 
 Se aplica a: form_urlencoded.
 
@@ -7909,7 +7633,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 65
+### Texto 62
 
 Se aplica a: futures-channel, futures-core, futures-executor, futures-io, futures-sink, futures-task, futures-util.
 
@@ -8118,7 +7842,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 66
+### Texto 63
 
 Se aplica a: futures-channel, futures-core, futures-executor, futures-io, futures-sink, futures-task, futures-util.
 
@@ -8151,7 +7875,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 67
+### Texto 64
 
 Se aplica a: generic-array.
 
@@ -8179,7 +7903,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 68
+### Texto 65
 
 Se aplica a: getrandom, rand_chacha.
 
@@ -8387,7 +8111,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 69
+### Texto 66
 
 Se aplica a: getrandom.
 
@@ -8420,7 +8144,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 70
+### Texto 67
 
 Se aplica a: getrandom.
 
@@ -8453,7 +8177,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 71
+### Texto 68
 
 Se aplica a: getrandom.
 
@@ -8486,7 +8210,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 72
+### Texto 69
 
 Se aplica a: heck, unicode-segmentation.
 
@@ -8518,7 +8242,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 73
+### Texto 70
 
 Se aplica a: hex.
 
@@ -8545,7 +8269,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 74
+### Texto 71
 
 Se aplica a: http.
 
@@ -8753,7 +8477,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 75
+### Texto 72
 
 Se aplica a: http.
 
@@ -8785,7 +8509,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 76
+### Texto 73
 
 Se aplica a: http-body, http-body-util.
 
@@ -8817,7 +8541,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 77
+### Texto 74
 
 Se aplica a: httparse.
 
@@ -8843,7 +8567,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 78
+### Texto 75
 
 Se aplica a: hyper.
 
@@ -8869,7 +8593,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 79
+### Texto 76
 
 Se aplica a: hyper-rustls, rustls, rustls-native-certs.
 
@@ -8891,7 +8615,7 @@ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ~~~~~~
 
-### Texto 80
+### Texto 77
 
 Se aplica a: hyper-rustls, rustls, rustls-native-certs.
 
@@ -8923,7 +8647,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 81
+### Texto 78
 
 Se aplica a: hyper-util.
 
@@ -8949,247 +8673,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 82
-
-Se aplica a: iana-time-zone.
-
-~~~~~~text
-                              Apache License
-                        Version 2.0, January 2004
-                     http://www.apache.org/licenses/
-
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1. Definitions.
-
-   "License" shall mean the terms and conditions for use, reproduction,
-   and distribution as defined by Sections 1 through 9 of this document.
-
-   "Licensor" shall mean the copyright owner or entity authorized by
-   the copyright owner that is granting the License.
-
-   "Legal Entity" shall mean the union of the acting entity and all
-   other entities that control, are controlled by, or are under common
-   control with that entity. For the purposes of this definition,
-   "control" means (i) the power, direct or indirect, to cause the
-   direction or management of such entity, whether by contract or
-   otherwise, or (ii) ownership of fifty percent (50%) or more of the
-   outstanding shares, or (iii) beneficial ownership of such entity.
-
-   "You" (or "Your") shall mean an individual or Legal Entity
-   exercising permissions granted by this License.
-
-   "Source" form shall mean the preferred form for making modifications,
-   including but not limited to software source code, documentation
-   source, and configuration files.
-
-   "Object" form shall mean any form resulting from mechanical
-   transformation or translation of a Source form, including but
-   not limited to compiled object code, generated documentation,
-   and conversions to other media types.
-
-   "Work" shall mean the work of authorship, whether in Source or
-   Object form, made available under the License, as indicated by a
-   copyright notice that is included in or attached to the work
-   (an example is provided in the Appendix below).
-
-   "Derivative Works" shall mean any work, whether in Source or Object
-   form, that is based on (or derived from) the Work and for which the
-   editorial revisions, annotations, elaborations, or other modifications
-   represent, as a whole, an original work of authorship. For the purposes
-   of this License, Derivative Works shall not include works that remain
-   separable from, or merely link (or bind by name) to the interfaces of,
-   the Work and Derivative Works thereof.
-
-   "Contribution" shall mean any work of authorship, including
-   the original version of the Work and any modifications or additions
-   to that Work or Derivative Works thereof, that is intentionally
-   submitted to Licensor for inclusion in the Work by the copyright owner
-   or by an individual or Legal Entity authorized to submit on behalf of
-   the copyright owner. For the purposes of this definition, "submitted"
-   means any form of electronic, verbal, or written communication sent
-   to the Licensor or its representatives, including but not limited to
-   communication on electronic mailing lists, source code control systems,
-   and issue tracking systems that are managed by, or on behalf of, the
-   Licensor for the purpose of discussing and improving the Work, but
-   excluding communication that is conspicuously marked or otherwise
-   designated in writing by the copyright owner as "Not a Contribution."
-
-   "Contributor" shall mean Licensor and any individual or Legal Entity
-   on behalf of whom a Contribution has been received by Licensor and
-   subsequently incorporated within the Work.
-
-2. Grant of Copyright License. Subject to the terms and conditions of
-   this License, each Contributor hereby grants to You a perpetual,
-   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-   copyright license to reproduce, prepare Derivative Works of,
-   publicly display, publicly perform, sublicense, and distribute the
-   Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of
-   this License, each Contributor hereby grants to You a perpetual,
-   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-   (except as stated in this section) patent license to make, have made,
-   use, offer to sell, sell, import, and otherwise transfer the Work,
-   where such license applies only to those patent claims licensable
-   by such Contributor that are necessarily infringed by their
-   Contribution(s) alone or by combination of their Contribution(s)
-   with the Work to which such Contribution(s) was submitted. If You
-   institute patent litigation against any entity (including a
-   cross-claim or counterclaim in a lawsuit) alleging that the Work
-   or a Contribution incorporated within the Work constitutes direct
-   or contributory patent infringement, then any patent licenses
-   granted to You under this License for that Work shall terminate
-   as of the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the
-   Work or Derivative Works thereof in any medium, with or without
-   modifications, and in Source or Object form, provided that You
-   meet the following conditions:
-
-   (a) You must give any other recipients of the Work or
-       Derivative Works a copy of this License; and
-
-   (b) You must cause any modified files to carry prominent notices
-       stating that You changed the files; and
-
-   (c) You must retain, in the Source form of any Derivative Works
-       that You distribute, all copyright, patent, trademark, and
-       attribution notices from the Source form of the Work,
-       excluding those notices that do not pertain to any part of
-       the Derivative Works; and
-
-   (d) If the Work includes a "NOTICE" text file as part of its
-       distribution, then any Derivative Works that You distribute must
-       include a readable copy of the attribution notices contained
-       within such NOTICE file, excluding those notices that do not
-       pertain to any part of the Derivative Works, in at least one
-       of the following places: within a NOTICE text file distributed
-       as part of the Derivative Works; within the Source form or
-       documentation, if provided along with the Derivative Works; or,
-       within a display generated by the Derivative Works, if and
-       wherever such third-party notices normally appear. The contents
-       of the NOTICE file are for informational purposes only and
-       do not modify the License. You may add Your own attribution
-       notices within Derivative Works that You distribute, alongside
-       or as an addendum to the NOTICE text from the Work, provided
-       that such additional attribution notices cannot be construed
-       as modifying the License.
-
-   You may add Your own copyright statement to Your modifications and
-   may provide additional or different license terms and conditions
-   for use, reproduction, or distribution of Your modifications, or
-   for any such Derivative Works as a whole, provided Your use,
-   reproduction, and distribution of the Work otherwise complies with
-   the conditions stated in this License.
-
-5. Submission of Contributions. Unless You explicitly state otherwise,
-   any Contribution intentionally submitted for inclusion in the Work
-   by You to the Licensor shall be under the terms and conditions of
-   this License, without any additional terms or conditions.
-   Notwithstanding the above, nothing herein shall supersede or modify
-   the terms of any separate license agreement you may have executed
-   with Licensor regarding such Contributions.
-
-6. Trademarks. This License does not grant permission to use the trade
-   names, trademarks, service marks, or product names of the Licensor,
-   except as required for reasonable and customary use in describing the
-   origin of the Work and reproducing the content of the NOTICE file.
-
-7. Disclaimer of Warranty. Unless required by applicable law or
-   agreed to in writing, Licensor provides the Work (and each
-   Contributor provides its Contributions) on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-   implied, including, without limitation, any warranties or conditions
-   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-   PARTICULAR PURPOSE. You are solely responsible for determining the
-   appropriateness of using or redistributing the Work and assume any
-   risks associated with Your exercise of permissions under this License.
-
-8. Limitation of Liability. In no event and under no legal theory,
-   whether in tort (including negligence), contract, or otherwise,
-   unless required by applicable law (such as deliberate and grossly
-   negligent acts) or agreed to in writing, shall any Contributor be
-   liable to You for damages, including any direct, indirect, special,
-   incidental, or consequential damages of any character arising as a
-   result of this License or out of the use or inability to use the
-   Work (including but not limited to damages for loss of goodwill,
-   work stoppage, computer failure or malfunction, or any and all
-   other commercial damages or losses), even if such Contributor
-   has been advised of the possibility of such damages.
-
-9. Accepting Warranty or Additional Liability. While redistributing
-   the Work or Derivative Works thereof, You may choose to offer,
-   and charge a fee for, acceptance of support, warranty, indemnity,
-   or other liability obligations and/or rights consistent with this
-   License. However, in accepting such obligations, You may act only
-   on Your own behalf and on Your sole responsibility, not on behalf
-   of any other Contributor, and only if You agree to indemnify,
-   defend, and hold each Contributor harmless for any liability
-   incurred by, or claims asserted against, such Contributor by reason
-   of your accepting any such warranty or additional liability.
-
-END OF TERMS AND CONDITIONS
-
-APPENDIX: How to apply the Apache License to your work.
-
-   To apply the Apache License to your work, attach the following
-   boilerplate notice, with the fields enclosed by brackets "[]"
-   replaced with your own identifying information. (Don't include
-   the brackets!)  The text should be enclosed in the appropriate
-   comment syntax for the file format. We also recommend that a
-   file or class name and description of purpose be included on the
-   same "printed page" as the copyright notice for easier
-   identification within third-party archives.
-
-Copyright 2020 Andrew Straw
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-~~~~~~
-
-### Texto 83
-
-Se aplica a: iana-time-zone.
-
-~~~~~~text
-Copyright (c) 2020 Andrew D. Straw
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-~~~~~~
-
-### Texto 84
+### Texto 79
 
 Se aplica a: icu_collections, icu_locale_core, icu_normalizer, icu_normalizer_data, icu_properties, icu_properties_data, icu_provider, litemap, potential_utf, tinystr, writeable, yoke, zerofrom, zerotrie, zerovec.
 
@@ -9242,7 +8726,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 ~~~~~~
 
-### Texto 85
+### Texto 80
 
 Se aplica a: idna, percent-encoding, url.
 
@@ -9274,7 +8758,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 86
+### Texto 81
 
 Se aplica a: idna_adapter.
 
@@ -9306,7 +8790,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 87
+### Texto 82
 
 Se aplica a: indexmap.
 
@@ -9338,7 +8822,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 88
+### Texto 83
 
 Se aplica a: infer.
 
@@ -9366,7 +8850,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 89
+### Texto 84
 
 Se aplica a: ipnet.
 
@@ -9574,7 +9058,7 @@ Se aplica a: ipnet.
    limitations under the License.
 ~~~~~~
 
-### Texto 90
+### Texto 85
 
 Se aplica a: ipnet.
 
@@ -9588,7 +9072,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 91
+### Texto 86
 
 Se aplica a: is-docker, is-wsl.
 
@@ -9616,7 +9100,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 92
+### Texto 87
 
 Se aplica a: javascriptcore-rs.
 
@@ -9645,7 +9129,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 93
+### Texto 88
 
 Se aplica a: javascriptcore-rs-sys, soup3, soup3-sys.
 
@@ -9673,7 +9157,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 94
+### Texto 89
 
 Se aplica a: jni.
 
@@ -9701,7 +9185,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 95
+### Texto 90
 
 Se aplica a: jni-sys.
 
@@ -9727,7 +9211,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 96
+### Texto 91
 
 Se aplica a: json-patch.
 
@@ -9755,7 +9239,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 97
+### Texto 92
 
 Se aplica a: jsonptr.
 
@@ -9963,7 +9447,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 98
+### Texto 93
 
 Se aplica a: jsonptr.
 
@@ -9991,7 +9475,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 99
+### Texto 94
 
 Se aplica a: keyboard-types.
 
@@ -10017,7 +9501,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 100
+### Texto 95
 
 Se aplica a: libappindicator.
 
@@ -10046,7 +9530,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 101
+### Texto 96
 
 Se aplica a: libc.
 
@@ -10078,7 +9562,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 102
+### Texto 97
 
 Se aplica a: libloading.
 
@@ -10097,7 +9581,7 @@ NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE US
 THIS SOFTWARE.
 ~~~~~~
 
-### Texto 103
+### Texto 98
 
 Se aplica a: linux-raw-sys.
 
@@ -10132,7 +9616,7 @@ is licensed under:
 at your option.
 ~~~~~~
 
-### Texto 104
+### Texto 99
 
 Se aplica a: lock_api, parking_lot, parking_lot_core.
 
@@ -10164,7 +9648,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 105
+### Texto 100
 
 Se aplica a: memoffset.
 
@@ -10190,7 +9674,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 106
+### Texto 101
 
 Se aplica a: mime.
 
@@ -10216,7 +9700,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 107
+### Texto 102
 
 Se aplica a: minisign-verify.
 
@@ -10286,7 +9770,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 108
+### Texto 103
 
 Se aplica a: miniz_oxide.
 
@@ -10317,7 +9801,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 109
+### Texto 104
 
 Se aplica a: miniz_oxide.
 
@@ -10338,7 +9822,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ~~~~~~
 
-### Texto 110
+### Texto 105
 
 Se aplica a: mio.
 
@@ -10364,7 +9848,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 111
+### Texto 106
 
 Se aplica a: moxcms, pxfm.
 
@@ -10572,7 +10056,7 @@ Se aplica a: moxcms, pxfm.
    limitations under the License.
 ~~~~~~
 
-### Texto 112
+### Texto 107
 
 Se aplica a: moxcms, pxfm.
 
@@ -10605,7 +10089,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### Texto 113
+### Texto 108
 
 Se aplica a: muda, tray-icon.
 
@@ -10633,7 +10117,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 114
+### Texto 109
 
 Se aplica a: nix.
 
@@ -10661,7 +10145,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 115
+### Texto 110
 
 Se aplica a: notify-rust.
 
@@ -10689,7 +10173,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 116
+### Texto 111
 
 Se aplica a: num-conv.
 
@@ -10715,7 +10199,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 117
+### Texto 112
 
 Se aplica a: open.
 
@@ -10747,7 +10231,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 118
+### Texto 113
 
 Se aplica a: option-ext.
 
@@ -11127,7 +10611,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ~~~~~~
 
-### Texto 119
+### Texto 114
 
 Se aplica a: ordered-multimap.
 
@@ -11155,7 +10639,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 120
+### Texto 115
 
 Se aplica a: os_info.
 
@@ -11183,7 +10667,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 121
+### Texto 116
 
 Se aplica a: osakit.
 
@@ -11215,7 +10699,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 122
+### Texto 117
 
 Se aplica a: parking.
 
@@ -11231,7 +10715,7 @@ option. All files in the project carrying such notice may not be
 copied, modified, or distributed except according to those terms.
 ~~~~~~
 
-### Texto 123
+### Texto 118
 
 Se aplica a: phf, phf_shared.
 
@@ -11258,7 +10742,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 124
+### Texto 119
 
 Se aplica a: plist.
 
@@ -11284,7 +10768,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 125
+### Texto 120
 
 Se aplica a: png.
 
@@ -11316,7 +10800,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 126
+### Texto 121
 
 Se aplica a: powerfmt.
 
@@ -11524,7 +11008,7 @@ Se aplica a: powerfmt.
    limitations under the License.
 ~~~~~~
 
-### Texto 127
+### Texto 122
 
 Se aplica a: powerfmt.
 
@@ -11550,7 +11034,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 128
+### Texto 123
 
 Se aplica a: ppv-lite86.
 
@@ -11758,7 +11242,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 129
+### Texto 124
 
 Se aplica a: ppv-lite86.
 
@@ -11790,7 +11274,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 130
+### Texto 125
 
 Se aplica a: quick-xml.
 
@@ -11818,7 +11302,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 131
+### Texto 126
 
 Se aplica a: rand, rand_chacha, rand_core.
 
@@ -11837,7 +11321,7 @@ The Rand project includes code from the Rust project
 published under these same licenses.
 ~~~~~~
 
-### Texto 132
+### Texto 127
 
 Se aplica a: rand.
 
@@ -12020,7 +11504,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ~~~~~~
 
-### Texto 133
+### Texto 128
 
 Se aplica a: rand, rand_chacha, rand_core.
 
@@ -12053,7 +11537,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 134
+### Texto 129
 
 Se aplica a: rand_core.
 
@@ -12069,7 +11553,7 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 ~~~~~~
 
-### Texto 135
+### Texto 130
 
 Se aplica a: rand_core.
 
@@ -12263,7 +11747,7 @@ APPENDIX: How to apply the Apache License to your work.
    identification within third-party archives.
 ~~~~~~
 
-### Texto 136
+### Texto 131
 
 Se aplica a: rand_core.
 
@@ -12295,7 +11779,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 137
+### Texto 132
 
 Se aplica a: raw-window-handle.
 
@@ -12323,7 +11807,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 138
+### Texto 133
 
 Se aplica a: raw-window-handle.
 
@@ -12341,7 +11825,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ~~~~~~
 
-### Texto 139
+### Texto 134
 
 Se aplica a: reqwest.
 
@@ -12549,7 +12033,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 140
+### Texto 135
 
 Se aplica a: reqwest.
 
@@ -12575,7 +12059,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 141
+### Texto 136
 
 Se aplica a: reqwest.
 
@@ -12601,7 +12085,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 142
+### Texto 137
 
 Se aplica a: rfd.
 
@@ -12629,7 +12113,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 143
+### Texto 138
 
 Se aplica a: ring.
 
@@ -12645,7 +12129,7 @@ See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
 for the license to code that was sourced from the once_cell project.
 ~~~~~~
 
-### Texto 144
+### Texto 139
 
 Se aplica a: ring.
 
@@ -12921,7 +12405,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### Texto 145
+### Texto 140
 
 Se aplica a: ring.
 
@@ -12941,7 +12425,7 @@ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ~~~~~~
 
-### Texto 146
+### Texto 141
 
 Se aplica a: rust-ini.
 
@@ -12957,7 +12441,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 147
+### Texto 142
 
 Se aplica a: rustix.
 
@@ -12992,7 +12476,7 @@ is licensed under:
 at your option.
 ~~~~~~
 
-### Texto 148
+### Texto 143
 
 Se aplica a: rustls-native-certs.
 
@@ -13008,7 +12492,7 @@ respectively.  You may use this software under the terms of any
 of these licenses, at your option.
 ~~~~~~
 
-### Texto 149
+### Texto 144
 
 Se aplica a: rustls-pki-types.
 
@@ -13216,7 +12700,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 150
+### Texto 145
 
 Se aplica a: rustls-pki-types.
 
@@ -13248,7 +12732,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 151
+### Texto 146
 
 Se aplica a: rustls-platform-verifier.
 
@@ -13276,7 +12760,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 152
+### Texto 147
 
 Se aplica a: rustls-webpki.
 
@@ -13302,7 +12786,7 @@ The files under third-party/chromium are licensed as described in
 third-party/chromium/LICENSE.
 ~~~~~~
 
-### Texto 153
+### Texto 148
 
 Se aplica a: ryu, whoami.
 
@@ -13332,7 +12816,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 154
+### Texto 149
 
 Se aplica a: same-file, winapi-util.
 
@@ -13360,7 +12844,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 155
+### Texto 150
 
 Se aplica a: schannel.
 
@@ -13374,7 +12858,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 156
+### Texto 151
 
 Se aplica a: scopeguard.
 
@@ -13406,7 +12890,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 157
+### Texto 152
 
 Se aplica a: security-framework, security-framework-sys.
 
@@ -13433,7 +12917,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 158
+### Texto 153
 
 Se aplica a: serde_spanned, toml, toml_datetime, toml_edit, toml_parser, toml_writer.
 
@@ -13641,7 +13125,7 @@ Se aplica a: serde_spanned, toml, toml_datetime, toml_edit, toml_parser, toml_wr
    limitations under the License.
 ~~~~~~
 
-### Texto 159
+### Texto 154
 
 Se aplica a: serde_spanned, toml, toml_datetime, toml_edit, toml_parser, toml_writer.
 
@@ -13667,7 +13151,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 160
+### Texto 155
 
 Se aplica a: serde_urlencoded.
 
@@ -13699,7 +13183,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 161
+### Texto 156
 
 Se aplica a: serde_with.
 
@@ -13731,7 +13215,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 162
+### Texto 157
 
 Se aplica a: serialize-to-javascript.
 
@@ -13759,7 +13243,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 163
+### Texto 158
 
 Se aplica a: sha1.
 
@@ -13793,7 +13277,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 164
+### Texto 159
 
 Se aplica a: signal-hook-registry.
 
@@ -13825,7 +13309,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 165
+### Texto 160
 
 Se aplica a: simd-adler32.
 
@@ -13853,7 +13337,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 166
+### Texto 161
 
 Se aplica a: siphasher.
 
@@ -13867,7 +13351,7 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 ~~~~~~
 
-### Texto 167
+### Texto 162
 
 Se aplica a: slab.
 
@@ -13899,7 +13383,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 168
+### Texto 163
 
 Se aplica a: smallvec.
 
@@ -13931,7 +13415,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 169
+### Texto 164
 
 Se aplica a: smappservice-rs.
 
@@ -13959,7 +13443,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 170
+### Texto 165
 
 Se aplica a: softbuffer.
 
@@ -14167,7 +13651,7 @@ Apache License
    limitations under the License.
 ~~~~~~
 
-### Texto 171
+### Texto 166
 
 Se aplica a: softbuffer.
 
@@ -14193,7 +13677,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 172
+### Texto 167
 
 Se aplica a: stable_deref_trait.
 
@@ -14225,7 +13709,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 173
+### Texto 168
 
 Se aplica a: subtle.
 
@@ -14261,7 +13745,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### Texto 174
+### Texto 169
 
 Se aplica a: system-configuration, system-configuration-sys.
 
@@ -14293,7 +13777,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 175
+### Texto 170
 
 Se aplica a: tar.
 
@@ -14325,7 +13809,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 176
+### Texto 171
 
 Se aplica a: tauri, tauri-plugin-autostart, tauri-plugin-deep-link, tauri-plugin-dialog, tauri-plugin-fs, tauri-plugin-notification, tauri-plugin-updater, tauri-runtime, tauri-runtime-wry, tauri-utils, tauri-winrt-notification.
 
@@ -14353,7 +13837,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 177
+### Texto 172
 
 Se aplica a: tauri-plugin-single-instance.
 
@@ -14381,7 +13865,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 178
+### Texto 173
 
 Se aplica a: tempfile, xattr.
 
@@ -14413,7 +13897,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 179
+### Texto 174
 
 Se aplica a: time, time-core.
 
@@ -14439,7 +13923,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 180
+### Texto 175
 
 Se aplica a: tokio, tokio-util.
 
@@ -14467,7 +13951,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 181
+### Texto 176
 
 Se aplica a: tokio-rustls.
 
@@ -14675,7 +14159,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 182
+### Texto 177
 
 Se aplica a: tokio-rustls.
 
@@ -14707,7 +14191,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 183
+### Texto 178
 
 Se aplica a: tokio-tungstenite.
 
@@ -14734,7 +14218,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 184
+### Texto 179
 
 Se aplica a: tower, tower-layer, tower-service.
 
@@ -14766,7 +14250,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 185
+### Texto 180
 
 Se aplica a: tower-http.
 
@@ -14798,7 +14282,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 186
+### Texto 181
 
 Se aplica a: tracing, tracing-core.
 
@@ -14830,7 +14314,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 187
+### Texto 182
 
 Se aplica a: try-lock.
 
@@ -14857,7 +14341,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 188
+### Texto 183
 
 Se aplica a: tungstenite.
 
@@ -14884,7 +14368,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 189
+### Texto 184
 
 Se aplica a: typenum.
 
@@ -14892,7 +14376,7 @@ Se aplica a: typenum.
 MIT OR Apache-2.0
 ~~~~~~
 
-### Texto 190
+### Texto 185
 
 Se aplica a: typenum.
 
@@ -15100,7 +14584,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### Texto 191
+### Texto 186
 
 Se aplica a: typenum.
 
@@ -15128,7 +14612,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 192
+### Texto 187
 
 Se aplica a: unicode-ident.
 
@@ -15174,7 +14658,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ~~~~~~
 
-### Texto 193
+### Texto 188
 
 Se aplica a: untrusted.
 
@@ -15194,7 +14678,7 @@ Se aplica a: untrusted.
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ~~~~~~
 
-### Texto 194
+### Texto 189
 
 Se aplica a: urlpattern.
 
@@ -15222,7 +14706,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 195
+### Texto 190
 
 Se aplica a: utf8_iter.
 
@@ -15271,7 +14755,7 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 ~~~~~~
 
-### Texto 196
+### Texto 191
 
 Se aplica a: utf8_iter, utf_types.
 
@@ -15303,7 +14787,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 197
+### Texto 192
 
 Se aplica a: utf_types.
 
@@ -15330,7 +14814,7 @@ Test code is dedicated to the Public Domain when so designated (see
 the individual files for PD/CC0-dedicated sections).
 ~~~~~~
 
-### Texto 198
+### Texto 193
 
 Se aplica a: uuid.
 
@@ -15363,7 +14847,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 199
+### Texto 194
 
 Se aplica a: want.
 
@@ -15389,7 +14873,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~
 
-### Texto 200
+### Texto 195
 
 Se aplica a: web-time.
 
@@ -15597,7 +15081,7 @@ Se aplica a: web-time.
    limitations under the License.
 ~~~~~~
 
-### Texto 201
+### Texto 196
 
 Se aplica a: web-time.
 
@@ -15625,7 +15109,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 202
+### Texto 197
 
 Se aplica a: webkit2gtk.
 
@@ -15652,7 +15136,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 203
+### Texto 198
 
 Se aplica a: webkit2gtk-sys.
 
@@ -15677,7 +15161,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 204
+### Texto 199
 
 Se aplica a: webpki-roots.
 
@@ -15745,7 +15229,7 @@ of Data, including for example machine learning models and models'
 insights.
 ~~~~~~
 
-### Texto 205
+### Texto 200
 
 Se aplica a: window-vibrancy.
 
@@ -15773,7 +15257,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 206
+### Texto 201
 
 Se aplica a: FAST Element (@microsoft/fast-element) y @microsoft/focusgroup-polyfill, Fluent UI Web Components y Fluent UI Tokens (@fluentui/web-components, @fluentui/tokens), windows, windows-collections, windows-core, windows-future, windows-link, windows-numerics, windows-registry, windows-result, windows-strings, windows-sys, windows-targets, windows-threading, windows-version, windows_aarch64_msvc.
 
@@ -15801,7 +15285,7 @@ Se aplica a: FAST Element (@microsoft/fast-element) y @microsoft/focusgroup-poly
     SOFTWARE
 ~~~~~~
 
-### Texto 207
+### Texto 202
 
 Se aplica a: wry.
 
@@ -15829,7 +15313,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 208
+### Texto 203
 
 Se aplica a: zbus, zbus_names, zbus_utils, zvariant.
 
@@ -15861,7 +15345,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 209
+### Texto 204
 
 Se aplica a: zcheapstr.
 
@@ -15893,7 +15377,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 210
+### Texto 205
 
 Se aplica a: zerocopy.
 
@@ -16101,7 +15585,7 @@ Se aplica a: zerocopy.
    limitations under the License.
 ~~~~~~
 
-### Texto 211
+### Texto 206
 
 Se aplica a: zerocopy.
 
@@ -16132,7 +15616,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### Texto 212
+### Texto 207
 
 Se aplica a: zerocopy.
 
@@ -16164,7 +15648,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 213
+### Texto 208
 
 Se aplica a: zeroize.
 
@@ -16196,7 +15680,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 214
+### Texto 209
 
 Se aplica a: zip.
 
@@ -16224,7 +15708,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### Texto 215
+### Texto 210
 
 Se aplica a: zocket.
 
@@ -16256,7 +15740,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### Texto 216
+### Texto 211
 
 Se aplica a: zruntime.
 
@@ -16294,7 +15778,7 @@ benchmark (`benches/broadcast.rs`) come from the async-broadcast crate
 Copyright (c) 2020 Yoshua Wuyts, Stjepan Glavina & Zeeshan Ali Khan
 ~~~~~~
 
-### Texto 217
+### Texto 212
 
 Se aplica a: alloc-stdlib.
 
@@ -16328,7 +15812,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### Texto 218
+### Texto 213
 
 Se aplica a: Microsoft WebView2 Loader (WebView2LoaderStatic.lib).
 

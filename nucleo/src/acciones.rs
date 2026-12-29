@@ -47,7 +47,7 @@ fn responder(r: Resultado, accion: &str, nr: Option<String>) -> Siguiente {
 impl Procesador {
     /// `verificaConfiguracion`: crea `<raiz>/<año>` y `<raiz>/TEMP` y vacía TEMP.
     pub fn preparar_carpetas(&self) {
-        let anio = chrono::Local::now().format("%Y").to_string();
+        let anio = crate::hora::anio(&crate::hora::ahora());
         for c in [self.raiz.join(anio), self.raiz.join("TEMP")] {
             if let Err(e) = std::fs::create_dir_all(&c) {
                 registrar!("No se pudo crear {}: {e}", c.display());

@@ -67,8 +67,7 @@ pub fn resolver(raiz: &Path, ruta_sgd: &str) -> Resultado<PathBuf> {
 /// Ruta para la copia temporal que se sube al servidor:
 /// `<carpeta>/<nombre>_<8 dígitos><extensión>`.
 pub fn ruta_copia_temporal(original: &Path) -> PathBuf {
-    use rand::Rng;
-    let numero: u32 = rand::thread_rng().gen_range(0..100_000_000);
+    let numero: u32 = rand::random_range(0..100_000_000);
     let tallo = original
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())

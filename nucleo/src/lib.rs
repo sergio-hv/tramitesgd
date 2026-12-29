@@ -16,6 +16,7 @@ pub mod enlace;
 pub mod error;
 #[cfg(feature = "escritorio")]
 pub mod externo;
+pub mod hora;
 pub mod http;
 pub mod licencias;
 pub mod maquina;

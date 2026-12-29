@@ -37,10 +37,13 @@ defaults:
 # Cada tarea guarda su registro (Registro-…) aunque falle, y su paso “Comprobar el resultado”
 # solo la da por buena si terminaron todos los pasos esenciales. registros los reúne todos.
 jobs:
+  seguridad:
+    uses: ./.github/workflows/seguridad.yml
+
   licencias:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Comprobar que LICENCIAS.md está al día
         run: |
@@ -52,7 +55,7 @@ jobs:
           herramientas/exito.sh "Comprobar que LICENCIAS.md está al día"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-licencias-intento-${{ github.run_attempt }}
           path: registro
@@ -80,7 +83,7 @@ jobs:
             rust: aarch64-unknown-linux-gnu
     runs-on: ${{ matrix.sistema }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust }}
@@ -139,7 +142,7 @@ jobs:
           app/linux/paquetes.sh "$paquetes"/deb/*.deb salida
           app/linux/appimage-universal.sh "$paquetes"/appimage/*.AppImage
           cp "$paquetes"/appimage/*.AppImage "salida/TramiteSGD-${version}-Linux-universal-${equipo}.AppImage"
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: runner.os == 'macOS'
         with:
           python-version: "3.13"
@@ -189,7 +192,7 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
           herramientas/comprobar-archivos.sh ${{ matrix.destino }}
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: TramiteSGD-${{ matrix.destino }}
           if-no-files-found: error
@@ -210,7 +213,7 @@ jobs:
             "Comprobar los archivos"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-escritorio-${{ matrix.destino }}-intento-${{ github.run_attempt }}
           path: registro
@@ -218,8 +221,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -275,7 +278,7 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
           herramientas/comprobar-archivos.sh android
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: TramiteSGD-android
           if-no-files-found: error
@@ -288,7 +291,7 @@ jobs:
             "Comprobar los archivos"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-android-intento-${{ github.run_attempt }}
           path: registro
@@ -297,7 +300,7 @@ jobs:
     if: inputs.ios
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
@@ -323,7 +326,7 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
           herramientas/comprobar-archivos.sh ios
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: TramiteSGD-ios
           if-no-files-found: error
@@ -336,7 +339,7 @@ jobs:
             "Comprobar los archivos"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-ios-intento-${{ github.run_attempt }}
           path: registro
@@ -352,7 +355,7 @@ jobs:
     runs-on: ${{ matrix.sistema }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Dependencias de Linux
         if: runner.os == 'Linux'
@@ -396,7 +399,7 @@ jobs:
           herramientas/exito.sh "Núcleo" "${propias[@]}" "Variante de las tiendas (sin actualizador)"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-codigo-${{ matrix.sistema }}-intento-${{ github.run_attempt }}
           path: registro
@@ -407,8 +410,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: artefactos
           pattern: TramiteSGD-*
@@ -424,7 +427,7 @@ jobs:
           herramientas/exito.sh "Comprobar las firmas del actualizador"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-firmas-intento-${{ github.run_attempt }}
           path: registro
@@ -448,14 +451,18 @@ jobs:
     runs-on: ${{ matrix.sistema }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: TramiteSGD-${{ matrix.destino }}
           path: paquete
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Poner la hora de Lima
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Poner la hora de Lima"
+          herramientas/hora-de-lima.sh
       - name: Instalar, abrir, actualizar y desinstalar
         if: runner.os == 'Windows'
         run: |
@@ -467,7 +474,7 @@ jobs:
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar, abrir y cerrar"
           app/macos/probar-dmg.sh "$(find paquete -name '*.dmg')" capturas \
             "$(find paquete -name '*.tar.gz')"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Capturas-${{ matrix.sistema }}
@@ -478,12 +485,12 @@ jobs:
         if: always()
         run: |
           case "$RUNNER_OS" in
-            Windows) herramientas/exito.sh "Instalar, abrir, actualizar y desinstalar" ;;
-            *) herramientas/exito.sh "Instalar, abrir y cerrar" ;;
+            Windows) herramientas/exito.sh "Poner la hora de Lima" "Instalar, abrir, actualizar y desinstalar" ;;
+            *) herramientas/exito.sh "Poner la hora de Lima" "Instalar, abrir y cerrar" ;;
           esac
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-probar-escritorio-${{ matrix.sistema }}-intento-${{ github.run_attempt }}
           path: registro
@@ -502,8 +509,8 @@ jobs:
     runs-on: ${{ matrix.sistema }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: TramiteSGD-${{ matrix.destino }}
           path: paquete
@@ -511,12 +518,21 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Herramientas"
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdg-utils xdotool imagemagick fonts-dejavu-core
+          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus python3-gi xdg-utils xdotool imagemagick fonts-dejavu-core
+      - name: Poner la hora de Lima
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Poner la hora de Lima"
+          herramientas/hora-de-lima.sh
       - name: Instalar el .deb y abrir el programa
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar el .deb y abrir el programa"
           sudo apt-get install -y -q "$(readlink -f "$(find paquete -name '*.deb')")"
           xvfb-run -a dbus-run-session app/linux/probar-arranque.sh /usr/bin/tramitesgd
+      - name: Mostrarse con y sin íconos en el panel
+        if: ${{ !cancelled() }}
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Mostrarse con y sin íconos en el panel"
+          xvfb-run -a app/linux/probar-panel.sh /usr/bin/tramitesgd
       - name: Completar el trabajo con un SGD simulado
         if: ${{ !cancelled() }}
         run: |
@@ -535,7 +551,7 @@ jobs:
           imagen=$(find paquete -name '*.AppImage')
           chmod +x "$imagen"
           xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" app/linux/probar-appimage.sh "$imagen" capturas
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Capturas-${{ matrix.sistema }}
@@ -545,13 +561,14 @@ jobs:
       - name: Comprobar el resultado
         if: always()
         run: |
-          herramientas/exito.sh "Instalar el .deb y abrir el programa" \
+          herramientas/exito.sh "Poner la hora de Lima" "Instalar el .deb y abrir el programa" \
+            "Mostrarse con y sin íconos en el panel" \
             "Completar el trabajo con un SGD simulado" \
             "Instalar los paquetes en varias distribuciones" \
             "Abrir la AppImage en varias distribuciones"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-probar-linux-${{ matrix.sistema }}-intento-${{ github.run_attempt }}
           path: registro
@@ -561,8 +578,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: TramiteSGD-android
           path: paquete
@@ -581,7 +598,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           script: herramientas/registro.sh "Instalar y abrir en un emulador" android/herramientas/probar-apk.sh paquete/*.apk capturas
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Capturas-android
@@ -594,7 +611,7 @@ jobs:
           herramientas/exito.sh "Instalar y abrir en un emulador"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-probar-android-intento-${{ github.run_attempt }}
           path: registro
@@ -605,11 +622,11 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios-sim
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: TramiteSGD-ios
           path: paquete
@@ -625,11 +642,15 @@ jobs:
             -configuration Release -sdk iphonesimulator ARCHS=arm64 \
             SYMROOT="$RUNNER_TEMP/ios/productos" OBJROOT="$RUNNER_TEMP/ios/intermedios" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Poner la hora de Lima
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Poner la hora de Lima"
+          herramientas/hora-de-lima.sh
       - name: Instalar y abrir en un simulador
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar y abrir en un simulador"
           ios/herramientas/probar-simulador.sh "$RUNNER_TEMP/ios/productos/Release-iphonesimulator/TramiteSGD.app" capturas
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Capturas-ios
@@ -640,11 +661,11 @@ jobs:
         if: always()
         run: |
           herramientas/exito.sh "Comprobar el contenido del .ipa" \
-            "Compilar para el simulador" \
+            "Compilar para el simulador" "Poner la hora de Lima" \
             "Instalar y abrir en un simulador"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-probar-ios-intento-${{ github.run_attempt }}
           path: registro
@@ -653,6 +674,7 @@ jobs:
     # Si se desmarcó iOS, se publica sin él; si se incluyó, también debe pasar su prueba.
     if: >-
       ${{ !cancelled() && inputs.publicar
+      && needs.seguridad.result == 'success'
       && needs.licencias.result == 'success'
       && needs.codigo.result == 'success'
       && needs.escritorio.result == 'success'
@@ -662,7 +684,7 @@ jobs:
       && needs.android.result == 'success'
       && needs.probar-android.result == 'success'
       && (!inputs.ios || (needs.ios.result == 'success' && needs.probar-ios.result == 'success')) }}
-    needs: [licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios]
+    needs: [seguridad, licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -670,8 +692,8 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v7
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: artefactos
           # Sin las capturas de las comprobaciones.
@@ -760,7 +782,7 @@ jobs:
             "Crear la versión"
       - name: Guardar el registro
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Registro-publicar-intento-${{ github.run_attempt }}
           path: registro
@@ -769,7 +791,7 @@ jobs:
   # siempre: se publique o no, y también si algo falla o se cancela.
   registros:
     if: ${{ always() }}
-    needs: [licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios, publicar]
+    needs: [seguridad, licencias, codigo, escritorio, firmas, probar-escritorio, probar-linux, android, probar-android, ios, probar-ios, publicar]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -777,7 +799,7 @@ jobs:
       actions: read
       checks: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Reunir los registros
         env:
           GH_TOKEN: ${{ github.token }}
@@ -785,12 +807,12 @@ jobs:
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Reunir los registros"
           herramientas/registros.sh "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" registros
       # Además, los que guardó cada tarea: sirven aunque los de arriba no se puedan leer.
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         if: always()
         with:
           path: registros/guardados-por-cada-tarea
           pattern: Registro-*
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Registros-intento-${{ github.run_attempt }}

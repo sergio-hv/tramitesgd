@@ -19,6 +19,8 @@ const HORA: u64 = 60 * 60;
 const DIA: u64 = 24 * HORA;
 /// Espera al iniciar, para no competir con lo que el usuario venía a hacer.
 const ESPERA_INICIAL: Duration = Duration::from_secs(20);
+const SIN_CONEXION: &str = "No se pudo buscar. Compruebe su conexión a internet.";
+const SIN_LISTA: &str = "No se pudo consultar la lista de versiones. Inténtelo más tarde.";
 
 #[derive(Default)]
 pub struct Actualizador {
@@ -177,8 +179,8 @@ pub async fn buscar(app: AppHandle, pedida: bool) {
         false => constructor,
     };
     let encontrada = match constructor.build() {
-        Ok(u) => u.check().await.map_err(|e| e.to_string()),
-        Err(e) => Err(e.to_string()),
+        Ok(u) => u.check().await,
+        Err(e) => Err(e),
     };
     a.buscando.store(false, Ordering::SeqCst);
     let memoria = Memoria::cargar();
@@ -187,7 +189,7 @@ pub async fn buscar(app: AppHandle, pedida: bool) {
         Ok(None) => "TramiteSGD está al día.".into(),
         Err(e) => {
             registrar!("No se pudo buscar actualizaciones: {e}");
-            "No se pudo buscar. Compruebe su conexión a internet.".into()
+            aviso_de(e).into()
         }
     };
     if encontrada.is_ok() {
@@ -205,6 +207,14 @@ pub async fn buscar(app: AppHandle, pedida: bool) {
         }
     }
     crate::ventanas::refrescar_ajustes(&app);
+}
+
+/// Sin respuesta, lo probable es que falte la conexión. Si GitHub respondió, no lo es.
+fn aviso_de(e: &tauri_plugin_updater::Error) -> &'static str {
+    match e {
+        tauri_plugin_updater::Error::Reqwest(e) if !e.is_decode() => SIN_CONEXION,
+        _ => SIN_LISTA,
+    }
 }
 
 fn sistema() -> &'static str {
@@ -431,6 +441,38 @@ mod pruebas {
 
     const NOTAS: &str = "Intro que no es viñeta.\n\n### Windows\n\n- Instalador nuevo,\n  con **dos** líneas.\n\n\
         ### macOS y Linux\n- Ver [INSTALAR.md](https://x.pe/a) y `ajustes`.\n\n### Android\n- Nada.\n\n### Todas las versiones\n- Licencias.\n";
+
+    /// Que GitHub responda sin una lista válida no es un problema de la conexión del usuario.
+    #[test]
+    fn distingue_la_falta_de_conexion() {
+        use std::io::{Read, Write};
+        let pedir = |respuesta: Option<&'static str>| {
+            let oyente = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            let direccion = format!("http://{}/latest.json", oyente.local_addr().unwrap());
+            // Sin respuesta, el puerto queda cerrado: nadie contesta.
+            if let Some(r) = respuesta {
+                std::thread::spawn(move || {
+                    let (mut c, _) = oyente.accept().unwrap();
+                    let _ = c.read(&mut [0; 4096]);
+                    let _ = write!(c, "HTTP/1.1 {r}");
+                });
+            } else {
+                drop(oyente);
+            }
+            let mut contexto = tauri::test::mock_context(tauri::test::noop_assets());
+            contexto.config_mut().plugins.0.insert("updater".into(), serde_json::json!({ "pubkey": "" }));
+            let app = tauri::test::mock_builder()
+                .plugin(tauri_plugin_updater::Builder::new().build())
+                .build(contexto)
+                .unwrap();
+            let u = app.updater_builder().endpoints(vec![direccion.parse().unwrap()]).unwrap().build().unwrap();
+            aviso_de(&tauri::async_runtime::block_on(u.check()).err().unwrap())
+        };
+        assert_eq!(pedir(None), SIN_CONEXION);
+        assert_eq!(pedir(Some("404 Not Found\r\nContent-Length: 0\r\n\r\n")), SIN_LISTA);
+        assert_eq!(pedir(Some("200 OK\r\nContent-Length: 6\r\n\r\n<html>")), SIN_LISTA);
+        assert_eq!(pedir(Some("200 OK\r\nContent-Length: 2\r\n\r\n{}")), SIN_LISTA);
+    }
 
     #[test]
     fn novedades_por_sistema() {

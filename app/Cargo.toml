@@ -27,9 +27,12 @@ tauri-plugin-updater = { version = "2", optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 tokio = { version = "1", features = ["rt"] }
 
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+
 [target.'cfg(windows)'.dependencies]
 tramitesgd-instalacion = { path = "../instalacion", features = ["ventanas"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.18"
-zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+zbus = { version = "6", default-features = false, features = ["default-rt"] }

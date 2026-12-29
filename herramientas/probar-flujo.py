@@ -14,7 +14,7 @@ sistema. Al terminar, el programa y los documentos se quedan como están.
 Cambia la configuración de TramiteSGD: solo se ejecuta en las máquinas de GitHub o si se
 define PROBAR_AQUI=1. No necesita nada aparte de Python.
 """
-import base64, getpass, hashlib, json, os, pathlib, queue, socket, struct, subprocess, sys, threading, time
+import base64, datetime, getpass, hashlib, json, os, pathlib, queue, re, socket, struct, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -235,6 +235,13 @@ buscar_actualizaciones = false
     def registro():
         return "".join(a.read_text(encoding="utf-8", errors="replace")
                        for a in sorted((configuracion / "logs").glob("log_*.txt")))
+
+    # La hora del equipo, no la universal: en las máquinas de GitHub se pone la de Lima.
+    ahora = datetime.datetime.now()
+    marcas = re.findall(r"^\[(\d\d-\d\d-\d{4} \d\d:\d\d:\d\d)\]", registro(), re.M)
+    ultima = datetime.datetime.strptime(marcas[-1], "%d-%m-%Y %H:%M:%S") if marcas else datetime.datetime.min
+    comprobar("anota la hora del equipo", abs(ahora - ultima) < datetime.timedelta(minutes=5), f"{ultima}; son las {ahora}")
+    comprobar("crea la carpeta del año", (carpeta / str(ultima.year)).is_dir())
 
     cortes = registro().count("Sesión terminada con error")
     canal.fin.set()

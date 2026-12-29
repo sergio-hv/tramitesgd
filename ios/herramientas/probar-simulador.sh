@@ -53,3 +53,12 @@ if ! grep -q "del SGD" <<<"$texto"; then
   exit 1
 fi
 echo "bien   se abre, pide la dirección del SGD y sigue funcionando"
+datos=$(xcrun simctl get_app_container "$simulador" "$ID" data)
+registro="$datos/Library/Application Support/datos/logs/log_$(date +%d_%m_%Y).txt"
+cat "$registro" || { ls -R "$datos/Library/Application Support"; echo "::error::iOS: no hay registro de hoy."; exit 1; }
+# Unos minutos de margen, por si la hora cambia mientras se prueba.
+if ! grep -qE "^\[$(date +%d-%m-%Y) ($(date +%H)|$(date -v-10M +%H)):" "$registro"; then
+  echo "::error::iOS: el registro no usa la hora del equipo ($(date))."
+  exit 1
+fi
+echo "bien   anota la hora del equipo"

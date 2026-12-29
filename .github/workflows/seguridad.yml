@@ -1,0 +1,47 @@
+# Busca fallos de seguridad conocidos en las dependencias de Rust. Se ejecuta cada lunes, porque
+# pueden descubrirse después de publicar, y también al compilar: con un fallo no se publica.
+# Las dependencias abandonadas solo se avisan.
+#
+# Si aparece un fallo: actualice la dependencia o, si no nos afecta, añada la excepción con su
+# motivo en .cargo/audit.toml.
+name: Seguridad
+
+on:
+  schedule:
+    # Los lunes a las 8:17 a. m. de Lima.
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Instalar cargo-audit
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar cargo-audit"
+          cargo install cargo-audit --locked
+      - name: Buscar fallos de seguridad en las dependencias
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Buscar fallos de seguridad en las dependencias"
+          python3 herramientas/seguridad.py
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          herramientas/exito.sh "Buscar fallos de seguridad en las dependencias"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Registro-seguridad-intento-${{ github.run_attempt }}
+          path: registro

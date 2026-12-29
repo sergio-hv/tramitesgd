@@ -16,6 +16,8 @@ final class Nucleo {
 
     /// Prepara el núcleo. Se puede llamar varias veces.
     func inicializar() {
+        // La hora de los registros y la carpeta de cada año. iOS no garantiza otra forma de saberla.
+        setenv("TZ", TimeZone.current.identifier, 1)
         td_inicializar(Archivos.datos.path)
     }
 

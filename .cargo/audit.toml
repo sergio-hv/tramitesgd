@@ -1,0 +1,8 @@
+# Avisos de seguridad que no nos afectan (vea herramientas/seguridad.py). Cada excepción debe
+# decir por qué, y quitarse cuando deje de hacer falta.
+[advisories]
+ignore = [
+    # chrono, abandonada. No se usa ni se compila: Cargo.lock la menciona porque es una pieza
+    # opcional de serde_with, que viene con Tauri.
+    "RUSTSEC-2026-0543",
+]

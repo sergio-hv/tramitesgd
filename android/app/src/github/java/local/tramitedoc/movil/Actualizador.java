@@ -117,7 +117,10 @@ final class Actualizador {
                 resultado = null;
             } catch (IOException | JSONException e) {
                 Log.w("TramiteSGD", "No se pudo buscar actualizaciones", e);
-                resultado = "No se pudo buscar. Compruebe su conexión a internet.";
+                // Sin respuesta, lo probable es que falte la conexión. Si GitHub respondió, no lo es.
+                resultado = e instanceof JSONException || e instanceof RespuestaInvalida
+                        ? "No se pudo consultar la lista de versiones. Inténtelo más tarde."
+                        : "No se pudo buscar. Compruebe su conexión a internet.";
             }
             Version encontrada = v;
             String fallo = resultado;
@@ -248,6 +251,13 @@ final class Actualizador {
         return c;
     }
 
+    /** El servidor respondió, pero no con lo que se le pidió. */
+    private static final class RespuestaInvalida extends IOException {
+        RespuestaInvalida(String mensaje) {
+            super(mensaje);
+        }
+    }
+
     private static HttpURLConnection abrir(String direccion) throws IOException {
         URL url = new URL(direccion);
         if (!"https".equals(url.getProtocol())) throw new IOException("dirección no segura");
@@ -256,7 +266,7 @@ final class Actualizador {
         c.setReadTimeout(ESPERA);
         if (c.getResponseCode() != 200) {
             c.disconnect();
-            throw new IOException("el servidor respondió " + c.getResponseCode());
+            throw new RespuestaInvalida("el servidor respondió " + c.getResponseCode());
         }
         return c;
     }
@@ -267,7 +277,7 @@ final class Actualizador {
             byte[] bloque = new byte[8192];
             for (int n = e.read(bloque); n >= 0; n = e.read(bloque)) {
                 s.write(bloque, 0, n);
-                if (s.size() > MAXIMO_LISTA) throw new IOException("respuesta demasiado grande");
+                if (s.size() > MAXIMO_LISTA) throw new RespuestaInvalida("respuesta demasiado grande");
             }
             return s.toByteArray();
         } finally {

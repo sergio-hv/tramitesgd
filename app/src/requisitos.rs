@@ -5,15 +5,19 @@ use nucleo::registrar;
 const VIGIA: &str = "org.kde.StatusNotifierWatcher";
 
 fn preguntar() -> Result<bool, zbus::Error> {
-    let bus = zbus::blocking::Connection::session()?;
-    let r = bus.call_method(
-        Some("org.freedesktop.DBus"),
-        "/org/freedesktop/DBus",
-        Some("org.freedesktop.DBus"),
-        "NameHasOwner",
-        &(VIGIA,),
-    )?;
-    r.body().deserialize()
+    zbus::block_on(async {
+        let bus = zbus::Connection::session().await?;
+        let r = bus
+            .call_method(
+                Some("org.freedesktop.DBus"),
+                "/org/freedesktop/DBus",
+                Some("org.freedesktop.DBus"),
+                "NameHasOwner",
+                &(VIGIA,),
+            )
+            .await?;
+        r.body().deserialize()
+    })
 }
 
 /// ¿El escritorio muestra íconos de bandeja? GNOME solo lo hace con una extensión. Si no

@@ -9,7 +9,11 @@ pub fn nombre_equipo() -> String {
 }
 
 pub fn usuario() -> String {
-    whoami::username()
+    // En iPhone, el sistema da el mismo usuario a todos: no identifica a nadie.
+    if cfg!(target_os = "ios") {
+        return "anonymous".into();
+    }
+    whoami::username().unwrap_or_else(|_| "unknown".into())
 }
 
 /// IPv4 local de la interfaz de salida. Conectar un socket UDP no envía paquetes;
