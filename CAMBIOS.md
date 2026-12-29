@@ -12,6 +12,7 @@ configuración.
 - **Actualizaciones:** TramiteSGD busca versiones nuevas al iniciar y una vez al día, muestra
   los cambios y se actualiza si usted lo acepta. Se puede desactivar en Configuración.
 - Las ventanas usan los controles propios de cada sistema.
+- Las ventanas se ajustan a las pantallas pequeñas o con el texto ampliado.
 - Al abrir TramiteSGD cuando ya está abierto, se muestra su configuración o, en Linux sin
   íconos en el panel, la ventana con sus opciones.
 - La ventana “Ajustes” ahora se llama “Configuración”, como en el resto del sistema.

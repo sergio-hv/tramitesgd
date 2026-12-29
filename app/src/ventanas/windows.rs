@@ -1,7 +1,7 @@
 use crate::actualizar::{self, Paso};
 use crate::ajustes::{self, Ajustes};
 use nucleo::registrar;
-use tauri::{AppHandle, Emitter, LogicalSize, Manager, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 use tramitesgd_instalacion::ventanas;
 
 const AJUSTES: &str = "ajustes";
@@ -64,7 +64,7 @@ pub fn mostrar_actualizacion(app: &AppHandle) {
         let _ = app.emit_to(ACTUALIZAR, "actualizacion", &paso);
         // Solo cambia de tamaño y pide atención al cambiar de paso, no con cada avance.
         if !matches!(paso, Paso::Descarga { porcentaje: 1.., .. }) {
-            let _ = v.set_size(LogicalSize::new(tamano.0, tamano.1));
+            ventanas::fijar_tamano(&v, tamano);
             al_frente(app, ACTUALIZAR);
         }
         return;

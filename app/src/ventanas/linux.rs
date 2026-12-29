@@ -80,7 +80,7 @@ fn poner_estilo() {
 fn ventana(titulo: &str, ancho: i32, alto: i32) -> gtk::Window {
     poner_estilo();
     let v = gtk::Window::new(gtk::WindowType::Toplevel);
-    v.set_default_size(ancho, alto);
+    v.set_default_size(ancho, alto.min(alto_disponible()));
     v.set_position(gtk::WindowPosition::Center);
     v.set_icon_name(Some("tramitesgd"));
     let barra = gtk::HeaderBar::new();
@@ -90,6 +90,14 @@ fn ventana(titulo: &str, ancho: i32, alto: i32) -> gtk::Window {
     v.set_titlebar(Some(&barra));
     v.set_title(titulo);
     v
+}
+
+/// Lo más alta que puede ser una ventana sin salirse de la pantalla. Lo que no entra se
+/// desplaza.
+fn alto_disponible() -> i32 {
+    let monitor = gtk::gdk::Display::default().and_then(|d| d.primary_monitor().or_else(|| d.monitor(0)));
+    // Deja lugar para la barra de título y la sombra.
+    monitor.map_or(i32::MAX, |m| (m.workarea().height() - 80).max(200))
 }
 
 fn clase(w: &impl IsA<gtk::Widget>, nombre: &str) {

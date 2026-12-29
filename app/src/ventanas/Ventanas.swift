@@ -130,6 +130,14 @@ private func traerAlFrente(_ ventana: NSWindow) {
     ventana.makeKeyAndOrderFront(nil)
 }
 
+/// El alto pedido, sin pasar de lo que cabe en la pantalla entre la barra de menús y el Dock.
+/// Lo que no entra se desplaza.
+private func altoQueCabe(_ alto: CGFloat) -> CGFloat {
+    guard let pantalla = NSScreen.main else { return alto }
+    // 28 puntos de la barra de título.
+    return min(alto, pantalla.visibleFrame.height - 28)
+}
+
 private final class VentanaAjustes {
     static let unica = VentanaAjustes()
 
@@ -137,7 +145,7 @@ private final class VentanaAjustes {
         let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaAjustes()))
         v.title = "Configuración de TramiteSGD"
         v.styleMask = [.titled, .closable, .miniaturizable]
-        v.setContentSize(NSSize(width: 560, height: 620))
+        v.setContentSize(NSSize(width: 560, height: altoQueCabe(620)))
         v.isReleasedWhenClosed = false
         return v
     }()
@@ -155,7 +163,7 @@ private final class VentanaLicencias {
             let v = VentanaConEscape(contentViewController: NSHostingController(rootView: VistaLicencias(datos: datos)))
             v.title = "Acerca de TramiteSGD"
             v.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-            v.setContentSize(NSSize(width: 560, height: 620))
+            v.setContentSize(NSSize(width: 560, height: altoQueCabe(620)))
             v.minSize = NSSize(width: 440, height: 360)
             v.isReleasedWhenClosed = false
             return v

@@ -82,7 +82,9 @@ comprobar "sirve para Apple e Intel" dos_procesadores "$APP/Contents/MacOS/$PROG
 # programa se cierra al usarla.
 sin_concurrencia() {
   local simbolos
-  simbolos=$(nm -mu "$1") && [ -n "$simbolos" ] && ! grep "from libswift_Concurrency" <<<"$simbolos"
+  simbolos=$(nm -mu "$1") && [ -n "$simbolos" ] || return 1
+  # _$sScAMp no se usa al ejecutar: solo aparece en las descripciones para depuradores.
+  ! grep "from libswift_Concurrency" <<<"$simbolos" | grep -vF '_$sScAMp '
 }
 comprobar "no necesita bibliotecas que macOS 11 no tiene" sin_concurrencia "$APP/Contents/MacOS/$PROGRAMA"
 

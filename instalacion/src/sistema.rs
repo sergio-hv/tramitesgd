@@ -148,8 +148,13 @@ pub fn desinstalar(configuracion: &Path, documentos: &Path, temporal: &Path) -> 
 
     // Configuración, registros y servidores aprobados.
     borrar_arbol(configuracion, Some(documentos));
-    // Datos de las ventanas (WebView2).
-    borrar_arbol(&local().join(IDENTIFICADOR), Some(documentos));
+    // Datos de las ventanas. WebView2 sigue usándolos unos segundos después de cerrar el
+    // programa, así que se insiste hasta que los suelte.
+    let ventanas = local().join(IDENTIFICADOR);
+    let limite = Instant::now() + Duration::from_secs(20);
+    while !borrar_arbol(&ventanas, Some(documentos)) && Instant::now() < limite {
+        std::thread::sleep(Duration::from_millis(500));
+    }
     if let Some(d) = dirs::data_dir() {
         borrar_arbol(&d.join(IDENTIFICADOR), Some(documentos));
     }
