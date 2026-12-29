@@ -1,0 +1,162 @@
+# Compila la aplicación de un sistema de escritorio y crea sus instaladores. Lo usa compilar.yml,
+# una vez por sistema: así, cada prueba espera solo a la compilación que necesita y, si esa
+# falla, GitHub la omite.
+name: Escritorio
+
+on:
+  workflow_call:
+    inputs:
+      equipos:
+        description: "Lista en JSON: sistema (el de GitHub), destino y rust (los de Rust)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.equipos) }}
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust }}
+      - name: Dependencias de Linux
+        if: runner.os == 'Linux'
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Dependencias de Linux"
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
+            squashfs-tools adwaita-icon-theme shared-mime-info \
+            dpkg-dev rpm libarchive-tools zstd
+      - name: Instalar tauri-cli
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar tauri-cli"
+          cargo install tauri-cli --version "^2" --locked
+      - name: Firma de Apple (solo si existen los secretos)
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Firma de Apple (solo si existen los secretos)"
+          # Solo se pasan a la compilación si están todos; si falta uno, se firma ad hoc.
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_CERTIFICATE_PASSWORD" ] && [ -n "$APPLE_SIGNING_IDENTITY" ] \
+             && [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+              echo "$v=${!v}" >> "$GITHUB_ENV"
+            done
+            echo "Se firmará y notarizará con Developer ID."
+          else
+            echo "Sin secretos de Apple: firma local (ad hoc)."
+          fi
+      - name: Compilar
+        working-directory: app
+        # En Linux, sin WebKitGTK: ninguna ventana lo usa. Si se borra sin-webkit.sh, se
+        # compila con él y todo lo demás sigue igual.
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Compilar"
+          compilar=(cargo tauri build --target ${{ matrix.destino }})
+          if [ "$RUNNER_OS" = Linux ]; then
+            compilar+=(--bundles deb,appimage)
+            if [ -f linux/sin-webkit.sh ]; then compilar=(linux/sin-webkit.sh "${compilar[@]}"); fi
+          fi
+          "${compilar[@]}"
+      - name: Crear los paquetes de Linux
+        if: runner.os == 'Linux'
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear los paquetes de Linux"
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          case "${{ matrix.destino }}" in aarch64-*) equipo=ARM64 ;; *) equipo=x64 ;; esac
+          paquetes=target/${{ matrix.destino }}/release/bundle
+          app/linux/paquetes.sh "$paquetes"/deb/*.deb salida
+          app/linux/appimage-universal.sh "$paquetes"/appimage/*.AppImage
+          cp "$paquetes"/appimage/*.AppImage "salida/TramiteSGD-${version}-Linux-universal-${equipo}.AppImage"
+      - uses: actions/setup-python@v7
+        if: runner.os == 'macOS'
+        with:
+          python-version: "3.13"
+      - name: Crear el disco de instalación de macOS
+        if: runner.os == 'macOS'
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear el disco de instalación de macOS"
+          python3 -m pip install dmgbuild==2.0.0
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          app/macos/crear-dmg.sh \
+            target/${{ matrix.destino }}/release/bundle/macos/TramiteSGD.app \
+            "salida/TramiteSGD-${version}-macOS.dmg"
+          # La copia que descarga el actualizador. Se publica junto a los instaladores: el
+          # nombre avisa de que no es uno de ellos.
+          COPYFILE_DISABLE=1 tar czf "salida/NO-INSTALAR-solo-para-el-actualizador-macOS-${version}.tar.gz" \
+            -C "target/${{ matrix.destino }}/release/bundle/macos" TramiteSGD.app
+      - name: Crear el instalador de Windows
+        if: runner.os == 'Windows'
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Crear el instalador de Windows"
+          version=$(grep -oE '"version": *"[0-9.]+"' app/tauri.conf.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          case "${{ matrix.destino }}" in aarch64-*) equipo=ARM64 ;; *) equipo=x64 ;; esac
+          export TRAMITESGD_EXE="$(cygpath -m "$PWD")/target/${{ matrix.destino }}/release/tramitesgd.exe"
+          (cd instalador && cargo tauri build --no-bundle --target ${{ matrix.destino }})
+          mkdir -p salida
+          cp "target/${{ matrix.destino }}/release/tramitesgd-instalador.exe" "salida/TramiteSGD-${version}-Windows-${equipo}.exe"
+      - name: Firmar para el actualizador (solo si existe el secreto)
+        # Cada aplicación instalada comprueba esta firma antes de actualizarse. No es la
+        # firma de Apple ni la de Windows.
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.ACTUALIZADOR_CLAVE }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.ACTUALIZADOR_CONTRASENA }}
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Firmar para el actualizador (solo si existe el secreto)"
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::warning::Sin clave del actualizador: esta compilación no servirá para actualizar las aplicaciones instaladas."
+            exit 0
+          fi
+          mkdir -p firmas
+          shopt -s nullglob
+          for f in salida/*.exe salida/*.tar.gz salida/*.deb salida/*.rpm salida/*.zst salida/*.AppImage; do
+            cargo tauri signer sign "$f"
+            mv "$f.sig" firmas/
+          done
+          ls firmas
+      - name: Comprobar los archivos
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Comprobar los archivos"
+          herramientas/comprobar-archivos.sh ${{ matrix.destino }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TramiteSGD-${{ matrix.destino }}
+          if-no-files-found: error
+          path: |
+            salida/*
+            firmas/*.sig
+      - name: Comprobar el resultado
+        if: always()
+        run: |
+          case "$RUNNER_OS" in
+            macOS) paquete="Crear el disco de instalación de macOS" ;;
+            Windows) paquete="Crear el instalador de Windows" ;;
+            *) paquete="Crear los paquetes de Linux" ;;
+          esac
+          herramientas/exito.sh "Compilar" \
+            "$paquete" \
+            "Firmar para el actualizador (solo si existe el secreto)" \
+            "Comprobar los archivos"
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Registro-escritorio-${{ matrix.destino }}-intento-${{ github.run_attempt }}
+          path: registro

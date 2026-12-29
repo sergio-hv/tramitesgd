@@ -135,7 +135,8 @@ mientras está conectado.
 - `ios/`: aplicación iOS (Swift), con el SGD en un navegador integrado (WebKit). Ver
   [ios/LEEME.md](ios/LEEME.md).
 - `.github/workflows/compilar.yml`: compila en GitHub los instaladores de macOS,
-  Windows, Linux, Android y iOS, y los publica en Releases.
+  Windows, Linux, Android y iOS, los prueba y los publica en Releases. Los de escritorio se
+  compilan con `escritorio.yml`, y `seguridad.yml` revisa las dependencias.
 - `LICENCIAS.md`: la GPL, el permiso adicional y las licencias de los componentes de
   terceros. Va dentro de todas las versiones; lo genera `herramientas/licencias.py`.
 - `herramientas/`: además de las licencias, la lista de versiones que consulta el
