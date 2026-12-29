@@ -15,20 +15,21 @@ TEMPORAL=$(mktemp -d)
 trap 'rm -rf "$TEMPORAL"' EXIT
 mkdir -p "$CARPETA"
 
-# GitHub a veces no responde a la primera: insiste, cada vez con más espera.
-consultar() { # <archivo de salida> <argumentos de gh api>
-  local salida=$1 espera
-  shift
-  for espera in ${ESPERAS:-5 15 30 60 0}; do
-    # Cada intento empieza de cero: uno interrumpido puede haber escrito solo una parte.
-    if gh api "$@" > "$salida"; then return 0; fi
-    sleep "$espera"
+# GitHub corta con un error 502 las respuestas que tarda más de unos 10 segundos en preparar, y
+# la lista de tareas crece con cada intento: se pide en páginas cortas y, si falla, más cortas.
+consultar() { # <archivo de salida> <dirección> <argumentos de gh api>
+  local salida=$1 direccion=$2 pagina
+  shift 2
+  for pagina in 30 20 10 5 5; do
+    # Cada vez empieza de cero: un intento interrumpido puede haber escrito solo una parte.
+    if gh api --paginate "$direccion&per_page=$pagina" "$@" > "$salida"; then return 0; fi
+    sleep "${ESPERA:-10}"
   done
   return 1
 }
 
 # Una línea por tarea terminada: identificador, número de pasos y nombre de archivo.
-if ! consultar "$TEMPORAL/tareas" --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all&per_page=100" \
+if ! consultar "$TEMPORAL/tareas" "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all" \
   --jq '.jobs[] | select(.status == "completed" and .conclusion != "skipped")
         | [.id, (.steps | length), "intento-\(.run_attempt)-\(.conclusion)-" + (.name | gsub("[^A-Za-z0-9_.-]+"; "-") | sub("-$"; ""))]
         | @tsv'; then
@@ -46,7 +47,7 @@ while IFS=$'\t' read -r id pasos nombre; do
     echo "bien   $nombre ($(wc -l < "$CARPETA/$nombre.txt") líneas)"
   elif [ "$pasos" -eq 0 ]; then
     # No llegó a empezar: lo único que hay es el motivo que anotó GitHub.
-    consultar "$CARPETA/$nombre.txt" "repos/$REPOSITORIO/check-runs/$id/annotations" --jq '.[].message' || true
+    consultar "$CARPETA/$nombre.txt" "repos/$REPOSITORIO/check-runs/$id/annotations?" --jq '.[].message' || true
     echo "bien   $nombre (no llegó a empezar)"
   else
     echo "FALLA  $nombre: $(tail -1 "$TEMPORAL/error")"
