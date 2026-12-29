@@ -119,6 +119,8 @@ pub async fn orden(app: AppHandle, nombre: String, args: Option<serde_json::Valu
             let alto = args.as_ref().and_then(|a| a["alto"].as_f64());
             if let (Some(alto), Some(v)) = (alto, app.get_webview_window(LICENCIAS)) {
                 ventanas::fijar_tamano(&v, (ACERCA_DE.0, alto.clamp(200.0, 900.0)));
+                // La página lo pide una sola vez, al abrirse: todavía nadie la movió.
+                let _ = v.center();
             }
             return Ok(ajustes::leer(&app));
         }

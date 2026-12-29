@@ -138,6 +138,17 @@ private func traerAlFrente(_ ventana: NSWindow) {
     ventana.makeKeyAndOrderFront(nil)
 }
 
+/// Para las ventanas que toman el tamaño de su contenido. SwiftUI se lo da recién al mostrarlas:
+/// sin adelantarlo, se centrarían con otro tamaño y quedarían a un lado al crecer.
+private func traerAlFrenteConSuTamano(_ ventana: NSWindow) {
+    if !ventana.isVisible, let vista = ventana.contentViewController?.view {
+        vista.layoutSubtreeIfNeeded()
+        let tamano = vista.fittingSize
+        if tamano.width > 0 && tamano.height > 0 { ventana.setContentSize(tamano) }
+    }
+    traerAlFrente(ventana)
+}
+
 /// El alto pedido para el contenido, sin pasar de lo que cabe en la pantalla entre la barra de
 /// menús y el Dock. Lo que no entra se desplaza. `cromo`: el alto de la barra de título.
 private func altoQueCabe(_ alto: CGFloat, cromo: CGFloat = 28) -> CGFloat {
@@ -303,7 +314,7 @@ private final class VentanaLicencias {
             return v
         }()
         ventana = v
-        traerAlFrente(v)
+        traerAlFrenteConSuTamano(v)
     }
 }
 
@@ -320,7 +331,7 @@ private final class VentanaActualizacion: NSObject, NSWindowDelegate {
     }()
 
     var abierta: Bool { ventana.isVisible }
-    func abrir() { traerAlFrente(ventana) }
+    func abrir() { traerAlFrenteConSuTamano(ventana) }
     func cerrar() { ventana.orderOut(nil) }
 
     /// Cerrar equivale a “Recordar más tarde”: lo decide Rust, que luego llama a `cerrar`.
