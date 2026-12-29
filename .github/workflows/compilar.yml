@@ -453,6 +453,9 @@ jobs:
         with:
           name: TramiteSGD-${{ matrix.destino }}
           path: paquete
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
       - name: Instalar, abrir, actualizar y desinstalar
         if: runner.os == 'Windows'
         run: |
@@ -508,12 +511,17 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Herramientas"
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdotool imagemagick fonts-dejavu-core
+          sudo apt-get install -y -q xvfb xauth x11-xserver-utils dbus xdg-utils xdotool imagemagick fonts-dejavu-core
       - name: Instalar el .deb y abrir el programa
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar el .deb y abrir el programa"
           sudo apt-get install -y -q "$(readlink -f "$(find paquete -name '*.deb')")"
           xvfb-run -a dbus-run-session app/linux/probar-arranque.sh /usr/bin/tramitesgd
+      - name: Completar el trabajo con un SGD simulado
+        if: ${{ !cancelled() }}
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Completar el trabajo con un SGD simulado"
+          xvfb-run -a dbus-run-session app/linux/probar-flujo.sh /usr/bin/tramitesgd
       - name: Instalar los paquetes en varias distribuciones
         if: ${{ !cancelled() }}
         run: |
@@ -538,6 +546,7 @@ jobs:
         if: always()
         run: |
           herramientas/exito.sh "Instalar el .deb y abrir el programa" \
+            "Completar el trabajo con un SGD simulado" \
             "Instalar los paquetes en varias distribuciones" \
             "Abrir la AppImage en varias distribuciones"
       - name: Guardar el registro

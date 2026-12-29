@@ -64,7 +64,7 @@ ella, en usr/share/doc.
 - Sistemas: macOS, Windows, Linux
 - Sitio: <https://github.com/dropbox/rust-alloc-no-stdlib>
 - Autores: Daniel Reiter Horn
-- Textos: [216](#texto-216)
+- Textos: [217](#texto-217)
 
 ### android_system_properties 0.1.6
 
@@ -340,7 +340,7 @@ ella, en usr/share/doc.
 - Sitio: <https://codeberg.org/cesarb/constant_time_eq>
 - Textos: [10](#texto-10), [32](#texto-32), [33](#texto-33)
 
-### cookie 0.18.2
+### cookie 0.18.4
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: macOS, Windows, Linux
@@ -657,7 +657,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/sfackler/foreign-types>
 - Textos: [13](#texto-13), [63](#texto-63)
 
-### form_urlencoded 1.2.2
+### form_urlencoded 1.2.3
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
@@ -1229,7 +1229,7 @@ ella, en usr/share/doc.
 - Licencia: BSD-3-Clause
 - Sistemas: Windows
 - Autores: Microsoft Corporation
-- Textos: [217](#texto-217)
+- Textos: [218](#texto-218)
 
 ### mime 0.3.18
 
@@ -1516,7 +1516,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/rust-phf/rust-phf>
 - Textos: [123](#texto-123)
 
-### pin-project-lite 0.2.17
+### pin-project-lite 0.2.19
 
 - Licencia: Apache-2.0 OR MIT
 - Sistemas: todos
@@ -1817,7 +1817,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/serde-rs/serde>
 - Textos: [10](#texto-10), [3](#texto-3)
 
-### serde_json 1.0.154
+### serde_json 1.0.157
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
@@ -2314,7 +2314,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/briansmith/untrusted>
 - Textos: [193](#texto-193)
 
-### url 2.5.8
+### url 2.5.9
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: todos
@@ -2519,6 +2519,13 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [206](#texto-206)
 
+### windows-sys 0.59.0
+
+- Licencia: MIT OR Apache-2.0
+- Sistemas: Windows
+- Sitio: <https://github.com/microsoft/windows-rs>
+- Textos: [206](#texto-206)
+
 ### windows-sys 0.61.2
 
 - Licencia: MIT OR Apache-2.0
@@ -2645,14 +2652,14 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/unicode-org/icu4x>
 - Textos: [84](#texto-84)
 
-### zbus 5.19.0
+### zbus 5.19.1
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
 - Textos: [208](#texto-208)
 
-### zbus 6.5.0
+### zbus 6.9.0
 
 - Licencia: MIT
 - Sistemas: Linux
@@ -2666,7 +2673,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/z-galaxy/zbus/>
 - Textos: [208](#texto-208)
 
-### zbus_utils 6.1.0
+### zbus_utils 6.2.0
 
 - Licencia: MIT
 - Sistemas: Linux
@@ -2729,12 +2736,19 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/dtolnay/zmij>
 - Textos: [3](#texto-3)
 
-### zruntime 0.2.4
+### zocket 0.2.3
+
+- Licencia: MIT
+- Sistemas: Linux
+- Sitio: <https://github.com/z-galaxy/zocket>
+- Textos: [215](#texto-215)
+
+### zruntime 0.2.5
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zruntime>
-- Textos: [215](#texto-215)
+- Textos: [216](#texto-216)
 
 ### zvariant 5.15.1
 
@@ -16317,6 +16331,38 @@ SOFTWARE.
 
 ### Texto 215
 
+Se aplica a: zocket.
+
+~~~~~~text
+Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+~~~~~~
+
+### Texto 216
+
 Se aplica a: zruntime.
 
 ~~~~~~text
@@ -16353,7 +16399,7 @@ benchmark (`benches/broadcast.rs`) come from the async-broadcast crate
 Copyright (c) 2020 Yoshua Wuyts, Stjepan Glavina & Zeeshan Ali Khan
 ~~~~~~
 
-### Texto 216
+### Texto 217
 
 Se aplica a: alloc-stdlib.
 
@@ -16387,7 +16433,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### Texto 217
+### Texto 218
 
 Se aplica a: Microsoft WebView2 Loader (WebView2LoaderStatic.lib).
 

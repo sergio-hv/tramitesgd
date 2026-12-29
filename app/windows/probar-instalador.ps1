@@ -116,6 +116,12 @@ CerrarBienvenida
 Capturar 'configuracion'
 Comprobar 'sigue abierto' ((Abiertos).Count -gt 0)
 
+# ---- trabajar con un SGD simulado, desde un enlace como los del navegador
+try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new() } catch { }
+python "$PSScriptRoot/../../herramientas/probar-flujo.py" | Out-Host
+Comprobar 'completa el trabajo con el SGD simulado' ($LASTEXITCODE -eq 0)
+Comprobar 'sigue abierto después de trabajar' ((Abiertos).Count -gt 0)
+
 # ---- actualizar con el programa abierto, como lo hace el actualizador
 $antes = (Abiertos).Id
 $codigo = Ejecutar $Instalador '/S', '/UPDATE', '/R'
@@ -137,6 +143,8 @@ foreach ($resto in @($carpeta, $menu, $registro, 'HKCU:\Software\Classes\tramite
     Comprobar "no deja $resto" (-not (Test-Path $resto))
     if (Test-Path $resto) { Get-ChildItem $resto -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object FullName }
 }
+# Los documentos son del usuario.
+Comprobar 'conserva los documentos' (Test-Path "$HOME\TDOCUMENTOS\conservar.txt")
 $temporales = Esperar 40 { -not (Test-Path "$env:TEMP\TramiteSGD-*") }
 Comprobar 'no deja carpetas temporales' $temporales
 

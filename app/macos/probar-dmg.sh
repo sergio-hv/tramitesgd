@@ -112,6 +112,9 @@ for p in general documentos servidores actualizaciones; do
   sleep 3
   screencapture -x "$CAPTURAS/pestana-$p.png" || true
 done
+# ---- trabajar con un SGD simulado, desde un enlace como los del navegador
+if ! python3 "$(dirname "$0")/../../herramientas/probar-flujo.py"; then fallas=$((fallas + 1)); fi
+comprobar "sigue abierto después de trabajar" abierto
 "$APP/Contents/MacOS/$PROGRAMA" --salir >/dev/null 2>&1 &
 comprobar "se cierra" esperar 15 cerrado
 

@@ -61,6 +61,7 @@ configuración.
 - Al descargar o subir documentos, ya no se siguen redirecciones a servidores que usted no
   haya aprobado.
 - Al recargar la página del SGD, ya no puede aparecer “Sin conexión” si hay conexión.
+- Componentes de terceros actualizados, con sus correcciones de seguridad.
 - Permiso adicional a la GPL para distribuir TramiteSGD en tiendas de aplicaciones.
 - Los instaladores tienen nombres más claros: indican el sistema para el que son.
 - Cada instalador tiene una constancia de origen, que demuestra que se compiló en GitHub a
