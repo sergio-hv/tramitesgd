@@ -15,11 +15,26 @@ TEMPORAL=$(mktemp -d)
 trap 'rm -rf "$TEMPORAL"' EXIT
 mkdir -p "$CARPETA"
 
+# GitHub a veces no responde a la primera: insiste, cada vez con más espera.
+consultar() { # <archivo de salida> <argumentos de gh api>
+  local salida=$1 espera
+  shift
+  for espera in ${ESPERAS:-5 15 30 60 0}; do
+    # Cada intento empieza de cero: uno interrumpido puede haber escrito solo una parte.
+    if gh api "$@" > "$salida"; then return 0; fi
+    sleep "$espera"
+  done
+  return 1
+}
+
 # Una línea por tarea terminada: identificador, número de pasos y nombre de archivo.
-gh api --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all&per_page=100" \
+if ! consultar "$TEMPORAL/tareas" --paginate "repos/$REPOSITORIO/actions/runs/$EJECUCION/jobs?filter=all&per_page=100" \
   --jq '.jobs[] | select(.status == "completed" and .conclusion != "skipped")
         | [.id, (.steps | length), "intento-\(.run_attempt)-\(.conclusion)-" + (.name | gsub("[^A-Za-z0-9_.-]+"; "-") | sub("-$"; ""))]
-        | @tsv' > "$TEMPORAL/tareas"
+        | @tsv'; then
+  echo "::error::GitHub no respondió con la lista de tareas. No es un fallo de la compilación: vuelva a ejecutar esta tarea."
+  exit 1
+fi
 
 faltan=0
 while IFS=$'\t' read -r id pasos nombre; do
@@ -31,7 +46,7 @@ while IFS=$'\t' read -r id pasos nombre; do
     echo "bien   $nombre ($(wc -l < "$CARPETA/$nombre.txt") líneas)"
   elif [ "$pasos" -eq 0 ]; then
     # No llegó a empezar: lo único que hay es el motivo que anotó GitHub.
-    gh api "repos/$REPOSITORIO/check-runs/$id/annotations" --jq '.[].message' > "$CARPETA/$nombre.txt" || true
+    consultar "$CARPETA/$nombre.txt" "repos/$REPOSITORIO/check-runs/$id/annotations" --jq '.[].message' || true
     echo "bien   $nombre (no llegó a empezar)"
   else
     echo "FALLA  $nombre: $(tail -1 "$TEMPORAL/error")"
