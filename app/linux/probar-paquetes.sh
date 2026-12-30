@@ -16,8 +16,9 @@ probar() { # imagen, final del nombre del paquete, orden de instalación
   archivo=$(basename "$CARPETA"/*"$2")
   if ! abrir_contenedor "$1" -v "$CARPETA:/p:ro"; then
     resultado "Paquete $2 en $1: no se pudo crear el contenedor" 1
-  # ldd debe terminar bien: si el programa no está, tampoco dice “not found”.
-  elif ! docker exec tsgd sh -c "$3 '/p/$archivo' && b=\$(ldd /usr/bin/tramitesgd) && echo \"\$b\" && ! echo \"\$b\" | grep 'not found'" \
+  # ldd debe terminar bien: si el programa no está, tampoco dice “not found”. “weak version … not
+  # found” no cuenta: es lo opcional que falta en esa distribución (glibc-opcional.py).
+  elif ! docker exec tsgd sh -c "$3 '/p/$archivo' && b=\$(ldd /usr/bin/tramitesgd) && echo \"\$b\" && ! echo \"\$b\" | grep -v 'weak version' | grep 'not found'" \
       > "$CASA.txt" 2>&1; then
     resultado "Paquete $2 en $1: no se instala o le falta una biblioteca" 1
     cat "$CASA.txt"
