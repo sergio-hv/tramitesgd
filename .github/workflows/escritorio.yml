@@ -25,6 +25,10 @@ jobs:
       matrix:
         include: ${{ fromJSON(inputs.equipos) }}
     runs-on: ${{ matrix.sistema }}
+    env:
+      # Las bibliotecas de Linux que usa el programa. Es la única lista: de ella se calcula, en
+      # cada compilación, qué más hay que actualizar para la AppImage.
+      BIBLIOTECAS_LINUX: libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -35,13 +39,23 @@ jobs:
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Dependencias de Linux"
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
+          sudo apt-get install -y $BIBLIOTECAS_LINUX \
             squashfs-tools adwaita-icon-theme shared-mime-info \
             dpkg-dev rpm libarchive-tools zstd
-          # El equipo de GitHub viene preparado desde hace semanas, y la AppImage lleva dentro
-          # sus bibliotecas: que sean las últimas, con sus correcciones.
-          dpkg-query -W -f '${db:Status-Status} ${binary:Package}\n' 'lib*' 'zlib1g*' 'glib-networking*' 'dconf*' |
-            awk '$1 == "installed" { print $2 }' | xargs sudo apt-get install -y --only-upgrade -o APT::Get::Always-Include-Phased-Updates=true
+      - name: Actualizar las bibliotecas de la AppImage
+        if: runner.os == 'Linux'
+        # El equipo de GitHub viene preparado desde hace semanas y la AppImage lleva dentro parte
+        # de sus bibliotecas. Solo se actualizan esas: hacerlo con todo el equipo tarda demasiado.
+        # Si alguna quedara fuera, lo nota revisar-appimage.sh.
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Actualizar las bibliotecas de la AppImage"
+          apt-cache depends --recurse --installed --no-recommends --no-suggests --no-conflicts --no-breaks \
+            --no-replaces --no-enhances $BIBLIOTECAS_LINUX |
+            grep '^[a-z0-9]' | sort -u > "$RUNNER_TEMP/bibliotecas.txt"
+          echo "Paquetes: $(wc -l < "$RUNNER_TEMP/bibliotecas.txt")"
+          # Sin preguntas: nadie podría contestarlas.
+          xargs -a "$RUNNER_TEMP/bibliotecas.txt" sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a \
+            apt-get install -y --only-upgrade --no-install-recommends -o APT::Get::Always-Include-Phased-Updates=true
       - name: Instalar tauri-cli
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar tauri-cli"
