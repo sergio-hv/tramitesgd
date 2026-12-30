@@ -466,7 +466,7 @@ async fn los_cortes_se_avisan_con_palabras_claras() {
     drop(tokio::time::timeout(Duration::from_secs(10), rx.recv()).await.expect("no se conectó"));
     let e = tarea.await.unwrap().unwrap_err();
     assert_eq!(e.aviso().0, "Se perdió la conexión con el SGD", "{e}");
-    assert_eq!(e.aviso().1, "Recargue la página del SGD para volver a conectarse.");
+    assert_eq!(e.aviso().1, "Para volver a conectarse, cierre sesión en el SGD y entre de nuevo.");
 
     // Un puerto donde nadie atiende.
     let libre = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();

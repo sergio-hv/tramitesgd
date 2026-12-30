@@ -26,15 +26,17 @@ pub enum Error {
 
 impl Error {
     /// Título y texto para el usuario. El detalle técnico queda en el registro.
+    ///
+    /// No basta con recargar la página: el SGD solo pide la conexión al iniciar la sesión.
     pub fn aviso(&self) -> (&'static str, String) {
         match self {
             Error::WebSocket(_) | Error::SinRespuesta => (
                 "Se perdió la conexión con el SGD",
-                "Recargue la página del SGD para volver a conectarse.".into(),
+                "Para volver a conectarse, cierre sesión en el SGD y entre de nuevo.".into(),
             ),
             Error::Conexion(_) => (
                 "No se pudo conectar con el SGD",
-                "Compruebe su conexión a internet y recargue la página del SGD.".into(),
+                "Compruebe su conexión a internet, cierre sesión en el SGD y entre de nuevo.".into(),
             ),
             otro => ("Se interrumpió la conexión con el SGD", otro.to_string()),
         }

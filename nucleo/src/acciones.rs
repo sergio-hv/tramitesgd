@@ -67,7 +67,7 @@ impl Procesador {
         if r.is_empty() || r.eq_ignore_ascii_case("null") || r.eq_ignore_ascii_case("undefined") {
             registrar!(
                 "El SGD no envió el nombre del documento (rutaDoc = {ruta_sgd:?}). \
-                 Revise que la configuración tenga sw_firma = \"O\" y recargue la página del SGD."
+                 Revise que la configuración tenga sw_firma = \"O\", cierre sesión en el SGD y entre de nuevo."
             );
             return Err(Resultado::fallo("El SGD no envió el nombre del documento"));
         }
