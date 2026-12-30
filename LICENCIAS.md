@@ -2422,6 +2422,13 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [201](#texto-201)
 
+### windows-link 0.101.0
+
+- Licencia: MIT OR Apache-2.0
+- Sistemas: Windows
+- Sitio: <https://github.com/microsoft/windows-rs>
+- Textos: [201](#texto-201)
+
 ### windows-link 0.2.1
 
 - Licencia: MIT OR Apache-2.0
@@ -2451,6 +2458,13 @@ ella, en usr/share/doc.
 - Textos: [201](#texto-201)
 
 ### windows-strings 0.5.1
+
+- Licencia: MIT OR Apache-2.0
+- Sistemas: Windows
+- Sitio: <https://github.com/microsoft/windows-rs>
+- Textos: [201](#texto-201)
+
+### windows-sys 0.101.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows

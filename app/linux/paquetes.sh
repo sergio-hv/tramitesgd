@@ -27,7 +27,7 @@ AUTOR="Sergio Haro Velasquez <sergio-hv@users.noreply.github.com>"
 SITIO="https://github.com/sergio-hv/tramitesgd"
 
 dpkg-deb -x "$ORIGEN" "$T/base"
-necesita() { objdump -p "$T/base/usr/bin/tramitesgd" | grep -q "NEEDED.*$1"; }
+necesita() { grep -q "NEEDED.*$1" <<<"$(objdump -p "$T/base/usr/bin/tramitesgd")"; }
 WEBKIT=
 if necesita libwebkit2gtk; then
   WEBKIT=si

@@ -21,7 +21,7 @@ D="$TRABAJO/squashfs-root"
 L="$D/usr/lib"
 
 # Si el programa se compiló sin WebKitGTK (sin-webkit.sh), sobra lo que Tauri copia para él.
-if ! objdump -p "$D/usr/bin/tramitesgd" | grep -q 'NEEDED.*libwebkit2gtk'; then
+if ! grep -q 'NEEDED.*libwebkit2gtk' <<<"$(objdump -p "$D/usr/bin/tramitesgd")"; then
   find "$D/usr" -depth \( -name 'webkit2gtk-4.1' -o -name 'gstreamer-1.0' -o -name 'libwebkit2gtk*' \
     -o -name 'libjavascriptcoregtk*' \) -exec rm -rf {} +
 fi
@@ -80,6 +80,20 @@ for p in adwaita-icon-theme shared-mime-info; do
   mkdir -p "$D/usr/share/doc/$p"
   cp -L "/usr/share/doc/$p/copyright" "$D/usr/share/doc/$p/"
 done
+
+# ---- De qué paquetes salieron las bibliotecas, para saber cuándo les falta una corrección de
+# seguridad (revisar-appimage.sh).
+. /etc/os-release
+{
+  echo "$NAME $VERSION_ID"
+  { echo "$(basename "$CARGADOR")"; find "$L" -type f -name '*.so*' ! -name cargador.so -printf '%f\n'; } | sort -u |
+    while read -r b; do
+      p=$(dpkg-query -S "*/$b" 2>/dev/null | head -1 | cut -d: -f1 || true)
+      [ -n "$p" ] || { echo "No se sabe de qué paquete es $b" >&2; exit 1; }
+      # Puede estar instalado para dos tipos de procesador, siempre con la misma versión.
+      dpkg-query -W -f '${Package} ${Version}\n' "$p"
+    done | sort -u
+} > "$D/usr/share/doc/bibliotecas.txt"
 
 # ---- Arranque.
 rm -rf "$D/AppRun" "$D/AppRun.wrapped" "$D/apprun-hooks"

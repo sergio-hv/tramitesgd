@@ -38,6 +38,10 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
             squashfs-tools adwaita-icon-theme shared-mime-info \
             dpkg-dev rpm libarchive-tools zstd
+          # El equipo de GitHub viene preparado desde hace semanas, y la AppImage lleva dentro
+          # sus bibliotecas: que sean las últimas, con sus correcciones.
+          dpkg-query -W -f '${db:Status-Status} ${binary:Package}\n' 'lib*' 'zlib1g*' 'glib-networking*' 'dconf*' |
+            awk '$1 == "installed" { print $2 }' | xargs sudo apt-get install -y --only-upgrade -o APT::Get::Always-Include-Phased-Updates=true
       - name: Instalar tauri-cli
         run: |
           . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Instalar tauri-cli"
@@ -84,6 +88,7 @@ jobs:
           paquetes=target/${{ matrix.destino }}/release/bundle
           app/linux/paquetes.sh "$paquetes"/deb/*.deb salida
           app/linux/appimage-universal.sh "$paquetes"/appimage/*.AppImage
+          app/linux/revisar-appimage.sh "$paquetes"/appimage/*.AppImage
           cp "$paquetes"/appimage/*.AppImage "salida/TramiteSGD-${version}-Linux-universal-${equipo}.AppImage"
       - uses: actions/setup-python@v7
         if: runner.os == 'macOS'

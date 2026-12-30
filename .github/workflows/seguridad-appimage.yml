@@ -1,0 +1,47 @@
+# Cada lunes comprueba si a las bibliotecas que lleva dentro la AppImage publicada les falta una
+# corrección de seguridad de Ubuntu. Si falta alguna, esta tarea falla: es el aviso de que
+# conviene publicar una versión nueva, aunque nada más haya cambiado. Va aparte de seguridad.yml
+# porque no debe impedir compilar: es justo lo que lo resuelve.
+name: Seguridad de la AppImage
+
+on:
+  schedule:
+    # Los lunes a las 8:37 a. m. de Lima.
+    - cron: "37 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  revisar:
+    # La misma versión de Ubuntu con la que se compila (escritorio-linux, en compilar.yml).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Revisar las bibliotecas de la AppImage publicada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . "$GITHUB_WORKSPACE/herramientas/registro.sh" "Revisar las bibliotecas de la AppImage publicada"
+          version=$(gh release view --json tagName --jq .tagName)
+          echo "Versión publicada: $version"
+          # La 0.1.0 es anterior a esta revisión y no dice qué bibliotecas lleva.
+          if [ "$version" = v0.1.0 ]; then
+            echo "Todavía no hay una versión que se pueda revisar."
+            exit 0
+          fi
+          gh release download "$version" --pattern '*-Linux-universal-x64.AppImage' --dir "$RUNNER_TEMP"
+          sudo apt-get update
+          app/linux/revisar-appimage.sh "$RUNNER_TEMP"/*.AppImage
+      - name: Guardar el registro
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Registro-seguridad-appimage-intento-${{ github.run_attempt }}
+          path: registro
