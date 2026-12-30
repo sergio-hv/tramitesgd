@@ -35,7 +35,11 @@ else
   # Complemento de Tauri para que WebKitGTK reproduzca audio y video.
   rm -rf "$T/base/usr/lib/TramiteSGD/gstreamer-1.0"
 fi
-GLIBC=$(objdump -T "$T/base/usr/bin/tramitesgd" | grep -oE 'GLIBC_2\.[0-9]+' | sort -Vu | tail -1 | cut -d_ -f2)
+# La versión de glibc sin la que no arranca. Las marcadas WEAK son funciones que usa solo si
+# están: por ellas no hay que excluir a una distribución anterior a la de compilación.
+GLIBC=$(LC_ALL=C readelf -V "$T/base/usr/bin/tramitesgd" | grep 'Flags: none' | grep -oE 'GLIBC_2\.[0-9]+' |
+  sort -Vu | tail -1 | cut -d_ -f2)
+[ -n "$GLIBC" ] || { echo "No se pudo saber qué glibc necesita" >&2; exit 1; }
 find "$T/base" -type d -exec chmod 755 {} +
 find "$T/base" -type f -exec chmod 644 {} +
 chmod 755 "$T/base/usr/bin/tramitesgd"

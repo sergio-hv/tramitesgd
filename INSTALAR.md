@@ -326,8 +326,9 @@ prefiere incluirlo, omítalo. `paquetes.sh` crea el `.deb`, el `.rpm` y el de Ar
 `target/paquetes/` (necesita los paquetes `dpkg-dev`, `rpm`, `libarchive-tools` y `zstd`).
 La AppImage queda en `target/release/bundle/appimage/`.
 
-Los paquetes funcionan en la versión de la distribución donde se compilan y en las más
-nuevas; los que se publican en Releases se compilan en Ubuntu 22.04.
+El `.deb` y el de Arch exigen la versión de glibc que el programa necesita, que puede ser
+anterior a la del equipo donde se compilan. Los que se publican en Releases se compilan en
+Ubuntu 24.04 y se prueban también en Ubuntu 22.04 y Debian 12.
 
 Para que la AppImage funcione en cualquier distribución, hay que añadirle las bibliotecas que
 toma del sistema (necesita los paquetes `squashfs-tools` y `adwaita-icon-theme`):

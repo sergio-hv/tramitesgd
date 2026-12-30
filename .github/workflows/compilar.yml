@@ -86,9 +86,9 @@ jobs:
     secrets: inherit
     with:
       equipos: |
-        [{"sistema": "ubuntu-22.04", "destino": "x86_64-unknown-linux-gnu",
+        [{"sistema": "ubuntu-24.04", "destino": "x86_64-unknown-linux-gnu",
           "rust": "x86_64-unknown-linux-gnu"},
-         {"sistema": "ubuntu-22.04-arm", "destino": "aarch64-unknown-linux-gnu",
+         {"sistema": "ubuntu-24.04-arm", "destino": "aarch64-unknown-linux-gnu",
           "rust": "aarch64-unknown-linux-gnu"}]
 
   android:
@@ -224,7 +224,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sistema: [ubuntu-22.04, ubuntu-22.04-arm, windows-latest, windows-11-arm, macos-latest]
+        sistema: [ubuntu-24.04, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest]
     runs-on: ${{ matrix.sistema }}
     timeout-minutes: 45
     steps:
