@@ -651,40 +651,118 @@ private struct VistaLicencias: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(titulo)
-                .font(.system(size: 15, weight: .bold))
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(EdgeInsets(top: 18, leading: Self.margen, bottom: 10, trailing: Self.margen))
-            // La lista se conserva debajo para volver a la misma posición.
-            ZStack {
-                List {
-                    if pagina == .licencia { licencia } else { componentes }
-                }
-                // Bajo el título, como en los documentos.
-                .overlay(Divider(), alignment: .top)
+        Group {
+            #if compiler(>=6.2)
+            if #available(macOS 26.0, *) { conEfecto } else { conLineas }
+            #else
+            conLineas
+            #endif
+        }
+        .frame(width: 440, height: 400)
+    }
+
+    #if compiler(>=6.2)
+    /// Desde macOS 26, el contenido pasa por detrás del título y de los botones, y el sistema
+    /// los separa con su propio efecto, como indica la guía de Apple. Cada página lleva los
+    /// suyos: así, el efecto de la que está oculta no se ve en la otra.
+    @available(macOS 26.0, *)
+    private var conEfecto: some View {
+        // La lista se conserva debajo para volver a la misma posición.
+        ZStack {
+            lista
+                .scrollContentBackground(.hidden)
+                .safeAreaBar(edge: .top, spacing: 0) { cabecera }
+                .safeAreaBar(edge: .bottom, spacing: 0) { botones }
                 .opacity(abiertas.isEmpty ? 1 : 0)
                 .disabled(!abiertas.isEmpty)
                 .accessibility(hidden: !abiertas.isEmpty)
+            if let abierta = abiertas.last {
+                documento(abierta)
+                    .safeAreaBar(edge: .top, spacing: 0) { cabecera }
+                    .safeAreaBar(edge: .bottom, spacing: 0) { botones }
+                    .id(abiertas.count)
+            }
+        }
+    }
+
+    /// Por párrafos: SwiftUI prepara solo los que se ven, y un texto largo no lo vuelve lento.
+    @available(macOS 26.0, *)
+    private func documento(_ abierta: PaginaLicencia) -> some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 16) {
+                if abierta.componente != nil { datosComponente(abierta) }
+                ForEach(Array(abierta.texto.components(separatedBy: "\n\n").enumerated()), id: \.offset) { _, parrafo in
+                    Text(conEnlace(parrafo, abierta.enlace?.palabras))
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(EdgeInsets(top: 4, leading: Self.margen, bottom: 14, trailing: Self.margen))
+        }
+        .environment(\.openURL, OpenURLAction { _ in
+            seguirEnlace(abierta)
+            return .handled
+        })
+    }
+
+    @available(macOS 26.0, *)
+    private func conEnlace(_ parrafo: String, _ palabras: String?) -> AttributedString {
+        var texto = AttributedString(parrafo)
+        if let palabras = palabras, let rango = texto.range(of: palabras) {
+            // Lo atiende `openURL`, arriba: la dirección no se abre.
+            texto[rango].link = URL(string: "documento:abrir")
+        }
+        return texto
+    }
+    #endif
+
+    /// Antes de macOS 26 no existe ese efecto: una línea marca dónde se corta el contenido.
+    private var conLineas: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            cabecera
+            // La lista se conserva debajo para volver a la misma posición.
+            ZStack {
+                lista
+                    .overlay(Divider(), alignment: .top)
+                    .opacity(abiertas.isEmpty ? 1 : 0)
+                    .disabled(!abiertas.isEmpty)
+                    .accessibility(hidden: !abiertas.isEmpty)
                 if let abierta = abiertas.last { detalle(abierta).id(abiertas.count) }
             }
             .frame(maxHeight: .infinity)
             Divider()
-            HStack {
-                if !abiertas.isEmpty {
-                    Button(action: { abiertas.removeLast() }) {
-                        HStack(spacing: 4) {
-                            Image(systemName: "chevron.left")
-                            Text("Volver")
-                        }
+            botones
+        }
+    }
+
+    private var lista: some View {
+        List {
+            if pagina == .licencia { licencia } else { componentes }
+        }
+    }
+
+    private var cabecera: some View {
+        Text(titulo)
+            .font(.system(size: 15, weight: .bold))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(EdgeInsets(top: 18, leading: Self.margen, bottom: 10, trailing: Self.margen))
+    }
+
+    private var botones: some View {
+        HStack {
+            if !abiertas.isEmpty {
+                Button(action: { abiertas.removeLast() }) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "chevron.left")
+                        Text("Volver")
                     }
                 }
-                Spacer()
-                botonCerrar
             }
-            .padding(EdgeInsets(top: 12, leading: Self.margen, bottom: 12, trailing: Self.margen))
+            Spacer()
+            botonCerrar
         }
-        .frame(width: 440, height: 400)
+        .padding(EdgeInsets(top: 12, leading: Self.margen, bottom: 12, trailing: Self.margen))
     }
 
     /// No es el botón de Intro: al buscar un componente, Intro cerraría la hoja. Esc sí la cierra.
@@ -699,6 +777,12 @@ private struct VistaLicencias: View {
 
     private func abrir(_ d: DatosLicencias.Documento) {
         abiertas.append(PaginaLicencia(titulo: d.titulo, texto: d.texto, enlace: d.enlace))
+    }
+
+    private func seguirEnlace(_ abierta: PaginaLicencia) {
+        if let e = abierta.enlace, datos.documentos.indices.contains(e.documento) {
+            abrir(datos.documentos[e.documento])
+        }
     }
 
     @ViewBuilder private var licencia: some View {
@@ -738,22 +822,24 @@ private struct VistaLicencias: View {
         if encontrados.isEmpty { Nota("Ningún componente coincide con la búsqueda.") }
     }
 
+    @ViewBuilder private func datosComponente(_ abierta: PaginaLicencia) -> some View {
+        if let c = abierta.componente {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Licencia: \(c.licencia)")
+                if !c.autores.isEmpty { Text("Autores: \(c.autores)") }
+                if !c.sitio.isEmpty { EnlaceWeb(c.sitio) }
+            }
+        }
+    }
+
     private func detalle(_ abierta: PaginaLicencia) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let c = abierta.componente {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Licencia: \(c.licencia)")
-                    if !c.autores.isEmpty { Text("Autores: \(c.autores)") }
-                    if !c.sitio.isEmpty { EnlaceWeb(c.sitio) }
-                }
-                .padding(EdgeInsets(top: 0, leading: Self.margen, bottom: 12, trailing: Self.margen))
+            if abierta.componente != nil {
+                datosComponente(abierta)
+                    .padding(EdgeInsets(top: 0, leading: Self.margen, bottom: 12, trailing: Self.margen))
             }
             Divider()
-            TextoLargo(texto: abierta.texto, enlace: abierta.enlace?.palabras) {
-                if let e = abierta.enlace, datos.documentos.indices.contains(e.documento) {
-                    abrir(datos.documentos[e.documento])
-                }
-            }
+            TextoLargo(texto: abierta.texto, enlace: abierta.enlace?.palabras) { seguirEnlace(abierta) }
         }
         .background(Color(NSColor.windowBackgroundColor))
     }
