@@ -19,8 +19,16 @@ defaults:
 
 jobs:
   revisar:
-    # La misma versión de Ubuntu con la que se compila (escritorio-linux, en compilar.yml).
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Los mismos equipos con los que se compila (escritorio-linux, en compilar.yml).
+        include:
+          - sistema: ubuntu-24.04
+            equipo: x64
+          - sistema: ubuntu-24.04-arm
+            equipo: ARM64
+    runs-on: ${{ matrix.sistema }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -36,12 +44,12 @@ jobs:
             echo "Todavía no hay una versión que se pueda revisar."
             exit 0
           fi
-          gh release download "$version" --pattern '*-Linux-universal-x64.AppImage' --dir "$RUNNER_TEMP"
+          gh release download "$version" --pattern '*-Linux-universal-${{ matrix.equipo }}.AppImage' --dir "$RUNNER_TEMP"
           sudo apt-get update
           app/linux/revisar-appimage.sh "$RUNNER_TEMP"/*.AppImage
       - name: Guardar el registro
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Registro-seguridad-appimage-intento-${{ github.run_attempt }}
+          name: Registro-seguridad-appimage-${{ matrix.equipo }}-intento-${{ github.run_attempt }}
           path: registro
