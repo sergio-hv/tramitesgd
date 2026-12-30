@@ -627,6 +627,9 @@ private struct VistaAcerca: View {
 /// Una hoja, como pide la guía de Apple: una sola a la vez. Los documentos y los componentes se
 /// abren dentro de ella.
 private struct VistaLicencias: View {
+    /// El de las listas del sistema, para que el título, los textos y los botones se alineen.
+    static let margen: CGFloat = 16
+
     let datos: DatosLicencias
     let pagina: PaginaAcerca
     let cerrar: () -> Void
@@ -652,12 +655,14 @@ private struct VistaLicencias: View {
             Text(titulo)
                 .font(.system(size: 15, weight: .bold))
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(EdgeInsets(top: 18, leading: 20, bottom: 10, trailing: 20))
+                .padding(EdgeInsets(top: 18, leading: Self.margen, bottom: 10, trailing: Self.margen))
             // La lista se conserva debajo para volver a la misma posición.
             ZStack {
                 List {
                     if pagina == .licencia { licencia } else { componentes }
                 }
+                // Bajo el título, como en los documentos.
+                .overlay(Divider(), alignment: .top)
                 .opacity(abiertas.isEmpty ? 1 : 0)
                 .disabled(!abiertas.isEmpty)
                 .accessibility(hidden: !abiertas.isEmpty)
@@ -677,7 +682,7 @@ private struct VistaLicencias: View {
                 Spacer()
                 botonCerrar
             }
-            .padding(EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20))
+            .padding(EdgeInsets(top: 12, leading: Self.margen, bottom: 12, trailing: Self.margen))
         }
         .frame(width: 440, height: 400)
     }
@@ -741,7 +746,7 @@ private struct VistaLicencias: View {
                     if !c.autores.isEmpty { Text("Autores: \(c.autores)") }
                     if !c.sitio.isEmpty { EnlaceWeb(c.sitio) }
                 }
-                .padding(EdgeInsets(top: 0, leading: 20, bottom: 12, trailing: 20))
+                .padding(EdgeInsets(top: 0, leading: Self.margen, bottom: 12, trailing: Self.margen))
             }
             Divider()
             TextoLargo(texto: abierta.texto, enlace: abierta.enlace?.palabras) {
@@ -781,7 +786,9 @@ private struct TextoLargo: NSViewRepresentable {
             t.isRichText = false
             t.font = .systemFont(ofSize: NSFont.systemFontSize)
             t.textColor = .labelColor
-            t.textContainerInset = NSSize(width: 15, height: 14)
+            // El texto ya se separa del borde lo que indica `lineFragmentPadding`.
+            let separacion = t.textContainer?.lineFragmentPadding ?? 5
+            t.textContainerInset = NSSize(width: VistaLicencias.margen - separacion, height: 14)
             t.string = texto
             t.delegate = context.coordinator
             if let enlace = enlace {
