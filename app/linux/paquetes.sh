@@ -7,7 +7,7 @@
 # dependencia, aunque el programa no lo use (sin-webkit.sh). Aquí las dependencias salen
 # de lo que el ejecutable necesita de verdad.
 #
-# Necesita dpkg-dev, rpm, libarchive-tools, zstd y binutils.
+# Necesita dpkg-dev, rpm, libarchive-tools, zstd, binutils y python3.
 set -euo pipefail
 
 ORIGEN=$(readlink -f "$1")
@@ -35,11 +35,9 @@ else
   # Complemento de Tauri para que WebKitGTK reproduzca audio y video.
   rm -rf "$T/base/usr/lib/TramiteSGD/gstreamer-1.0"
 fi
-# La versión de glibc sin la que no arranca. Las marcadas WEAK son funciones que usa solo si
-# están: por ellas no hay que excluir a una distribución anterior a la de compilación.
-GLIBC=$(LC_ALL=C readelf -V "$T/base/usr/bin/tramitesgd" | grep 'Flags: none' | grep -oE 'GLIBC_2\.[0-9]+' |
-  sort -Vu | tail -1 | cut -d_ -f2)
-[ -n "$GLIBC" ] || { echo "No se pudo saber qué glibc necesita" >&2; exit 1; }
+# La versión de glibc sin la que no arranca. No es la del equipo donde se compila: así, los
+# paquetes también sirven en distribuciones anteriores.
+GLIBC=$(python3 "$(dirname "$0")/glibc-opcional.py" "$T/base/usr/bin/tramitesgd")
 find "$T/base" -type d -exec chmod 755 {} +
 find "$T/base" -type f -exec chmod 644 {} +
 chmod 755 "$T/base/usr/bin/tramitesgd"

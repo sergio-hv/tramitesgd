@@ -2422,13 +2422,6 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/microsoft/windows-rs>
 - Textos: [201](#texto-201)
 
-### windows-link 0.101.0
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [201](#texto-201)
-
 ### windows-link 0.2.1
 
 - Licencia: MIT OR Apache-2.0
@@ -2458,13 +2451,6 @@ ella, en usr/share/doc.
 - Textos: [201](#texto-201)
 
 ### windows-strings 0.5.1
-
-- Licencia: MIT OR Apache-2.0
-- Sistemas: Windows
-- Sitio: <https://github.com/microsoft/windows-rs>
-- Textos: [201](#texto-201)
-
-### windows-sys 0.101.0
 
 - Licencia: MIT OR Apache-2.0
 - Sistemas: Windows
@@ -2562,14 +2548,14 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/unicode-org/icu4x>
 - Textos: [79](#texto-79)
 
-### zbus 5.19.1
+### zbus 5.19.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
 - Textos: [203](#texto-203)
 
-### zbus 6.9.0
+### zbus 6.10.0
 
 - Licencia: MIT
 - Sistemas: Linux
@@ -2583,7 +2569,7 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/z-galaxy/zbus/>
 - Textos: [203](#texto-203)
 
-### zbus_utils 6.2.0
+### zbus_utils 6.2.1
 
 - Licencia: MIT
 - Sistemas: Linux
@@ -2653,21 +2639,21 @@ ella, en usr/share/doc.
 - Sitio: <https://github.com/z-galaxy/zocket>
 - Textos: [210](#texto-210)
 
-### zruntime 0.2.5
+### zruntime 0.3.0
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zruntime>
 - Textos: [211](#texto-211)
 
-### zvariant 5.15.1
+### zvariant 5.15.2
 
 - Licencia: MIT
 - Sistemas: Linux
 - Sitio: <https://github.com/z-galaxy/zbus/>
 - Textos: [203](#texto-203)
 
-### zvariant_utils 4.2.0
+### zvariant_utils 4.2.1
 
 - Licencia: MIT
 - Sistemas: Linux
@@ -15771,9 +15757,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-The broadcast channel (`src/broadcast.rs`), its tests (`src/tests/broadcast.rs`) and its
-benchmark (`benches/broadcast.rs`) come from the async-broadcast crate
-(https://github.com/smol-rs/async-broadcast), under the license above and this notice:
+The broadcast channel (`src/broadcast/` and `src/sync/broadcast.rs`), its tests
+(`src/tests/broadcast.rs`) and its benchmark (`benches/broadcast.rs`) come from the
+async-broadcast crate (https://github.com/smol-rs/async-broadcast), under the license above and
+this notice:
 
 Copyright (c) 2020 Yoshua Wuyts, Stjepan Glavina & Zeeshan Ali Khan
 ~~~~~~
