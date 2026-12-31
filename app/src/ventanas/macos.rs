@@ -3,11 +3,12 @@
 
 use crate::{actualizar, ajustes};
 use nucleo::registrar;
-use std::ffi::{c_char, CStr, CString};
-use std::sync::OnceLock;
+use std::ffi::{c_char, c_void, CStr, CString};
+use std::sync::{mpsc, OnceLock};
 use tauri::AppHandle;
 
 type AlPedir = extern "C" fn(orden: *const c_char, argumentos: *const c_char);
+type AlResponder = extern "C" fn(contexto: *mut c_void, acepta: bool);
 
 extern "C" {
     fn tsgd_registrar(al_pedir: AlPedir);
@@ -17,6 +18,14 @@ extern "C" {
     fn tsgd_mostrar_error(texto: *const c_char);
     fn tsgd_mostrar_actualizacion(datos: *const c_char);
     fn tsgd_cerrar_actualizacion();
+    fn tsgd_preguntar(
+        titulo: *const c_char,
+        texto: *const c_char,
+        aceptar: *const c_char,
+        cancelar: *const c_char,
+        responder: AlResponder,
+        contexto: *mut c_void,
+    );
 }
 
 static APLICACION: OnceLock<AppHandle> = OnceLock::new();
@@ -51,6 +60,25 @@ fn texto_c(t: String) -> CString {
 
 fn json<T: serde::Serialize>(datos: &T) -> CString {
     texto_c(serde_json::to_string(datos).unwrap_or_default())
+}
+
+extern "C" fn al_responder(contexto: *mut c_void, acepta: bool) {
+    // Es el que se entrega en `preguntar`; Swift lo devuelve una sola vez.
+    let respuesta = unsafe { Box::from_raw(contexto.cast::<mpsc::Sender<bool>>()) };
+    let _ = respuesta.send(acepta);
+}
+
+/// Pregunta o avisa en el centro de la pantalla, y espera la respuesta. No se puede llamar
+/// desde el hilo principal.
+pub fn preguntar(_: &AppHandle, titulo: &str, texto: &str, aceptar: &str, cancelar: Option<&str>) -> bool {
+    let (responder, respuesta) = mpsc::channel::<bool>();
+    let c = |t: &str| texto_c(t.to_string());
+    let (titulo, texto, aceptar, cancelar) = (c(titulo), c(texto), c(aceptar), c(cancelar.unwrap_or_default()));
+    let contexto = Box::into_raw(Box::new(responder)).cast();
+    unsafe {
+        tsgd_preguntar(titulo.as_ptr(), texto.as_ptr(), aceptar.as_ptr(), cancelar.as_ptr(), al_responder, contexto);
+    }
+    respuesta.recv().unwrap_or(false)
 }
 
 pub fn abrir_ajustes(app: &AppHandle) {

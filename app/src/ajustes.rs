@@ -8,8 +8,10 @@ use nucleo::config::{AlFirmar, Valor};
 use nucleo::{registrar, Config};
 use serde::Serialize;
 use serde_json::Value;
+use std::path::PathBuf;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_autostart::ManagerExt;
+#[cfg(not(target_os = "linux"))]
 use tauri_plugin_dialog::DialogExt;
 
 #[derive(Serialize, Clone)]
@@ -156,11 +158,17 @@ fn entrecomillar_inicio(_: &AppHandle) -> std::io::Result<()> {
     Ok(()) // el archivo de macOS guarda la ruta aparte de los argumentos
 }
 
-fn elegir_carpeta(app: &AppHandle) -> Result<(), String> {
+#[cfg(target_os = "linux")]
+fn pedir_carpeta(app: &AppHandle, titulo: &str) -> Option<PathBuf> {
+    crate::ventanas::elegir_carpeta(app, titulo, Config::cargar().carpeta_documentos("").parent())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn pedir_carpeta(app: &AppHandle, titulo: &str) -> Option<PathBuf> {
     let mut dialogo = app
         .dialog()
         .file()
-        .set_title("Carpeta de documentos de TramiteSGD")
+        .set_title(titulo)
         .set_can_create_directories(true);
     if let Some(padre) = Config::cargar().carpeta_documentos("").parent() {
         dialogo = dialogo.set_directory(padre);
@@ -168,7 +176,11 @@ fn elegir_carpeta(app: &AppHandle) -> Result<(), String> {
     if let Some(v) = app.get_webview_window("ajustes") {
         dialogo = dialogo.set_parent(&v);
     }
-    if let Some(carpeta) = dialogo.blocking_pick_folder().and_then(|c| c.into_path().ok()) {
+    dialogo.blocking_pick_folder().and_then(|c| c.into_path().ok())
+}
+
+fn elegir_carpeta(app: &AppHandle) -> Result<(), String> {
+    if let Some(carpeta) = pedir_carpeta(app, "Carpeta de documentos de TramiteSGD") {
         Config::fijar("carpeta_documentos", Valor::Texto(carpeta.display().to_string())).map_err(error)?;
         registrar!("Carpeta de documentos cambiada a {}", carpeta.display());
     }

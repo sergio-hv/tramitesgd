@@ -29,7 +29,6 @@ use tauri::{
     AppHandle, Manager, RunEvent, Wry,
 };
 use tauri_plugin_deep_link::DeepLinkExt;
-use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tauri_plugin_notification::NotificationExt;
 
 // Íconos de la barra de menú o la bandeja del sistema.
@@ -80,16 +79,8 @@ impl Entorno for EntornoApp {
              de su entidad. La respuesta se recordará; puede cambiarla en Configuración."
         );
         activar(&self.app);
-        self.app
-            .dialog()
-            .message(texto)
-            .title("¿Permitir que este servidor use TramiteSGD?")
-            .kind(MessageDialogKind::Info)
-            .buttons(MessageDialogButtons::OkCancelCustom(
-                "Permitir".into(),
-                "No permitir".into(),
-            ))
-            .blocking_show()
+        let titulo = "¿Permitir que este servidor use TramiteSGD?";
+        ventanas::preguntar(&self.app, titulo, &texto, "Permitir", Some("No permitir"))
     }
     fn avisar_error(&self, texto: &str) {
         notificar(&self.app, "No se pudo completar la operación", texto);
@@ -331,17 +322,15 @@ fn fuera_de_aplicaciones() -> bool {
 
 #[cfg(target_os = "macos")]
 fn pedir_mover(app: &AppHandle) {
-    let app2 = app.clone();
-    activar(app);
-    app.dialog()
-        .message(
-            "Arrastre TramiteSGD a la carpeta Aplicaciones y ábralo desde ahí. Si lo abre \
-             desde otro lugar, el SGD no podrá usarlo.",
-        )
-        .title("Mueva TramiteSGD a la carpeta Aplicaciones")
-        .kind(MessageDialogKind::Info)
-        .buttons(MessageDialogButtons::OkCustom("Salir".into()))
-        .show(move |_| app2.exit(0));
+    let app = app.clone();
+    activar(&app);
+    std::thread::spawn(move || {
+        let titulo = "Mueva TramiteSGD a la carpeta Aplicaciones";
+        let texto = "Arrastre TramiteSGD a la carpeta Aplicaciones y ábralo desde ahí. Si lo abre \
+                     desde otro lugar, el SGD no podrá usarlo.";
+        ventanas::preguntar(&app, titulo, texto, "Salir", None);
+        app.exit(0);
+    });
 }
 
 fn main() {

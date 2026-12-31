@@ -64,6 +64,31 @@ ventana() {
   id=$(pgrep -x "$PROGRAMA" | head -1)
   [ -n "$id" ] && "$TEMPORAL/ventana" "$id"
 }
+cat > "$TEMPORAL/centrada.swift" <<'S'
+import AppKit
+// Con 3 puntos de margen, la ventana está en el centro del espacio libre de la pantalla.
+let id = Int32(CommandLine.arguments[1])!
+let lista = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+var marcos: [CGRect] = []
+for v in lista where (v[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == id
+    && (v[kCGWindowLayer as String] as? NSNumber)?.intValue == 0 {
+    let m = v[kCGWindowBounds as String] as? [String: Double] ?? [:]
+    if let x = m["X"], let y = m["Y"], let ancho = m["Width"], let alto = m["Height"], alto > 120 {
+        marcos.append(CGRect(x: x, y: y, width: ancho, height: alto))
+    }
+}
+guard let marco = marcos.first, let pantalla = NSScreen.screens.first else {
+    print("sin ventana")
+    exit(1)
+}
+// Aquí el alto se cuenta desde arriba; en `visibleFrame`, desde abajo.
+let libre = pantalla.visibleFrame
+let dx = marco.midX - libre.midX
+let dy = marco.midY - (pantalla.frame.height - libre.midY)
+print("distancia al centro: \(dx), \(dy)")
+exit(abs(dx) <= 3 && abs(dy) <= 3 ? 0 : 1)
+S
+centrada() { "$TEMPORAL/centrada" "$(pgrep -x "$PROGRAMA" | head -1)"; }
 
 # ---- instalar
 comprobar "se abre el disco" hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$TEMPORAL/disco"
@@ -96,6 +121,7 @@ comprobar "es la misma aplicación" diff -r "$TEMPORAL/actualizacion/TramiteSGD.
 
 # ---- abrir y cerrar
 comprobar "se prepara la comprobación de ventanas" swiftc -o "$TEMPORAL/ventana" "$TEMPORAL/ventana.swift"
+comprobar "se prepara la comprobación del centro" swiftc -o "$TEMPORAL/centrada" "$TEMPORAL/centrada.swift"
 comprobar "se abre" open "$APP" --args --ajustes
 comprobar "muestra una ventana" esperar 60 ventana
 sleep 5
@@ -110,6 +136,7 @@ for p in general documentos servidores actualizaciones; do
   open "$APP" --args --ajustes
   comprobar "abre la pestaña $p" esperar 30 ventana
   sleep 3
+  comprobar "la muestra en el centro de la pantalla" centrada
   screencapture -x "$CAPTURAS/pestana-$p.png" || true
 done
 # ---- trabajar con un SGD simulado, desde un enlace como los del navegador

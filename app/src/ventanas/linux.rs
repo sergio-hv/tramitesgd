@@ -5,7 +5,9 @@ use nucleo::licencias::Licencias;
 use nucleo::registrar;
 use serde_json::json;
 use std::cell::{Cell, RefCell};
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::mpsc;
 use tauri::AppHandle;
 
 /// Lo que GTK 3 no trae: listas en tarjetas y un título grande. Los colores son los del
@@ -24,6 +26,8 @@ const ESTILO: &str = "
   padding: 3px 14px; border-radius: 14px; font-weight: bold;
   color: mix(@theme_selected_bg_color, @theme_fg_color, .4); background: alpha(@theme_selected_bg_color, .15);
 }
+.tsgd-aviso { padding: 24px; }
+.tsgd-aviso button { padding: 8px 14px; border-radius: 8px; }
 .tsgd-titulo { font-size: 160%; font-weight: bold; }
 .tsgd-subtitulo { font-size: 130%; font-weight: bold; }
 ";
@@ -106,6 +110,110 @@ fn alto_disponible() -> i32 {
     let monitor = gtk::gdk::Display::default().and_then(|d| d.primary_monitor().or_else(|| d.monitor(0)));
     // Deja lugar para la barra de título y la sombra.
     monitor.map_or(i32::MAX, |m| (m.workarea().height() - 80).max(200))
+}
+
+/// Muestra un cuadro en el hilo principal y espera la respuesta. No se puede llamar desde ese hilo.
+fn esperar<T: Send + 'static>(app: &AppHandle, mostrar: impl FnOnce(mpsc::Sender<T>) + Send + 'static) -> Option<T> {
+    let (responder, respuesta) = mpsc::channel();
+    en_principal(app, move |_| mostrar(responder));
+    respuesta.recv().ok()
+}
+
+/// Pregunta en el centro de la pantalla y espera la respuesta.
+pub fn preguntar(app: &AppHandle, titulo: &str, texto: &str, aceptar: &str, cancelar: Option<&str>) -> bool {
+    let (titulo, texto, aceptar) = (titulo.to_string(), texto.to_string(), aceptar.to_string());
+    let cancelar = cancelar.map(str::to_string);
+    esperar(app, move |responder| {
+        poner_estilo();
+        // Sin el ícono ni los botones de GTK 3, que van a un lado y pegados entre sí: con el
+        // aspecto de los avisos actuales de GNOME.
+        let d = gtk::MessageDialog::new(
+            gtk::Window::NONE,
+            gtk::DialogFlags::MODAL,
+            gtk::MessageType::Other,
+            gtk::ButtonsType::None,
+            "",
+        );
+        d.set_title(&titulo);
+        d.set_position(gtk::WindowPosition::Center);
+        d.set_icon_name(Some("tramitesgd"));
+        let todo = d.content_area();
+        todo.foreach(|w| w.hide());
+        let c = gtk::Box::new(gtk::Orientation::Vertical, 12);
+        clase(&c, "tsgd-aviso");
+        let icono = gtk::Image::from_icon_name(Some("tramitesgd"), gtk::IconSize::Dialog);
+        icono.set_pixel_size(64);
+        c.add(&icono);
+        let parrafo = |t: &str| {
+            let l = centrada(t);
+            l.set_max_width_chars(46);
+            c.add(&l);
+            l
+        };
+        clase(&parrafo(&titulo), "tsgd-subtitulo");
+        texto.split("\n\n").for_each(|t| {
+            parrafo(t);
+        });
+        let botones = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        botones.set_homogeneous(true);
+        let agregar = |t: &str, r: gtk::ResponseType| {
+            let d = d.downgrade();
+            let b = gtk::Button::with_label(t);
+            b.connect_clicked(move |_| {
+                if let Some(d) = d.upgrade() {
+                    d.response(r);
+                }
+            });
+            botones.pack_start(&b, true, true, 0);
+            b
+        };
+        if let Some(t) = &cancelar {
+            agregar(t, gtk::ResponseType::Cancel);
+        }
+        let principal = agregar(&aceptar, gtk::ResponseType::Ok);
+        clase(&principal, "suggested-action");
+        c.add(&botones);
+        c.show_all();
+        todo.add(&c);
+        principal.grab_focus();
+        d.connect_response(move |d, r| {
+            let _ = responder.send(r == gtk::ResponseType::Ok);
+            // Sin esto seguiría abierto: GTK solo avisa del botón pulsado.
+            unsafe { d.destroy() };
+        });
+        d.show();
+        d.present_with_time(gtk::current_event_time());
+    })
+    .unwrap_or(false)
+}
+
+/// Pide una carpeta en un cuadro centrado sobre Configuración.
+pub fn elegir_carpeta(app: &AppHandle, titulo: &str, inicial: Option<&Path>) -> Option<PathBuf> {
+    let (titulo, inicial) = (titulo.to_string(), inicial.map(Path::to_path_buf));
+    esperar(app, move |responder| {
+        let padre = AJUSTES.with(|a| a.borrow().as_ref().map(|v| v.ventana.clone()));
+        // El de cada escritorio, si lo ofrece.
+        let d = gtk::FileChooserNative::new(
+            Some(&titulo),
+            padre.as_ref(),
+            gtk::FileChooserAction::SelectFolder,
+            Some("Seleccionar"),
+            Some("Cancelar"),
+        );
+        d.set_modal(true);
+        d.set_create_folders(true);
+        if let Some(c) = &inicial {
+            d.set_current_folder(c);
+        }
+        // No es una ventana: dura lo que dure quien lo guarda.
+        let guardado = RefCell::new(Some(d.clone()));
+        d.connect_response(move |d, r| {
+            let _ = responder.send(if r == gtk::ResponseType::Accept { d.filename() } else { None });
+            guardado.take();
+        });
+        d.show();
+    })
+    .flatten()
 }
 
 fn clase(w: &impl IsA<gtk::Widget>, nombre: &str) {

@@ -88,6 +88,49 @@ private func pedir(_ orden: String, _ argumentos: [String: Any] = [:]) {
 @_cdecl("tsgd_registrar")
 public func tsgdRegistrar(_ funcion: @escaping AlPedir) {
     alPedir = funcion
+    // El panel para elegir una carpeta lo crea otra biblioteca: se centra al aparecer.
+    NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: nil) {
+        centrarPanel($0.object)
+    }
+}
+
+/// Para no volver a centrar uno que el usuario ya movió.
+private let panelesCentrados = NSHashTable<NSOpenPanel>.weakObjects()
+
+private func centrarPanel(_ ventana: Any?) {
+    guard let panel = ventana as? NSOpenPanel, !panelesCentrados.contains(panel) else { return }
+    panelesCentrados.add(panel)
+    RunLoop.main.perform(inModes: [.common]) { centrar(panel) }
+}
+
+public typealias AlResponder = @convention(c) (UnsafeMutableRawPointer, Bool) -> Void
+
+/// Una pregunta o un aviso en el centro de la pantalla. `cancelar` va vacío si hay un solo botón.
+/// Se puede llamar desde cualquier hilo; la respuesta llega una sola vez.
+@_cdecl("tsgd_preguntar")
+public func tsgdPreguntar(_ titulo: UnsafePointer<CChar>, _ texto: UnsafePointer<CChar>,
+                          _ aceptar: UnsafePointer<CChar>, _ cancelar: UnsafePointer<CChar>,
+                          _ responder: @escaping AlResponder, _ contexto: UnsafeMutableRawPointer) {
+    // Se copian aquí: los originales solo duran lo que dura la llamada.
+    let pregunta = String(cString: titulo)
+    let detalle = String(cString: texto)
+    let botones = [String(cString: aceptar), String(cString: cancelar)].filter { !$0.isEmpty }
+    RunLoop.main.perform(inModes: [.common]) {
+        responder(contexto, preguntar(pregunta, detalle, botones))
+    }
+    CFRunLoopWakeUp(CFRunLoopGetMain())
+}
+
+private func preguntar(_ pregunta: String, _ detalle: String, _ botones: [String]) -> Bool {
+    let aviso = NSAlert()
+    aviso.messageText = pregunta
+    aviso.informativeText = detalle
+    for boton in botones { aviso.addButton(withTitle: boton) }
+    NSApp.activate(ignoringOtherApps: true)
+    // `runModal` lo coloca por encima del centro: se corrige en cuanto aparece.
+    let ventana = aviso.window
+    RunLoop.main.perform(inModes: [.modalPanel]) { centrar(ventana) }
+    return aviso.runModal() == .alertFirstButtonReturn
 }
 
 @_cdecl("tsgd_abrir_ajustes")
@@ -132,8 +175,17 @@ public func tsgdCerrarActualizacion() {
 
 // MARK: - Ventanas
 
+/// En el centro del espacio libre de la pantalla, entre la barra de menús y el Dock.
+/// `NSWindow.center()` no sirve: la deja más arriba.
+private func centrar(_ ventana: NSWindow) {
+    guard let libre = (ventana.screen ?? NSScreen.main)?.visibleFrame else { return }
+    let marco = ventana.frame
+    ventana.setFrameOrigin(NSPoint(x: (libre.midX - marco.width / 2).rounded(),
+                                   y: (libre.midY - marco.height / 2).rounded()))
+}
+
 private func traerAlFrente(_ ventana: NSWindow) {
-    if !ventana.isVisible { ventana.center() }
+    if !ventana.isVisible { centrar(ventana) }
     NSApp.activate(ignoringOtherApps: true)
     ventana.makeKeyAndOrderFront(nil)
 }
@@ -217,9 +269,12 @@ private final class VentanaAjustes: NSObject, NSToolbarDelegate {
             // Si se abre para buscar actualizaciones, ya está elegida esa.
             elegir(ModeloAjustes.unico.pestana ?? ultima ?? .general)
         }
-        if let v = ventana { traerAlFrente(v) }
+        guard let v = ventana else { return }
+        let estabaAbierta = v.isVisible
+        traerAlFrente(v)
         // La barra puede no tener su alto definitivo hasta que se ve.
-        ajustarAlto()
+        ajustarAlto(animar: estabaAbierta)
+        if !estabaAbierta { centrar(v) }
     }
 
     /// Al cambiar los datos.
@@ -262,14 +317,14 @@ private final class VentanaAjustes: NSObject, NSToolbarDelegate {
     }
 
     /// Da a la ventana el alto de la pestaña, sin mover su borde superior.
-    private func ajustarAlto() {
+    private func ajustarAlto(animar: Bool = true) {
         guard let v = ventana, let pestana = ModeloAjustes.unico.pestana else { return }
         v.layoutIfNeeded()
         let cromo = v.frame.height - v.contentLayoutRect.height
         let alto = altoQueCabe(pestana.alto(ModeloAjustes.unico.datos), cromo: cromo) + cromo
         guard abs(alto - v.frame.height) > 0.5 else { return }
         let marco = NSRect(x: v.frame.minX, y: v.frame.maxY - alto, width: v.frame.width, height: alto)
-        v.setFrame(marco, display: true, animate: v.isVisible)
+        v.setFrame(marco, display: true, animate: animar && v.isVisible)
     }
 
     @objc private func pulsada(_ boton: NSToolbarItem) {
@@ -791,13 +846,15 @@ private struct VistaLicencias: View {
         }
         .padding(.vertical, 4)
         if !datos.resumen.isEmpty {
-            Section(header: Text("En resumen"), footer: Nota(datos.notaResumen)) {
+            Section(header: Text("En resumen")) {
                 ForEach(datos.resumen, id: \.self) { punto in
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text("•")
                         Text(punto).fixedSize(horizontal: false, vertical: true)
                     }
                 }
+                // No va como pie de la sección: en una lista, macOS lo deja en una sola línea.
+                Nota(datos.notaResumen).padding(.vertical, 4)
             }
         }
         if !datos.documentos.isEmpty {

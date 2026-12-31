@@ -2,6 +2,7 @@ use crate::actualizar::{self, Paso};
 use crate::ajustes::{self, Ajustes};
 use nucleo::registrar;
 use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
 use tramitesgd_instalacion::ventanas;
 
 const AJUSTES: &str = "ajustes";
@@ -17,6 +18,15 @@ fn al_frente(app: &AppHandle, nombre: &str) -> bool {
     let _ = v.show();
     let _ = v.set_focus();
     true
+}
+
+/// Pregunta con el cuadro del sistema, que Windows centra en la pantalla, y espera la respuesta.
+pub fn preguntar(app: &AppHandle, titulo: &str, texto: &str, aceptar: &str, cancelar: Option<&str>) -> bool {
+    let botones = match cancelar {
+        Some(c) => MessageDialogButtons::OkCancelCustom(aceptar.into(), c.into()),
+        None => MessageDialogButtons::OkCustom(aceptar.into()),
+    };
+    app.dialog().message(texto).title(titulo).kind(MessageDialogKind::Info).buttons(botones).blocking_show()
 }
 
 /// Windows no permite crear ventanas web desde el hilo que atiende el menú o una orden.

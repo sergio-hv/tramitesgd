@@ -35,6 +35,13 @@ comprobar() { # <qué> <orden...>
   if "$@"; then echo "bien   $que"; else echo "FALLA  $que"; fallas=$((fallas + 1)); fi
 }
 ventana() { xdotool search --onlyvisible --name "^$1\$" >/dev/null 2>&1; }
+centrada() { # <nombre>: a no más de 2 puntos del centro de la pantalla
+  local X Y WIDTH HEIGHT ancho alto
+  eval "$(xdotool search --onlyvisible --name "^$1\$" getwindowgeometry --shell | grep -E '^(X|Y|WIDTH|HEIGHT)=[0-9]+$')"
+  read -r ancho alto < <(xdotool getdisplaygeometry)
+  local dx=$((2 * X + WIDTH - ancho)) dy=$((2 * Y + HEIGHT - alto))
+  [ "${dx#-}" -le 4 ] && [ "${dy#-}" -le 4 ]
+}
 no() { ! "$@"; }
 anotado() { grep -q "$1" "$HOME/panel.txt"; }
 cerrado() { ! kill -0 "$programa" 2>/dev/null; }
@@ -52,8 +59,10 @@ if [ "$2" = con ]; then
   comprobar "con panel, no abre ninguna ventana" no ventana TramiteSGD
   timeout 15 "$PROGRAMA" >/dev/null 2>&1
   comprobar "con panel, al abrirlo otra vez muestra Configuración" esperar 15 ventana 'Configuración de TramiteSGD'
+  comprobar "la muestra en el centro de la pantalla" esperar 5 centrada 'Configuración de TramiteSGD'
 else
   comprobar "sin panel, abre la ventana con sus opciones" esperar 20 ventana TramiteSGD
+  comprobar "la muestra en el centro de la pantalla" esperar 5 centrada TramiteSGD
   timeout 15 "$PROGRAMA" >/dev/null 2>&1
   sleep 2
   comprobar "sin panel, al abrirlo otra vez la mantiene" ventana TramiteSGD
